@@ -117,6 +117,16 @@ document.addEventListener('click', event => {
   const panels = [...document.querySelectorAll('.download-entry')];
   if (!panels.length) return;
   const family = osFamily();
+  if (family === 'android') {
+    const hero = document.querySelector('.hero .actions');
+    const android = hero?.querySelector('[data-android-download]');
+    const web = hero?.querySelector('[data-info="weather"]');
+    if (android && web) {
+      hero.prepend(android);
+      android.classList.replace('outline','primary');
+      web.classList.replace('primary','outline');
+    }
+  }
   const dialog = document.createElement('dialog');
   const modal = typeof dialog.showModal === 'function';
   let invoker;
@@ -208,10 +218,19 @@ document.addEventListener('click', event => {
       status.setAttribute('aria-atomic','true');
       actions.before(status);
     }
-    const helpText = make('p','download-help','保存が始まらない場合は、Chrome でこのページを開き、もう一度お試しください。');
-    helpText.hidden = true;
-    actions.after(helpText);
-    const packages = new Set(['WeatherFlow-Japan-v1.0.1-preview.apk', 'WeatherFlow-Japan-v1.0.0-debug.apk']);
+    const installGuide = make('section', 'download-install-guide');
+    installGuide.hidden = true;
+    const installHeading = make('h3','', '端末にインストールする');
+    installHeading.tabIndex = -1;
+    const steps = make('ol');
+    for (const step of [
+      '保存が終わったら、ダウンロード通知か Chrome の「ダウンロード」一覧を開きます。',
+      '保存した APK を開き、Android の確認画面でインストールを選びます。',
+    ]) steps.append(make('li','',step));
+    const installNote = make('p','download-help','このページから自動でインストールはできません。保存が始まらない場合は、Android の Chrome でこのページを開き直してください。');
+    installGuide.append(installHeading,steps,installNote);
+    actions.after(installGuide);
+    const packages = new Set(['WeatherFlow-Japan-v1.0.2-radar-preview.apk', 'WeatherFlow-Japan-v1.0.1-preview.apk', 'WeatherFlow-Japan-v1.0.0-debug.apk']);
     const link = make('a','button primary','同意して APK をダウンロード');
     if (packages.has(url)) {
       link.href = new URL(url, location.href).href;
@@ -224,7 +243,8 @@ document.addEventListener('click', event => {
       else {
         link.replaceWith(apk);
         status.textContent = '';
-        helpText.hidden = true;
+        installGuide.hidden = true;
+        if (isModal) heading.textContent = 'Android 版のダウンロード';
       }
     });
     link.addEventListener('click', event => {
@@ -232,8 +252,14 @@ document.addEventListener('click', event => {
         event.preventDefault();
         return;
       }
-      status.textContent = 'APK の保存をリクエストしました。端末のダウンロード通知をご確認ください。';
-      helpText.hidden = false;
+      status.textContent = 'APK の保存をリクエストしました。完了は端末の通知で確認してください。';
+      installGuide.hidden = false;
+      if (isModal) heading.textContent = 'ダウンロード後のインストール';
+      requestAnimationFrame(() => {
+        installHeading.focus({preventScroll:true});
+        // The notice is always visible under the consent control even on short screens.
+        installGuide.scrollIntoView({block:'nearest'});
+      });
     });
   }
   function templateFor(id) {
