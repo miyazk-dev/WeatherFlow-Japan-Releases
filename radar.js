@@ -92,12 +92,17 @@ const readableEcho=async(f,tile,fallback)=>{
  const url=echoUrl(f,tile), image=await img(url,'r-echo',true);
  return image || (fallback?await img(url,'r-echo'):null);
 };
-// Use the same overview rain tiles in both wide views. Zoom 7 is the
-// exact geographic quarter of a zoom-6 slippy-map tile, not a new dataset.
+// All three map ranges share one JMA precipitation layer at the same time.
+// Higher zooms crop the corresponding parent tile in geographic coordinates.
+const precipitationZoom=6;
 function overviewTile(z,x,y){
-  if(z!==7) return {url:z+'/'+x+'/'+y+'.png',crop:null};
-  const parentX=Math.floor(x/2), parentY=Math.floor(y/2);
-  return {url:'6/'+parentX+'/'+parentY+'.png',crop:[(x-parentX*2)*128,(y-parentY*2)*128,128,128]};
+  const factor=2**(z-precipitationZoom);
+  const parentX=Math.floor(x/factor), parentY=Math.floor(y/factor);
+  const size=256/factor;
+  return {
+    url:precipitationZoom+'/'+parentX+'/'+parentY+'.png',
+    crop:factor===1?null:[(x-parentX*factor)*size,(y-parentY*factor)*size,size,size]
+  };
 }
 async function show(index){
   const f=entries[index], name=city.value;
@@ -124,11 +129,11 @@ async function show(index){
   stamp.textContent=label;map.setAttribute('aria-label',label+'の降水レーダー');
   time.value=String(index);shownIndex=index;
   const evidence=layers.map(([,echo,crop])=>counts(echo,crop));
-  $('scale-note').textContent=z===7?'「さらに広域」と同じ降水画像を、今の地図範囲に合わせて拡大しています。表示範囲の外にある降水は見えません。':z===6?'「広域」と同じ降水画像で、より広い範囲を表示しています。':'周辺は別の、細かい範囲の降水画像を使います。';
+  $('scale-note').textContent='どの範囲も、同じ時刻の降水画像を使います。降水が地図の外にある場合は「広域」や「さらに広域」で確認できます。';
   $('rain-state').textContent=evidence.some(e=>e?.rain)
     ? '地図の範囲に降水あり'
     : !missing && evidence.every(e=>e && e.unknown===0)
-      ? 'この時刻の降水エコーなし'
+      ? 'この地図の範囲に降水エコーなし'
       : '一部の降水は判定できません';
   status.textContent=missing?'「更新」または別の範囲をお試しください。斜線部分の降水は不明です。':'';
   return true;
