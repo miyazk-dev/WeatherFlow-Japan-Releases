@@ -1,0 +1,27 @@
+/* Compact forecast comparison. Scoped to the browser forecast page. */
+#forecast .wf-forecast-title { font-size:clamp(1.4rem,3vw,1.75rem); line-height:1.3; margin:0 0 14px; }
+#forecast .wx-days { margin:0; }
+#forecast .wf-week { --week-ink:#172640; --week-muted:#3c4d68; --week-line:#b7c7df; --week-blue:#17458b; color:var(--week-ink); background:#edf2fa; border:1px solid var(--week-line); border-radius:18px; padding:clamp(12px,2.5vw,22px); margin-block:16px; }
+#forecast .wf-week[hidden], #forecast .wf-week [hidden] { display:none; }
+#forecast .wf-week-heading { margin:0; font-size:1.25rem; line-height:1.35; }
+#forecast .wf-week-region { color:var(--week-muted); font-size:.92rem; margin:5px 0 12px; }
+#forecast .wf-week-grid { display:grid; gap:7px; margin:0; padding:0; list-style:none; }
+#forecast .wf-week-day { display:grid; grid-template-columns:minmax(3.3rem,.85fr) minmax(0,2fr) minmax(3.6rem,1fr); align-items:center; gap:clamp(4px,2vw,12px); padding:9px clamp(7px,2vw,14px); margin:0; border:1px solid var(--week-line); border-radius:11px; background:#fff; min-width:0; }
+#forecast .wf-week-date, #forecast .wf-week-rain { min-width:0; display:grid; gap:1px; line-height:1.25; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+#forecast .wf-week-date b { font-size:1rem; }
+#forecast .wf-week-dayname, #forecast .wf-week-rain-label, #forecast .wf-week-note { color:var(--week-muted); font-size:.81rem; }
+#forecast .wf-week-sky { margin:0; font-size:.94rem; font-weight:650; line-height:1.45; overflow-wrap:anywhere; min-width:0; }
+#forecast .wf-week-rain { text-align:right; justify-items:end; }
+#forecast .wf-week-rain-value { color:var(--week-blue); font-size:1.15rem; }
+#forecast .wf-week-rain-value[data-missing] { color:var(--week-muted); font-size:.9rem; }
+#forecast .wf-week-note { margin:10px 0 0; line-height:1.5; }
+@media (min-width:850px) {
+  #forecast .wf-week-grid { grid-template-columns:repeat(7,minmax(0,1fr)); }
+  #forecast .wf-week-day { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr auto; align-items:start; text-align:center; padding:10px 6px; }
+  #forecast .wf-week-date { padding-bottom:6px; border-bottom:1px solid #d7e0ee; }
+  #forecast .wf-week-rain { text-align:center; justify-items:center; margin-top:4px; }
+}
+@media (forced-colors:active) {
+  #forecast .wf-week, #forecast .wf-week-day, #forecast .wf-week-date { border-color:CanvasText; }
+}
+

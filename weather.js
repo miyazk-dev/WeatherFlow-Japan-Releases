@@ -78,21 +78,41 @@
     '今日の最高気温：' + (hasValue(high) ? high + '℃（' + station.area.name + '）' : '発表データなし') + '。路面の状態は気温だけでは判断できません。' :
     chosen + 'の今日：発表済み時間帯の最高降水確率 ' + (chances.length ? Math.max(...chances) + '%' : '未発表') + ' ／ 風 ' + ((windText === null || windText === void 0 ? void 0 : windText.replace(/\s+/g, ' ').trim()) || '未発表');
   }
-  function renderWeek() {var _series$areas;
-    const section = $('wx-week'),list = $('wx-week-list');
+  function renderWeek() {
+    const section = $('wx-week'), list = $('wx-week-list'), note = $('wf-week-note');
     if (!section || !list) return;
-    const weekly = data === null || data === void 0 ? void 0 : data[1],series = forecastSeries(weekly, 'weatherCodes');
-    const region = rowFor(series, area.value) || ((series === null || series === void 0 || (_series$areas = series.areas) === null || _series$areas === void 0 ? void 0 : _series$areas.length) === 1 ? series.areas[0] : null);
-    if (!region) {section.hidden = true;return;}
-    $('wx-week-region').textContent = '発表地域：' + region.area.name + '。選択中の市町村単位の予報ではありません。';
-    const labels = { '100': '晴れ', '200': 'くもり', '300': '雨', '400': '雪' };
-    list.replaceChildren();
-    series.timeDefines.forEach((t, i) => {var _region$weatherCodes, _region$pops;
-      const code = (_region$weatherCodes = region.weatherCodes) === null || _region$weatherCodes === void 0 ? void 0 : _region$weatherCodes[i],pop = (_region$pops = region.pops) === null || _region$pops === void 0 ? void 0 : _region$pops[i];
-      const family = labels[String(code || '')[0] + '00'];
-      if (family) list.append(make('li', dayLabel(t) + '：' + family + (code !== null && code !== void 0 && code.endsWith('00') ? '' : 'を含む予報') + (hasValue(pop) ? ' ／ 降水確率 ' + pop + '%' : '')));
+    const series = forecastSeries(data && data[1], 'weatherCodes');
+    const region = rowFor(series, area.value) || (series && series.areas && series.areas.length === 1 ? series.areas[0] : null);
+    const built = [];
+    const labels = { '1':'晴れ', '2':'くもり', '3':'雨', '4':'雪' };
+    const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
+    if (region && Array.isArray(series.timeDefines)) series.timeDefines.forEach((timestamp, index) => {
+      const date = String(timestamp).slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      const weekday = weekdays[new Date(date + 'T00:00:00Z').getUTCDay()];
+      if (!weekday) return;
+      const code = String((region.weatherCodes || [])[index] || '');
+      const raw = (region.pops || [])[index];
+      const chance = hasValue(raw) && Number(raw) >= 0 && Number(raw) <= 100 ? Number(raw) : null;
+      const family = labels[code.charAt(0)];
+      const item = make('li', '', 'wf-week-day');
+      const day = make('time', '', 'wf-week-date'); day.dateTime = date;
+      day.append(make('b', dayLabel(date)), make('span', weekday + '曜日', 'wf-week-dayname'));
+      const sky = make('p', !family ? '天気は未発表' : (code.slice(1) === '00' ? family : family + 'を含む予報'), 'wf-week-sky');
+      const rain = make('div', '', 'wf-week-rain');
+      const value = make('b', chance === null ? '未発表' : chance + '%', 'wf-week-rain-value');
+      if (chance === null) value.setAttribute('data-missing', '');
+      rain.append(make('span', '降水確率', 'wf-week-rain-label'), value);
+      item.append(day, sky, rain);
+      built.push(item);
     });
-    section.hidden = !list.childElementCount;
+    list.replaceChildren(...built);
+    list.hidden = !built.length;
+    if (note) note.hidden = !built.length;
+    $('wx-week-region').textContent = built.length
+      ? '気象庁の発表地域：' + region.area.name
+      : 'この地域の週間予報は表示できません。別の地域を選ぶか、「予報を更新」をお試しください。';
+    section.hidden = false;
   }
   function renderTemps(days) {
     const temps = forecastSeries(data === null || data === void 0 ? void 0 : data[0], 'temps'),station = rowFor(temps, point.value);
@@ -199,3 +219,4 @@
   }
   start();
 })();
+
