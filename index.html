@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#10162a">
 <title>WeatherFlow Japan｜今日の空を、ひと目で。</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script>try{if(sessionStorage.getItem("wfIntroSeen"))document.documentElement.dataset.repeat="";else sessionStorage.setItem("wfIntroSeen","1")}catch(e){}</script>
 <script defer src="app.js?v=10"></script>
 </head>
@@ -16,7 +16,7 @@
 <header class="header"><div class="wrap bar">
 <a class="brand" href="#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
-<nav aria-label="ページメニュー"><a href="guide.html">使い方</a><a href="#info-weather" data-info="weather">天気を見る</a><a href="releases.html">リリース情報</a><a href="history.html">変更履歴</a><a href="#features">アプリの機能</a><a href="#preview">画面イメージ</a><a href="#android-download" data-android-download>ダウンロード</a><a href="about.html">開発の思い</a><a href="#faq">よくある質問</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><a href="notices.html">運営からのお知らせ</a><a href="sources.html">著作権・ライセンス</a></nav></details>
+<nav aria-label="ページメニュー"><a href="./" aria-current="page">ホーム</a><a href="#info-weather" data-info="weather">天気</a><a href="guide.html">使い方</a><a href="#android-download" data-android-download>ダウンロード</a><a href="#site-info">運営情報</a></nav></details>
 </div></header>
 <main id="main">
 <section class="hero" id="top"><div class="wrap hero-grid">
@@ -81,7 +81,15 @@
 <div class="wx-rain" id="wx-rain" hidden><h2>時間帯別の降水確率</h2><ul id="wx-pops"></ul></div>
 <div id="wx-temps" class="wx-rain" hidden><h2>地点別の予想気温</h2><label for="wx-point">気温の発表地点</label> <select id="wx-point"></select><p class="wx-source">選んだ地域の全体ではなく、表示地点の予報です。</p><ul id="wx-temps-list"></ul></div>
 <p class="wx-notes">出典：<span id="wx-official">気象庁の天気予報</span>。時刻は日本時間。雨雲レーダー、現在地の自動切り替え、気象警報、通知、ウィジェットは Android 版で利用できます。</p>
-</section></div></div></section><nav class="wrap document-links" aria-label="運営情報と規約"><a id="info-notices" href="notices.html">運営からのお知らせ</a><a id="changelog" href="history.html">変更履歴</a><a id="info-terms" href="terms.html">利用規約</a><a id="info-privacy" href="privacy.html">プライバシーポリシー</a><a id="info-licenses" href="sources.html">著作権・ライセンス</a></nav></main>
+</section></div></div></section><section class="wrap site-info" id="site-info" aria-labelledby="site-info-heading">
+<header><p class="label">WEATHERFLOW JAPAN</p><h2 id="site-info-heading">運営情報</h2><p>お知らせ、更新内容、ご利用にあたっての規約と出典です。</p></header>
+<div class="site-info-grid">
+<nav class="site-info-card" aria-label="お知らせ・更新"><h3>お知らせ・更新</h3>
+<a id="info-notices" href="notices.html">運営からのお知らせ</a><a href="releases.html">リリース情報</a>
+<a id="changelog" href="history.html">変更履歴</a><a href="about.html">開発の思い</a></nav>
+<nav class="site-info-card" aria-label="規約と出典"><h3>規約と出典</h3>
+<a id="info-terms" href="terms.html">利用規約</a><a id="info-privacy" href="privacy.html">プライバシーポリシー</a><a id="info-licenses" href="sources.html">著作権・ライセンス</a></nav>
+</div></section></main>
 <footer><div class="wrap download-wrap"><div class="download-entry" id="android-download"><a class="button outline" href="#android-download" data-android-download>Android のダウンロード案内</a><template data-download-template><div class="download-body">
 <p class="label">ANDROID 8.0 以上 · 無料</p>
 <h2>1.0.2 雨雲修正試用版</h2><p>1.0.1 試用版には、アンインストールせず上書きできます。1.0.0 Beta 1 とは別アプリです。</p>

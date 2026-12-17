@@ -219,3 +219,14 @@ html[data-repeat] .doors{display:none}
 .download-install-guide h3{font-size:1.06rem;line-height:1.45;margin:0 0 6px}
 .download-install-guide ol{margin:.55em 0;padding-inline-start:1.35em}
 .download-install-guide li+li{margin-top:.3rem}
+
+.site-info{scroll-margin-top:90px;padding-block:clamp(24px,5vw,50px)}
+.site-info header{margin-bottom:14px}
+.site-info h2{margin:.25em 0;font-size:clamp(1.5rem,4vw,2rem);letter-spacing:0}
+.site-info header p:not(.label){color:var(--muted)}
+.site-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.site-info-card{min-width:0;background:#fff;border:1px solid #b9c5dd;border-radius:14px;padding:13px 16px;color:#17263e}
+.site-info-card h3{font-size:1.03rem;line-height:1.5;margin:0 0 5px}
+.site-info-card a{display:flex;align-items:center;min-height:44px;color:#254777;overflow-wrap:anywhere}
+.site-info-card a+a{border-top:1px solid #d9e1ef}
+.site-info-card a:target{outline:2px solid #315d8d}
