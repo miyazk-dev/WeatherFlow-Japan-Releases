@@ -8,8 +8,14 @@ const cities={札幌:[43.06,141.35],仙台:[38.27,140.87],東京:[35.68,139.76],
 const utc=s=>Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(8,10),+s.slice(10,12),+s.slice(12,14));
 const clock=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const caption=f=>(f.future?'予測 ':'観測 ')+clock.format(utc(f.validtime));
-let entries=[], request=0, timer, pending=false;
-function stop(){clearInterval(timer);timer=undefined;play.textContent='再生';play.setAttribute('aria-pressed','false');}
+let entries=[], request=0, timer, playing=false, replayToken=0, shownIndex=-1;
+function stop(){
+  clearTimeout(timer);timer=undefined;
+  ++replayToken;
+  if(playing) { ++request; if(shownIndex>=0) time.value=String(shownIndex); }
+  playing=false;
+  play.textContent='再生';play.setAttribute('aria-pressed','false');
+}
 async function forecast(id){
   const controller=new AbortController(), t=setTimeout(()=>controller.abort(),8500);
   try {
@@ -80,8 +86,7 @@ async function show(index){
   const f=entries[index], name=city.value;
   if(!f) return false;
   const own=++request;
-  pending=true;
-  if(!timer) status.textContent='雨雲画像を取得中。表示済みの地図はそのままです。';
+  status.textContent=caption(f)+' の画像を取得中。地図上部の時刻は表示済み画像のものです。';
   const z=Number($('zoom').value), [lat,lon]=cities[name], [x,y]=position(lat,lon,z);
   const left=Math.floor(x)-1, top=Math.floor(y)-1;
   const layers=await Promise.all(Array.from({length:9},(_,i)=>{
@@ -89,7 +94,6 @@ async function show(index){
     return Promise.all([img('https://cyberjapandata.gsi.go.jp/xyz/pale/'+tile,'r-base'),readableEcho(f,tile,true)]);
   }));
   if(own!==request) return false;
-  pending=false;
   const missing=layers.some(pair=>pair.some(v=>!v));
   if(!layers.some(pair=>pair[0])||!layers.some(pair=>pair[1])){
     status.textContent='この時刻の地図または雨雲画像を取得できません。別の時刻を選ぶか更新してください。';return false;
@@ -101,7 +105,7 @@ async function show(index){
   map.replaceChildren(grid,pin);
   const label=name+' ／ '+caption(f)+' JST';
   stamp.textContent=label;map.setAttribute('aria-label',label+'の降水レーダー');
-  time.value=String(index);
+  time.value=String(index);shownIndex=index;
   const evidence=layers.map(pair=>counts(pair[1]));
   $('rain-state').textContent=evidence.some(e=>e?.rain)
     ? '表示範囲内に降水域があります。'
@@ -112,7 +116,7 @@ async function show(index){
   return true;
 }
 async function update(){
-  stop();const own=++request;refresh.disabled=time.disabled=play.disabled=true;
+  stop();shownIndex=-1;const own=++request;refresh.disabled=time.disabled=play.disabled=true;
   status.textContent='気象庁の観測・予測時刻を取得中…';
   const [a,b]=await Promise.allSettled([forecast('N1'),forecast('N2')]);
   if(own!==request) return;
@@ -122,7 +126,7 @@ async function update(){
   entries=[...obs,...candidates.filter(f=>f.basetime===last&&utc(f.validtime)>now&&utc(f.validtime)-utc(f.basetime)<=3600000).sort((a,b)=>a.validtime.localeCompare(b.validtime)).map(f=>({...f,future:true}))];
   whenChoices();
   time.replaceChildren(...entries.map((f,i)=>new Option(caption(f),i)));
-  if(!entries.length){pending=false;status.textContent='新しいレーダーデータを取得できません。時間をおいて更新してください。';return;}
+  if(!entries.length){status.textContent='新しいレーダーデータを取得できません。時間をおいて更新してください。';return;}
   time.disabled=false;play.disabled=entries.length<2;
   const start=Math.max(0,obs.length-1), guard=request+1;
   time.value=String(start);
@@ -169,8 +173,29 @@ favorites();
 city.onchange=()=>{stop();if(!refresh.disabled&&entries.length) show(+time.value);};
 $('zoom').onchange=city.onchange;
 time.onchange=()=>{stop();show(+time.value);};refresh.onclick=update;
-play.onclick=()=>{if(timer) return stop();play.textContent='停止';play.setAttribute('aria-pressed','true');let index=+time.value;
- timer=setInterval(async()=>{if(pending) return;index=(index+1)%entries.length;if(!await show(index)) stop();},1600);};
+play.onclick=()=>{
+  if(playing){stop();status.textContent='再生を停止しました。地図上部は最後に表示できた時刻です。';return;}
+  if(entries.length<2) return;
+  const token=++replayToken;
+  playing=true;play.textContent='停止';play.setAttribute('aria-pressed','true');
+  let index=shownIndex>=0?shownIndex:Number(time.value), missed=0;
+  async function next(){
+    if(token!==replayToken) return;
+    index=(index+1)%entries.length;
+    const loaded=await show(index);
+    if(token!==replayToken) return;
+    if(loaded){
+      if(missed) status.textContent='取得できない時刻を飛ばして再生しています。';
+      missed=0;
+    }else{
+      missed++;
+      if(missed>=entries.length){stop();status.textContent='再生できる画像が取得できません。「雨雲を更新」で再試行してください。';return;}
+      status.textContent='取得できない時刻を飛ばします。地図上部は表示済みの時刻です。';
+    }
+    timer=setTimeout(next,loaded?1050:300);
+  }
+  next();
+};
 const from=$('trip-from'), to=$('trip-to'), when=$('trip-time'), duration=$('trip-duration');
 for(const person of Object.keys(cities)){from.add(new Option(person,person));to.add(new Option(person,person));}
 from.value=to.value='長野';
