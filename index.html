@@ -7,16 +7,16 @@
 <meta name="theme-color" content="#10162a">
 <title>WeatherFlow Japan｜今日の空を、ひと目で。</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{if(sessionStorage.getItem("wfIntroSeen"))document.documentElement.dataset.repeat="";else sessionStorage.setItem("wfIntroSeen","1")}catch(e){}</script>
-<script defer src="app.js?v=4"></script>
+<script defer src="app.js?v=5"></script>
 </head>
 <body class="home"><div class="doors" aria-hidden="true"><i></i><i></i></div>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="header"><div class="wrap bar">
 <a class="brand" href="#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
-<nav aria-label="ページメニュー"><a href="guide.html">使い方</a><a href="weather.html">天気を見る</a><a href="releases.html">リリース情報</a><a href="#changelog" data-changelog>変更履歴</a><a href="#features">アプリの機能</a><a href="#preview">画面イメージ</a><a href="#android-download" data-android-download>ダウンロード</a><a href="about.html">開発の思い</a><a href="#faq">よくある質問</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav></details>
+<nav aria-label="ページメニュー"><a href="guide.html">使い方</a><a href="#info-weather" data-info="weather">天気を見る</a><a href="releases.html">リリース情報</a><a href="#changelog" data-changelog>変更履歴</a><a href="#features">アプリの機能</a><a href="#preview">画面イメージ</a><a href="#android-download" data-android-download>ダウンロード</a><a href="about.html">開発の思い</a><a href="#faq">よくある質問</a><a href="#info-privacy" data-info="privacy">プライバシーポリシー</a><a href="#info-terms" data-info="terms">利用規約</a><a href="#info-notices" data-info="notices">運営からのお知らせ</a><a href="#info-licenses" data-info="licenses">著作権・ライセンス</a></nav></details>
 </div></header>
 <main id="main">
 <section class="hero" id="top"><div class="wrap hero-grid">
@@ -24,7 +24,7 @@
 <p class="label"><span class="edition">ANDROID 1.0.1 PREVIEW</span> 日本の天気を知るアプリ</p>
 <h1>出かける前に、<br><em>空をひと目。</em></h1>
 <p class="lead">いま傘を持っていくか、少し待つか。<br class="wide">今日の天気とこれからの雨雲を、ひとつの画面で。</p>
-<div class="actions"><a class="button primary" href="weather.html">ブラウザーで天気を見る</a><a class="button outline" href="#android-download" data-android-download>Android 版の入れ方・ダウンロード</a></div>
+<div class="actions"><a class="button primary" href="#info-weather" data-info="weather">ブラウザーで天気を見る</a><a class="button outline" href="#android-download" data-android-download>Android 版の入れ方・ダウンロード</a></div>
 <p class="subline">ブラウザー版はインストール不要。Android 8.0 以上では、1.0.1 のプレビューを試せます。正式版ではありません。</p>
 </div>
 <div class="hero-art">
@@ -68,26 +68,37 @@
 <div class="facts"><p><b>バージョン</b><span>v1.0.1 Preview 1</span></p><p><b>対応端末</b><span>Android 8.0 以上</span></p><p><b>料金</b><span>無料</span></p><p><b>iPhone / iPad</b><span>インストール不可</span></p></div>
 </div></section>
 <section class="wrap faq" id="faq"><p class="label">よくある質問</p><h2>インストールの前に。</h2>
-<details><summary>iPhone や iPad で使えますか？</summary><p>Android アプリは iPhone・iPad に入れられませんが、<a href="weather.html">ブラウザー版</a>で今日・明日の天気と降水確率を確認できます。</p></details>
+<details><summary>iPhone や iPad で使えますか？</summary><p>Android アプリは iPhone・iPad に入れられませんが、<a href="#info-weather" data-info="weather">ブラウザー版</a>で今日・明日の天気と降水確率を確認できます。</p></details>
 <details><summary>位置情報はどこに保存されますか？</summary><p>現在地から予報エリアを選ぶ処理は端末で行います。開発者のサーバーに GPS 座標は保存しません。この紹介サイトは位置情報を取得しません。アプリで前回取得したおおよその地点や予報は端末内に保存します。</p></details>
 <details><summary>初めて開くときは？</summary><p>「はじめに」で注意を確認し、端末の位置情報を利用するか「設定」で地域を選びます。<a href="guide.html">画面ごとの使い方</a>をご覧ください。</p></details>
 <details><summary>通知だけで、積雪や凍結の判断はできますか？</summary><p>通知は目安です。実機での移動時の切り替えと通知は未検証です。避難や道路の安全判断には、気象庁の警報や道路管理者の情報をご確認ください。</p></details>
 </section>
-</main>
+<section class="wrap info-wrap forecast-wrap" aria-label="ブラウザー版"><details class="info-panel" id="info-weather"><summary>ブラウザーで天気を見る</summary><div class="info-content"><section class="browser-weather" aria-label="地域の天気予報">
+<div class="wx-select"><label>都道府県・予報区<select id="office"><option value="200000">長野県</option></select></label><label>地域<select id="area" disabled><option>読込中</option></select></label><button class="button outline" id="wx-refresh" type="button">予報を更新</button></div>
+<p class="wx-source" id="wx-status" role="status">気象庁の予報を読み込んでいます。</p>
+<noscript><p>予報を表示するには JavaScript を有効にしてください。</p></noscript>
+<div class="wx-days" id="wx-days"></div>
+<div class="wx-rain" id="wx-rain" hidden><h2>時間帯別の降水確率</h2><ul id="wx-pops"></ul></div>
+<div id="wx-temps" class="wx-rain" hidden><h2>地点別の予想気温</h2><label for="wx-point">気温の発表地点</label> <select id="wx-point"></select><p class="wx-source">選んだ地域の全体ではなく、表示地点の予報です。</p><ul id="wx-temps-list"></ul></div>
+<p class="wx-notes">出典：<span id="wx-official">気象庁の天気予報</span>。時刻は日本時間。雨雲レーダー、現在地の自動切り替え、気象警報、通知、ウィジェットは Android 版で利用できます。</p>
+</section></div></details></section><section class="wrap info-wrap" aria-label="運営情報と規約"><h2>お知らせ・ご利用案内</h2><details class="info-panel" id="info-notices"><summary>運営からのお知らせ</summary><div class="info-content"><article><p class="label"><time datetime="2026-12-17">2026年12月17日</time></p><h3>運営からのお知らせ</h3><p>Android 版は試用版です。iPad・iPhone やパソコンではブラウザーで予報を利用できます。試用版と旧ベータは別アプリで、設定は共有されません。</p></article><div data-notice-feed></div></div></details><details class="info-panel" id="info-terms"><summary>利用規約</summary><div class="info-content"><p class="label">改定：2026年12月17日</p><section><h2>対象と対応環境</h2><p>Android 8.0 以上の無料の天気アプリと、ブラウザー版・紹介サイトに適用します。アプリにログイン、広告、課金はありません。iPhone・iPad は ブラウザー版をご利用ください。</p></section><section><h2>プレビューの導入と更新</h2><p>1.0.1 Preview 1 は動作確認版で、正式な 1.0.1 は配布していません。正式版向けの自動ダウンロードは初期状態でオフに設定され、利用者がオンにした場合に限り、通信量制限のない、接続が確認された Wi-Fi で動作します。自動インストールは行わず、Android の確認画面で利用者が選択します。APK はこのサイトのダウンロード案内から取得してください。</p><p>プレビューはテスト署名で別アプリとして入ります。1.0.0 Beta 1 を削除する必要はなく、設定は共有されません。「更新を確認」は確認のみで、更新のインストールはできません。使い方もあわせてご確認ください。</p></section><section><h2>予報・通知は判断の目安</h2><p>配信元の更新、通信や端末の省電力設定などにより、表示や通知が遅れることがあります。路面凍結リスクは推定で、道路の実測や公式警報ではありません。避難・道路通行など安全に関わる判断は、気象庁・自治体・道路管理者の公式情報を確認してください。初回の案内と、画面上の取得時刻を確認してください。古い画像の表示や警報の取得失敗は、無降水や警報なしを意味しません。紹介サイトの雨雲デモは実際の予報ではありません。</p></section><section><h2>第三者のデータ・配布</h2><p>気象情報や地図の出典と利用条件はデータ出典・ライセンスをご確認ください。ソースの閲覧と、GitHub リポジトリの編集権限は別です。第三者に公式版と誤認させる表示や、配信元の利用条件に反する利用はしないでください。</p></section><section><h2>変更・問い合わせ</h2><p>データ提供元や対応環境の変更に伴い、アプリの機能・配布を変更する場合があります。変更履歴はリリース情報、問い合わせには GitHub の公開 Issue が使われます。個人情報は投稿しないでください。</p></section></div></details><details class="info-panel" id="info-privacy"><summary>プライバシーポリシー</summary><div class="info-content"><p class="label">改定：2026年12月17日</p><section><h2>位置情報</h2><p>アプリで「現在地を使う」を選択して許可した場合に限り、アプリを開いている間に取得します。画面を表示している間の取得は画面の操作を妨げずに行います。アプリを閉じた状態で GPS を新たに取得しません。許可を拒否・取り消しても地域固定で利用できます。</p><p>緯度・経度は端末内で予報地域・観測点・地図区画に変換します。緯度・経度そのものを開発者へ送信したり、位置の履歴を開発者のサーバーに保存したりしません。</p></section><section><h2>外部通信とローカル保存</h2><p>公開データの取得には気象庁・国土地理院への通信が発生し、地域番号・地図区画番号や、IP アドレスなど通常の通信情報が相手先に伝わることがあります。</p><p>地域設定、おおよその最終位置、天気のキャッシュ、通知設定などは端末内に保存します。起動時は、最後に取得したおおよその地点や端末内の予報を再利用することがあります。通知やウィジェットの更新は最後に取得した位置または固定地域で行います。アプリのデータ消去またはアンインストールで端末内の保存データを削除できます。プレビューと旧ベータの保存領域は別々です。</p></section><section><h2>お知らせと更新の確認</h2><p>アプリの設定から運営のお知らせや更新情報を確認する際には、GitHub の配信先と通信します。取得のために GPS 座標、地域、通知設定を送信することはありません。通信先には通常の通信情報（IP アドレスなど）が伝わります。プレビューは更新情報の確認に対応しますが、アプリから更新をインストールする機能は無効です。正式版向けの自動ダウンロードをオンにした場合は、Wi-Fi の接続状態と通信量制限の有無を端末内で確認し、条件を満たすと GitHub の配信先からファイルを取得します。初期状態ではオフです。</p></section><section><h2>紹介サイトとダウンロード</h2><p>このサイトは GPS を取得せず、独自の解析タグや広告を設置していません。対応判定にはブラウザーが提供する OS の情報を端末内で使用し、この判定結果や同意のチェック状態を開発者へ送信・保存しません。ブラウザー版は気象庁に地域コードを送って予報を取得し、選んだ地域コードは次に開いたときのためブラウザー内に保存します。サイトデータの消去で削除できます。気象庁との通常の通信では IP アドレスなどが相手先に伝わることがあります。ホスティング、ダウンロード、Issue の利用には GitHub のプライバシーに関する声明が適用されます。</p></section><section><h2>問い合わせと改定</h2><p>アプリとサイトに関する問い合わせはGitHub Issuesへ。公開欄に住所・位置情報・連絡先などを投稿しないでください。データの扱いを変更した場合はこのページを更新します。</p></section></div></details><details class="info-panel" id="info-licenses"><summary>著作権・ライセンスとデータ出典</summary><div class="info-content"><section><h2>著作権・利用許諾</h2><p>WeatherFlow Japan の独自コード、文章、ロゴや画面用イラストの著作権は、各権利者に帰属します。コードの公開・閲覧は、再配布や改変の包括的な許可を意味しません。明示された利用許諾がある箇所は、その条件に従ってください。</p></section>
+<section><h2>気象庁のデータ</h2><p>出典：気象庁。天気予報・アメダス・気象警報・降水ナウキャスト・予報区の公開データを、WeatherFlow Japan が表示用に編集・加工しています。公共データ利用規約（第1.0版）が適用されるデータは、再利用の際に出典を示し、加工した場合はその旨も記載してください。第三者の権利や個別の利用条件がある資料は、それらの条件を優先します。</p><p>気象庁の利用条件（参照先）：<a href="https://www.jma.go.jp/jma/kishou/info/coment.html" target="_blank" rel="noopener">気象庁ホームページについて（別タブ）</a></p></section>
+<section><h2>国土地理院の地図</h2><p>出典：国土地理院「地理院タイル（淡色地図）」。地図に気象庁の雨雲情報を重ねて表示します。地図データを再利用する場合は、地理院タイルに適用される利用条件と出典表記を確認してください。</p><p>地理院タイルの利用条件（参照先）：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル一覧（別タブ）</a></p></section>
+<section><h2>アプリのライブラリと表示例</h2><p>AndroidX、Jetpack Compose、WorkManager、Kotlin の主要ライブラリは Apache License 2.0 のもとで利用しています。個々の依存パッケージにはそれぞれのライセンスが適用されます。これはアプリ全体のライセンスではありません。<a href="https://www.apache.org/licenses/LICENSE-2.0.html" target="_blank" rel="noopener">Apache License 2.0 原文（別タブ）</a>。</p><p>トップの雨雲デモと天気カードは架空の画面例です。本アプリは気象庁・国土地理院の公式アプリではありません。</p></section></div></details></section></main>
 <footer><div class="wrap download-wrap"><details class="download-panel" id="android-download">
 <summary>Android のダウンロード案内</summary>
 <div class="download-body">
 <p class="label">ANDROID 8.0 以上 · 無料</p>
 <h2>1.0.1 Preview 1</h2><p>最新の試用版です。旧ベータ版を消さずに入れられます。設定は引き継がれません。 正式版ではありません。</p>
 <ol><li>下のボタンで Android 用のファイル（APK）を保存する。</li><li>端末の「ダウンロード」でファイルを開き、Android の確認画面に従う。</li></ol>
-<div class="actions"><a class="button primary" href="https://github.com/miyazk-dev/WeatherFlow-Japan-Releases/releases/download/v1.0.1-preview.1/WeatherFlow-Japan-v1.0.1-preview.apk" data-apk>APK をダウンロード</a></div>
-<p class="download-help">iPhone・iPad に APK は入れられません。<a href="weather.html">ブラウザーで天気を見る</a></p>
+<div class="actions"><button type="button" class="button primary" data-apk="https://github.com/miyazk-dev/WeatherFlow-Japan-Releases/releases/download/v1.0.1-preview.1/WeatherFlow-Japan-v1.0.1-preview.apk" disabled>同意して APK をダウンロード</button></div>
+<p class="download-help">この端末で Android アプリを利用できるか、ブラウザーの端末情報で確認します。</p><noscript><p>端末確認と同意のため JavaScript を有効にしてください。</p></noscript>
 </div></details></div><div class="wrap changelog-wrap"><details class="changelog" id="changelog">
 <summary>変更履歴 <span>Android ・ Web</span></summary>
 <div class="changelog-body">
-<article><p class="label">WEB · <time datetime="2026-12-17">2026年12月17日</time></p><h2>インストールと変更履歴を見つけやすく</h2><p>Android ボタンから、ページを離れず対応端末・入れ方・ダウンロードボタンを確認できます。変更履歴も、いま見ているページで開けます。</p></article>
+<article><p class="label">WEB · <time datetime="2026-12-17">2026年12月17日</time></p><h2>端末に合わせたダウンロードとサイト内の案内</h2><p>Android 8.0 以上で規約を確認し、同意してから APK を保存できるようにしました。iPad・iPhone などにはブラウザー版を案内。運営のお知らせ、著作権・ライセンス、変更履歴もページを移動せず確認できます。</p></article>
 <article><p class="label">ANDROID · <time datetime="2026-12-17">2026年12月17日</time></p><h2>v1.0.1 Preview 1</h2><p>起動時に前回の天気を優先表示し、雨雲の更新中も直前の画像を保持。初回の注意、お知らせ、利用規約、更新確認をアプリ内に追加しました。旧ベータとは別アプリで、設定は共有されません。</p></article>
 <article><p class="label">WEB · <time datetime="2026-12-17">2026年12月17日</time></p><h2>ブラウザー版の基本予報を追加</h2><p>地域を選んで、今日・明日の天気、時間帯の降水確率、地点別の予想気温を確認できるようにしました。</p></article>
 <article><p class="label">ANDROID · <time datetime="2026-12-17">2026年12月17日</time></p><h2>v1.0.0 Beta 1</h2><p>現在地の天気、雨雲レーダー、週間予報、気象警報、通知、大小2種類のウィジェットを搭載した最初の公開ベータです。</p></article>
-</div></details></div><div class="wrap foot"><div><a class="brand" href="#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="https://www.jma.go.jp/">気象庁</a> ／ アプリ地図：<a href="https://maps.gsi.go.jp/">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="guide.html">使い方</a><a href="releases.html">リリース情報</a><a href="about.html">開発の思い</a><a href="privacy.html">プライバシー</a><a href="terms.html">利用規約</a><a href="sources.html">データ出典</a></nav></div></footer>
+</div></details></div><div class="wrap foot"><div><a class="brand" href="#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="#info-licenses" data-info="licenses">気象庁</a> ／ アプリ地図：<a href="#info-licenses" data-info="licenses">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="guide.html">使い方</a><a href="releases.html">リリース情報</a><a href="about.html">開発の思い</a><a href="#info-privacy" data-info="privacy">プライバシー</a><a href="#info-terms" data-info="terms">利用規約</a><a href="#info-licenses" data-info="licenses">データ出典</a></nav></div></footer>
 </body></html>
