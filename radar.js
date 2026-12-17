@@ -122,11 +122,65 @@
       crop: factor === 1 ? null : [(x - parentX * factor) * size, (y - parentY * factor) * size, size, size]
     };
   }
+  const loc=$('locate'), unpin=$('unpin'), geoStatus=$('geo-status');
+  const opacity=$('opacity'), opacityLabel=$('opacity-label');
+  const localKey='__position';
+  let fix=null, placeOption=null, locateAttempt=0, lastCity='長野';
+  function forgetPin() {
+    const wasCurrent=city.value===localKey;
+    fix=null;
+    if(placeOption){placeOption.remove();placeOption=null;}
+    if(wasCurrent||!Object.hasOwn(cities,city.value)) city.value=lastCity;
+    unpin.hidden=true;
+    $('save').disabled=false;
+  }
+  function redraw() {
+    stop();
+    if (!refresh.disabled) {
+      if(entries.length) show(shownIndex>=0?shownIndex:Number(time.value));
+      else update();
+    }
+  }
+  loc.onclick=()=>{
+    if(!navigator.geolocation||!window.isSecureContext){
+      geoStatus.textContent='このブラウザーでは現在地を使えません。地点を選んでご利用ください。';return;
+    }
+    const ask=++locateAttempt;
+    loc.disabled=true;geoStatus.textContent='現在地を確認しています。';
+    function finish(){if(ask!==locateAttempt)return false;loc.disabled=false;return true;}
+    navigator.geolocation.getCurrentPosition((result)=>{
+      if(!finish()) return;
+      const lat=result.coords.latitude,lon=result.coords.longitude;
+      if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<20||lat>47||lon<122||lon>155){
+        geoStatus.textContent='日本周辺の位置を確認できませんでした。地点を選んでご利用ください。';return;
+      }
+      if(Object.hasOwn(cities,city.value)) lastCity=city.value;
+      fix=[lat,lon];
+      if(!placeOption){placeOption=new Option('現在地',localKey);city.add(placeOption,0);}
+      city.value=localKey;unpin.hidden=false;$('save').disabled=true;
+      $('save-status').textContent='';
+      geoStatus.textContent=result.coords.accuracy>1500?'おおよその現在地を表示しています。':'現在地を表示しています。';
+      redraw();
+    },(error)=>{
+      if(!finish())return;
+      geoStatus.textContent=error.code===1?'位置情報が許可されていません。ブラウザーの設定で許可するか、地点を選んでください。':'現在地を確認できません。少し待って再試行するか、地点を選んでください。';
+    },{enableHighAccuracy:false,timeout:8500,maximumAge:30000});
+  };
+  unpin.onclick=()=>{
+    ++locateAttempt;loc.disabled=false;forgetPin();
+    geoStatus.textContent='現在地ピンを解除しました。';
+    redraw();
+  };
+  opacity.oninput=()=>{
+    const percent=Number(opacity.value);
+    map.style.setProperty('--radar-opacity',String(percent/100));
+    opacityLabel.textContent=percent===0?'非表示':percent+'%';
+  };
   async function show(index) {
-    const f = entries[index],name = city.value;
-    if (!f) return false;
+    const f = entries[index],selected=city.value, isLocal=selected===localKey, name=isLocal?'現在地':selected;
+    if (!f || !(isLocal?fix:cities[selected])) return false;
     const own = ++request;
-    const z = Number($('zoom').value),_cities$name = _slicedToArray(cities[name], 2),lat = _cities$name[0],lon = _cities$name[1],_position = position(lat, lon, z),_position2 = _slicedToArray(_position, 2),x = _position2[0],y = _position2[1];
+    const z = Number($('zoom').value),_cities$name = _slicedToArray(isLocal?fix:cities[selected], 2),lat = _cities$name[0],lon = _cities$name[1],_position = position(lat, lon, z),_position2 = _slicedToArray(_position, 2),x = _position2[0],y = _position2[1];
     const left = Math.floor(x) - 1,top = Math.floor(y) - 1;
     const layers = await Promise.all(Array.from({ length: 9 }, (_, i) => {
       const tx = left + i % 3,ty = top + Math.floor(i / 3);
@@ -140,7 +194,7 @@
     }
     const grid = document.createElement('div');grid.className = 'r-grid';
     for (const _ref3 of layers) {var _ref4 = _slicedToArray(_ref3, 3);const base = _ref4[0];const echo = _ref4[1];const crop = _ref4[2];const tile = document.createElement('div');if (!base || !echo) tile.className = 'r-tile-missing';if (base) tile.append(base.cloneNode());if (echo) tile.append(clearOverlay(echo, crop));grid.append(tile);}
-    const pin = document.createElement('span');pin.className = 'r-pin';pin.textContent = name;
+    const pin = document.createElement('span');pin.className = isLocal?'r-pin r-pin-current':'r-pin';pin.textContent = name;
     pin.style.left = (x - left) / 3 * 100 + '%';pin.style.top = (y - top) / 3 * 100 + '%';
     map.replaceChildren(grid, pin);
     const label = name + ' ／ ' + caption(f) + ' JST';
@@ -188,11 +242,12 @@
       if (!Object.hasOwn(cities, name)) continue;
       const action = document.createElement('button');action.type = 'button';action.className = 'button outline';
       action.textContent = label + '：' + name;
-      action.onclick = () => {city.value = name;if (entries.length) city.onchange();else if (!refresh.disabled) update();};
+      action.onclick = () => {city.value = name;city.onchange();};
       set.append(action);
     }
   }
   $('save').onclick = () => {
+    if(!Object.hasOwn(cities,city.value)) return;
     try {
       const label = $('slot').value;
       localStorage.setItem(saveKey, JSON.stringify({ ...saved(), [label]: city.value }));
@@ -212,8 +267,12 @@
   };
   try {textSize(localStorage.getItem(largeKey) === '1');} catch {}
   favorites();
-  city.onchange = () => {stop();if (!refresh.disabled && entries.length) show(+time.value);};
-  $('zoom').onchange = city.onchange;
+  city.onchange = () => {
+    ++locateAttempt;loc.disabled=false;
+    if(city.value!==localKey){lastCity=city.value;forgetPin();geoStatus.textContent='';}
+    redraw();
+  };
+  $('zoom').onchange = redraw;
   async function goTo(index) {
     if (!entries[index] || refresh.disabled) return;
     stop();
@@ -294,6 +353,6 @@
   };
   document.addEventListener('visibilitychange', () => {if (document.hidden) stop();});
   const autoLoad = () => {if (!entries.length && !refresh.disabled) update();};
-  if (['#live-radar', '#commute'].includes(location.hash)) autoLoad();
+  if (document.querySelector('[data-radar-page]') || ['#live-radar', '#commute'].includes(location.hash)) autoLoad();
   if ('IntersectionObserver' in window) {const observer = new IntersectionObserver((e) => {if (e.some((x) => x.isIntersecting)) {observer.disconnect();autoLoad();}});observer.observe($('title'));observer.observe($('trip-check'));}
 })();

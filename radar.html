@@ -1,0 +1,37 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10162a"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=sky1"><link rel="stylesheet" href="radar.css?v=pin1"><script defer src="app.js?v=sky1"></script><title>雨雲レーダー｜WeatherFlow Japan</title><script defer src="radar.js?v=pin1"></script></head><body class="inner"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
+<a class="brand" href="./#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
+<details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
+<nav aria-label="ページメニュー"><a href="./">ホーム</a><a href="weather.html#web-tools" >天気</a><a href="guide.html">使い方</a><a href="#android-download" data-android-download>ダウンロード</a><a href="./#site-info">運営情報</a></nav></details>
+</div></header>
+<main id="main" data-radar-page><div class="wrap r-page-intro"><p><a href="./">ホーム</a> ／ 雨雲レーダー</p><h1>雨雲のいま・これから</h1><p>観測と最長60分先の予測。地点を選ぶか「現在地にピン」で地図を合わせられます。</p><nav aria-label="レーダー関連"><a href="#live-radar">地図と時刻</a> <a href="#commute">通学・帰宅</a> <a href="rain-guide.html">雨雲の見方</a></nav></div><section class="wrap" id="live-radar" aria-labelledby="r-title">
+<div class="r-heading"><h2 id="r-title">雨雲レーダー</h2><a href="weather.html#forecast">地域の天気 →</a></div>
+<div class="r-dashboard">
+<div class="r-controls r-location"><label>地点<select id="r-city"></select></label><label>範囲<select id="r-zoom"><option value="9">周辺</option><option value="7">広域</option><option value="6">さらに広域</option></select></label></div>
+<div class="r-position"><button class="button outline" id="r-locate" type="button">現在地にピン</button><button class="button outline" id="r-unpin" type="button" hidden>ピンを解除</button></div>
+<p id="r-geo-status" role="status" class="r-geo-status"></p>
+<p id="r-status" role="status"></p>
+<div class="r-map-frame"><p id="r-stamp"></p><div id="r-map" role="img" aria-label="雨雲レーダー地図"></div></div>
+<div class="r-controls r-timeline"><label>時刻（日本時間）<select id="r-time" disabled><option>—</option></select></label><button class="button outline" id="r-play" type="button" aria-pressed="false" disabled>再生</button><button class="button outline" id="r-refresh" type="button">更新</button></div>
+<div class="r-time-travel" role="group" aria-label="レーダーの時間操作">
+<label for="r-seek">時間を動かす</label><input id="r-seek" type="range" min="0" max="0" value="0" disabled>
+<div class="r-step"><button class="button outline" id="r-prev" type="button" disabled>← 前の時刻</button><button class="button outline" id="r-latest" type="button" disabled>最新の観測</button><button class="button outline" id="r-next" type="button" disabled>次の時刻 →</button></div>
+</div>
+<label class="r-opacity" for="r-opacity">雨雲の濃さ <output id="r-opacity-label" for="r-opacity">86%</output><input id="r-opacity" type="range" min="0" max="100" value="86"></label>
+<p class="r-legend">降水の強さ：<span aria-hidden="true" class="r-legend-colors"></span> 弱い → 強い</p>
+<p id="r-rain-state" class="r-rain-state"></p>
+<div class="r-controls r-extra" id="r-favorites" aria-label="保存した都市"></div>
+<details class="r-options"><summary>再生・地点・文字の設定</summary><div class="r-controls r-extra"><label>再生する範囲<select id="r-mode"><option value="all">観測と予測</option><option value="obs">観測だけ</option><option value="future">予測だけ</option></select></label><label>再生速度<select id="r-speed"><option value="1050">標準</option><option value="550">速い</option><option value="1750">ゆっくり</option></select></label></div><div class="r-controls r-extra"><button class="button outline" id="r-large" type="button" aria-pressed="false">文字を大きく</button><label>保存先<select id="r-slot"><option>自宅</option><option>学校</option><option>よく行く駅</option></select></label><button class="button outline" id="r-save" type="button">選んだ地点を保存</button></div><p class="wx-source" id="r-save-status" role="status"></p><p id="r-scale-note" class="wx-source"></p><p>都市の保存先はこのブラウザー内です。現在地ピンは保存されません。</p></details>
+</div>
+<p class="wx-notes"><a href="https://www.jma.go.jp/bosai/nowc/">出典：気象庁 高解像度降水ナウキャスト</a> ／ 国土地理院 地理院タイル（淡色地図）。視認性のため弱い降水の色を調整し、地図に重ねて表示。予測は最長60分先の目安です。<a href="sources.html">出典とライセンス</a></p>
+<noscript><p>雨雲レーダーには JavaScript が必要です。</p></noscript><p class="wt-back"><a href="weather.html#web-tools">天気の機能一覧へ</a></p></section><section class="wrap wx-rain" id="commute"><h2>通学・帰宅の雨チェック</h2>
+<p>出発と到着の時刻に、選んだ都市の中心付近に降水エコーがあるか確認できます。位置情報は取得しません。</p>
+<div class="r-controls"><label>出発地<select id="r-trip-from"></select></label><label>到着地<select id="r-trip-to"></select></label><label>出発時刻<select id="r-trip-time"></select></label><label>所要時間<select id="r-trip-duration"><option value="10">10分</option><option value="20">20分</option><option value="30">30分</option><option value="45">45分</option></select></label><button type="button" class="button outline" id="r-trip-check" disabled>降水をチェック</button></div>
+<p class="wx-source" id="r-trip-status" role="status">雨雲を取得すると出発時刻を選べます。データは最大60分先までです。</p><ul id="r-trip-list"></ul>
+<p class="wt-back"><a href="weather.html#web-tools">天気の機能一覧へ</a></p></section></main><footer><div class="wrap download-wrap"><div class="download-entry" id="android-download"><a class="button outline" href="#android-download" data-android-download>Android のダウンロード案内</a><template data-download-template><div class="download-body">
+<p class="label">ANDROID 8.0 以上 · 無料</p>
+<h2>1.0.5 Plusウィジェットの無料ベータ</h2><p>1.0.3・1.0.4試用版には、アンインストールせず上書きできます。1.0.0 Beta 1 とは別アプリです。</p>
+<ol><li>下のボタンで Android 用のファイル（APK）を保存する。</li><li>端末の「ダウンロード」でファイルを開き、Android の確認画面に従う。</li></ol>
+<div class="actions"><button type="button" class="button primary" data-apk="WeatherFlow-Japan-v1.0.5-plus-beta.apk" disabled>同意して APK をダウンロード</button></div>
+<p class="download-help">この端末で Android アプリを利用できるか、ブラウザーの端末情報で確認します。</p><noscript><p>端末確認と同意のため JavaScript を有効にしてください。</p></noscript>
+</div></template><noscript><p>ダウンロードの端末確認と規約への同意を行うには JavaScript を有効にしてください。</p></noscript></div></div><div class="wrap foot"><div><a class="brand" href="./#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="sources.html">気象庁</a> ／ アプリ地図：<a href="sources.html">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="guide.html">使い方</a><a href="releases.html">リリース情報</a><a href="about.html">開発の思い</a><a href="notices.html">運営からのお知らせ</a><a href="history.html">変更履歴</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="sources.html">著作権・ライセンス</a></nav></div></footer>
+</body></html>
