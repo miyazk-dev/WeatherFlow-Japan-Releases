@@ -46,3 +46,51 @@ if (location.hash === '#changelog') {
   const history = document.getElementById('changelog');
   if (history) history.open = true;
 }
+
+(() => {
+  const triggers = document.querySelectorAll('a[data-android-download]');
+  if (!triggers.length) return;
+  const dialog = document.createElement('dialog');
+  if (typeof dialog.showModal !== 'function') {
+    triggers.forEach(link => link.addEventListener('click', () => {
+      const fallback = document.getElementById(link.hash.slice(1));
+      if (fallback) fallback.open = true;
+    }));
+    return;
+  }
+  dialog.className = 'download-dialog';
+  dialog.setAttribute('aria-labelledby', 'android-dialog-title');
+  const header = document.createElement('div');
+  header.className = 'download-dialog-head';
+  const title = document.createElement('h2');
+  title.id = 'android-dialog-title';
+  title.textContent = 'Android 版のダウンロード';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = '閉じる';
+  close.className = 'button outline';
+  close.autofocus = true;
+  close.addEventListener('click', () => dialog.close());
+  header.append(title, close);
+  dialog.append(header);
+  document.body.append(dialog);
+  let invoker;
+  dialog.addEventListener('close', () => {
+    if (invoker && invoker.getClientRects().length) invoker.focus({preventScroll:true});
+    else document.querySelector('#site-menu summary')?.focus({preventScroll:true});
+  });
+  triggers.forEach(link => {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return;
+      const template = document.getElementById(link.hash.slice(1))?.querySelector('.download-body');
+      if (!template || dialog.open) return;
+      event.preventDefault();
+      invoker = link;
+      dialog.querySelector('.download-body')?.remove();
+      dialog.append(template.cloneNode(true));
+      dialog.showModal();
+      close.focus();
+    });
+  });
+})();
