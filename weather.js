@@ -1,0 +1,140 @@
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const office = $('office'), area = $('area'), point = $('wx-point');
+  const refresh = $('wx-refresh'), status = $('wx-status'), official = $('wx-official');
+  const base = 'https://www.jma.go.jp/bosai/';
+  const backed = new Map(), known = new Set(['200000']);
+  const preference = 'wfWebForecast';
+  const dateJapan = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit',day:'2-digit'});
+  let config, data, officeLoaded, requestId = 0;
+  function readChoice() { try { return JSON.parse(localStorage.getItem(preference)) || {}; } catch { return {}; } }
+  function save() { try { localStorage.setItem(preference, JSON.stringify({office:office.value,area:area.value})); } catch {} }
+  async function json(url) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(url, {signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return await response.json();
+    } finally { clearTimeout(timer); }
+  }
+  const dayLabel = d => d.slice(5,7).replace(/^0/,'') + '/' + d.slice(8,10).replace(/^0/,'');
+  const make = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  const hasValue = v => typeof v === 'string' && /^-?\d+$/.test(v);
+  function forecastSeries(report, field) { return report?.timeSeries?.find(s => s.areas?.some(a => Array.isArray(a[field]))); }
+  function rowFor(s, code) { return s?.areas?.find(a => a.area?.code === code); }
+  function render() {
+    if (!data || officeLoaded !== office.value) return;
+    const report = data[0], code = area.value;
+    const sky = forecastSeries(report, 'weathers'), row = rowFor(sky, code);
+    const today = dateJapan.format(new Date());
+    const tomorrow = dateJapan.format(new Date(Date.now() + 86400000));
+    const days = [today,tomorrow];
+    const daily = $('wx-days'), pops = $('wx-pops');
+    daily.replaceChildren(); pops.replaceChildren();
+    for(const [index, date] of days.entries()) {
+      const i = sky?.timeDefines?.findIndex(t => t.startsWith(date));
+      const value = i >= 0 ? row?.weathers?.[i] : null;
+      const card = make('article', '', 'wx-day');
+      card.append(make('h2', (index ? '明日' : '今日') + ' · ' + dayLabel(date)), make('p', value?.replace(/\s+/g, ' ').trim() || '発表データなし'));
+      daily.append(card);
+    }
+    const precip = forecastSeries(report,'pops'), pr = rowFor(precip,code);
+    precip?.timeDefines?.forEach((t,i) => {
+      if (!days.includes(t.slice(0,10))) return;
+      const hour = +t.slice(11,13), v = pr?.pops?.[i];
+      pops.append(make('li',dayLabel(t) + ' ' + hour + '〜' + (hour+6) + '時：' + (hasValue(v) ? v + '%' : '発表なし')));
+    });
+    $('wx-rain').hidden = !pops.childElementCount;
+    renderTemps(days);
+  }
+  function renderTemps(days) {
+    const temps = forecastSeries(data?.[0],'temps'), station = rowFor(temps,point.value);
+    const list = $('wx-temps-list');
+    list.replaceChildren();
+    if (!station) { $('wx-temps').hidden = true; return; }
+    days.forEach((d,i) => {
+      const max = temps.timeDefines.findIndex(t => t.startsWith(d+'T09'));
+      const min = i ? temps.timeDefines.findIndex(t => t.startsWith(d+'T00')) : -1;
+      const low = station.temps[min], high = station.temps[max];
+      const parts = [hasValue(high) ? '最高 '+high+'℃' : null,hasValue(low) ? '最低 '+low+'℃' : null].filter(Boolean);
+      if (parts.length) list.append(make('li', (i ? '明日' : '今日')+'：'+parts.join(' ／ ')));
+    });
+    if (!list.childElementCount) list.append(make('li','発表データなし'));
+    $('wx-temps').hidden = false;
+  }
+  function message(report, cached) {
+    const time = report.reportDatetime;
+    return (cached ? '再取得できないため取得済みの予報を表示。 ' : '') + (report.publishingOffice || '気象庁') + (time ? ' · '+dayLabel(time)+' '+time.slice(11,16)+' 発表（日本時間）' : '');
+  }
+  function activate(next, code, old, cached) {
+    const sky = forecastSeries(next[0],'weathers');
+    if (!sky?.areas?.length) throw new Error('Invalid forecast');
+    const stationBefore = point.value;
+    data = next; officeLoaded = code;
+    area.replaceChildren(...sky.areas.map(x => new Option(x.area.name,x.area.code)));
+    if (Array.from(area.options).some(o => o.value === old)) area.value = old;
+    area.disabled = false;
+    const stations = forecastSeries(next[0],'temps')?.areas || [];
+    point.replaceChildren(...stations.map(x => new Option(x.area.name,x.area.code)));
+    if (Array.from(point.options).some(o => o.value === stationBefore)) point.value = stationBefore;
+    status.textContent = message(next[0],cached);
+    render(); save();
+  }
+  async function load() {
+    const code = office.value, id = ++requestId;
+    if (!known.has(code)) return;
+    const saved = readChoice();
+    const old = officeLoaded === code ? area.value : saved.office === code ? saved.area : undefined;
+    area.disabled = true;
+    point.disabled = true;
+    $('wx-days').replaceChildren(); $('wx-rain').hidden = true; $('wx-temps').hidden = true;
+    official.href = base+'forecast/#area_type=offices&area_code='+code;
+    status.textContent = '気象庁の予報を読み込んでいます。';
+    try {
+      const next = await json(base+'forecast/data/forecast/'+code+'.json');
+      if (id !== requestId) return;
+      activate(next,code,old,false);
+      backed.set(code,next);
+    } catch {
+      if (id !== requestId) return;
+      const prev = backed.get(code);
+      if (prev) activate(prev,code,old,true);
+      else status.textContent = '予報を取得できません。「予報を更新」または気象庁のページをご利用ください。';
+    } finally {
+      if (id === requestId) point.disabled = false;
+    }
+  }
+  office.addEventListener('change',load);
+  area.addEventListener('change',() => { render(); save(); });
+  point.addEventListener('change',render);
+  refresh.addEventListener('click',load);
+  async function start() {
+    try {
+      config = await json(base+'common/const/area.json');
+      const groups = Object.values(config.centers).map(center => {
+        const g = document.createElement('optgroup');
+        g.label = center.name;
+        (center.children || []).filter(code => /^\d{6}$/.test(code) && config.offices[code]).forEach(code => {
+          known.add(code);
+          g.append(new Option(config.offices[code].name,code));
+        });
+        return g;
+      });
+      if (groups.some(g => g.children.length)) office.replaceChildren(...groups);
+      const saved = readChoice().office;
+      office.value = known.has(saved) ? saved : '200000';
+    } catch {
+      if (!office.options.length) office.append(new Option('長野県','200000'));
+      office.value = '200000';
+    }
+    load();
+  }
+  start();
+})();

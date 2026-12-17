@@ -1,0 +1,17 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10162a"><title>ブラウザーで天気を見る｜WeatherFlow Japan</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=3"><script defer src="app.js?v=2"></script><script defer src="weather.js?v=1"></script></head><body class="inner"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
+<a class="brand" href="./#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
+<details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
+<nav aria-label="ページメニュー"><a href="weather.html">天気を見る</a><a href="./#features">アプリの機能</a><a href="./#preview">画面イメージ</a><a href="./#download">ダウンロード</a><a href="about.html">開発の思い</a><a href="./#faq">よくある質問</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav></details>
+</div></header>
+<main id="main">
+<header class="inner-hero weather-hero"><div class="wrap"><p class="label">WEATHERFLOW / WEB</p><h1>今日と明日の天気</h1><p class="lead">地域を選んで、天気と時間帯ごとの降水確率を確認。</p></div></header>
+<section class="wrap browser-weather" aria-label="地域の天気予報">
+<div class="wx-select"><label>都道府県・予報区<select id="office"><option value="200000">長野県</option></select></label><label>地域<select id="area" disabled><option>読込中</option></select></label><button class="button outline" id="wx-refresh" type="button">予報を更新</button></div>
+<p class="wx-source" id="wx-status" role="status">気象庁の予報を読み込んでいます。</p>
+<noscript><p>表示には JavaScript が必要です。<a href="https://www.jma.go.jp/bosai/forecast/">気象庁の天気予報</a>をご利用ください。</p></noscript>
+<div class="wx-days" id="wx-days"></div>
+<div class="wx-rain" id="wx-rain" hidden><h2>時間帯別の降水確率</h2><ul id="wx-pops"></ul></div>
+<div id="wx-temps" class="wx-rain" hidden><h2>地点別の予想気温</h2><label for="wx-point">気温の発表地点</label> <select id="wx-point"></select><p class="wx-source">選んだ地域の全体ではなく、表示地点の予報です。</p><ul id="wx-temps-list"></ul></div>
+<p class="wx-notes">出典：<a id="wx-official" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=200000">気象庁の天気予報</a>。時刻は日本時間。雨雲レーダー、現在地の自動切り替え、気象警報、通知、ウィジェットは <a href="./#download">Android 版</a>で利用できます。</p>
+</section></main><footer><div class="wrap foot"><div><a class="brand" href="./#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="https://www.jma.go.jp/">気象庁</a> ／ アプリ地図：<a href="https://maps.gsi.go.jp/">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="about.html">開発の思い</a><a href="privacy.html">プライバシー</a><a href="terms.html">利用規約</a><a href="sources.html">データ出典</a><a href="https://github.com/miyazk-dev/WeatherFlow-Japan/commits/main/">変更履歴</a></nav></div></footer>
+</body></html>
