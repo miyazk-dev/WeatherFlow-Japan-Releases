@@ -56,12 +56,22 @@ function counts(image,crop){
     return {rain,unknown};
   } catch { return null; }
 }
-function clearOverlay(image){
-  if(!image || image.crossOrigin!=='anonymous' || image.naturalWidth!==256 || image.naturalHeight!==256) return image?.cloneNode();
+function rawOverlay(image,crop){
+  const node=image.cloneNode();
+  if(!crop) return node;
+  const box=document.createElement('div');box.className='r-echo r-cropped';box.setAttribute('aria-hidden','true');
+  const [x,y,w,h]=crop;
+  node.className='r-crop-image';
+  Object.assign(node.style,{width:256/w*100+'%',height:256/h*100+'%',left:-x/w*100+'%',top:-y/h*100+'%'});
+  box.append(node); return box;
+}
+function clearOverlay(image,crop){
+  if(image.crossOrigin!=='anonymous' || image.naturalWidth!==256 || image.naturalHeight!==256) return rawOverlay(image,crop);
   const layer=document.createElement('canvas');layer.width=layer.height=256;layer.className='r-echo';layer.setAttribute('aria-hidden','true');
   try {
     const out=layer.getContext('2d',{willReadFrequently:true});
-    out.drawImage(image,0,0);
+    out.imageSmoothingEnabled=false;
+    out.drawImage(image,...(crop||[0,0,256,256]),0,0,256,256);
     const pixels=out.getImageData(0,0,256,256), a=pixels.data;
     for(let i=0;i<a.length;i+=4){
       if(a[i+3]<100) continue;
@@ -71,7 +81,7 @@ function clearOverlay(image){
       else if(rgb===0x218cff){a[i]=7;a[i+1]=96;a[i+2]=190;}
     }
     out.putImageData(pixels,0,0);return layer;
-  } catch {return image.cloneNode();}
+  } catch {return rawOverlay(image,crop);}
 }
 const position=(lat,lon,z)=>{
  const n=2**z;
@@ -82,6 +92,13 @@ const readableEcho=async(f,tile,fallback)=>{
  const url=echoUrl(f,tile), image=await img(url,'r-echo',true);
  return image || (fallback?await img(url,'r-echo'):null);
 };
+// Use the same overview rain tiles in both wide views. Zoom 7 is the
+// exact geographic quarter of a zoom-6 slippy-map tile, not a new dataset.
+function overviewTile(z,x,y){
+  if(z!==7) return {url:z+'/'+x+'/'+y+'.png',crop:null};
+  const parentX=Math.floor(x/2), parentY=Math.floor(y/2);
+  return {url:'6/'+parentX+'/'+parentY+'.png',crop:[(x-parentX*2)*128,(y-parentY*2)*128,128,128]};
+}
 async function show(index){
   const f=entries[index], name=city.value;
   if(!f) return false;
@@ -90,23 +107,25 @@ async function show(index){
   const z=Number($('zoom').value), [lat,lon]=cities[name], [x,y]=position(lat,lon,z);
   const left=Math.floor(x)-1, top=Math.floor(y)-1;
   const layers=await Promise.all(Array.from({length:9},(_,i)=>{
-    const tile=z+'/'+(left+i%3)+'/'+(top+Math.floor(i/3))+'.png';
-    return Promise.all([img('https://cyberjapandata.gsi.go.jp/xyz/pale/'+tile,'r-base'),readableEcho(f,tile,true)]);
+    const tx=left+i%3, ty=top+Math.floor(i/3);
+    const tile=z+'/'+tx+'/'+ty+'.png', overview=overviewTile(z,tx,ty);
+    return Promise.all([img('https://cyberjapandata.gsi.go.jp/xyz/pale/'+tile,'r-base'),readableEcho(f,overview.url,true),overview.crop]);
   }));
   if(own!==request) return false;
-  const missing=layers.some(pair=>pair.some(v=>!v));
+  const missing=layers.some(([base,echo])=>!base||!echo);
   if(!layers.some(pair=>pair[0])||!layers.some(pair=>pair[1])){
     status.textContent='この時刻の地図または雨雲画像を取得できません。別の時刻を選ぶか更新してください。';return false;
   }
   const grid=document.createElement('div');grid.className='r-grid';
-  for(const pair of layers){const tile=document.createElement('div'); if(pair.some(v=>!v)) tile.className='r-tile-missing'; if(pair[0]) tile.append(pair[0].cloneNode()); if(pair[1]) tile.append(clearOverlay(pair[1]));grid.append(tile);}
+  for(const [base,echo,crop] of layers){const tile=document.createElement('div');if(!base||!echo) tile.className='r-tile-missing';if(base) tile.append(base.cloneNode());if(echo) tile.append(clearOverlay(echo,crop));grid.append(tile);}
   const pin=document.createElement('span');pin.className='r-pin';pin.textContent=name;
   pin.style.left=(x-left)/3*100+'%';pin.style.top=(y-top)/3*100+'%';
   map.replaceChildren(grid,pin);
   const label=name+' ／ '+caption(f)+' JST';
   stamp.textContent=label;map.setAttribute('aria-label',label+'の降水レーダー');
   time.value=String(index);shownIndex=index;
-  const evidence=layers.map(pair=>counts(pair[1]));
+  const evidence=layers.map(([,echo,crop])=>counts(echo,crop));
+  $('scale-note').textContent=z===7?'「さらに広域」と同じ降水画像を、今の地図範囲に合わせて拡大しています。表示範囲の外にある降水は見えません。':z===6?'「広域」と同じ降水画像で、より広い範囲を表示しています。':'周辺は別の、細かい範囲の降水画像を使います。';
   $('rain-state').textContent=evidence.some(e=>e?.rain)
     ? '表示範囲内に降水域があります。'
     : evidence.every(e=>e && e.unknown===0)
