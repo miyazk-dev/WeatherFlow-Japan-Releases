@@ -140,3 +140,7 @@ html[data-repeat] .doors{display:none}
 .wx-rain{margin-top:18px;background:#e8edfa;border:1px solid #c8d1eb;border-radius:14px;padding:15px 18px}
 .wx-rain h2{font-size:1.2rem;margin-top:0}.wx-rain ul{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:0}.wx-rain li{color:#263956;background:#fff;border:1px solid #c1cbe2;border-radius:7px;padding:5px 9px;font-size:.9rem;overflow-wrap:anywhere}.wx-rain select{width:auto}.wx-notes{color:var(--muted);margin-top:18px;font-size:.9rem}
 @media(max-width:420px){.wx-select label{flex-basis:100%}.wx-select .button{width:100%}.wx-rain{padding-inline:12px}}
+.release-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);align-items:start;gap:16px;padding-block:28px 52px}
+.release-card{background:#fff;border:1px solid #c7d0e6;border-radius:17px;padding:clamp(16px,3vw,28px);min-width:0}
+.release-card h2{font-size:clamp(1.4rem,3vw,2rem);margin-block:.25em .4em}.release-card p+ p{margin-top:10px}.release-card ul{padding-inline-start:1.25em}.release-card details{margin-top:18px;overflow-wrap:anywhere}.release-card summary{min-height:44px;align-content:center;cursor:pointer;font-weight:750}.release-pill{display:inline-flex;background:#e2eaff;padding:3px 8px;border-radius:5px}.release-aside{background:#eceff9}.release-web{grid-column:1/-1}.release-web .button{margin-top:12px}.menu nav a[aria-current="page"]{background:#344466}
+@media(max-width:760px){.release-grid{grid-template-columns:1fr}.release-card .actions .button{max-width:100%}}
