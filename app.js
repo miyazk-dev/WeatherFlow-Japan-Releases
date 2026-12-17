@@ -211,22 +211,29 @@ document.addEventListener('click', event => {
     const helpText = make('p','download-help','保存が始まらない場合は、Chrome でこのページを開き、もう一度お試しください。');
     helpText.hidden = true;
     actions.after(helpText);
-    let requestedAt = -Infinity;
-    check.addEventListener('change', () => { apk.disabled = !check.checked; });
     const packages = new Set(['WeatherFlow-Japan-v1.0.1-preview.apk', 'WeatherFlow-Japan-v1.0.0-debug.apk']);
-    apk.addEventListener('click', () => {
-      if (!check.checked || !packages.has(url) || performance.now() - requestedAt < 1500) return;
-      requestedAt = performance.now();
-      // Set visible feedback synchronously, before the native download starts.
-      // The browser handles transfer progress and any install confirmations.
+    const link = make('a','button primary','同意して APK をダウンロード');
+    if (packages.has(url)) {
+      link.href = new URL(url, location.href).href;
+      link.download = url;
+    }
+    // Use a direct user tap on a native download link, not a synthetic click.
+    // Before consent, no actionable download link is in the rendered page.
+    check.addEventListener('change', () => {
+      if (check.checked && link.hasAttribute('href')) apk.replaceWith(link);
+      else {
+        link.replaceWith(apk);
+        status.textContent = '';
+        helpText.hidden = true;
+      }
+    });
+    link.addEventListener('click', event => {
+      if (!check.checked || !packages.has(url)) {
+        event.preventDefault();
+        return;
+      }
       status.textContent = 'APK の保存をリクエストしました。端末のダウンロード通知をご確認ください。';
       helpText.hidden = false;
-      const anchor = document.createElement('a');
-      anchor.href = new URL(url, location.href).href;
-      anchor.download = url;
-      document.body.append(anchor);
-      anchor.click();
-      anchor.remove();
     });
   }
   function templateFor(id) {
