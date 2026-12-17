@@ -7,16 +7,16 @@
 <meta name="theme-color" content="#10162a">
 <title>WeatherFlow Japan｜今日の空を、ひと目で。</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script>try{if(sessionStorage.getItem("wfIntroSeen"))document.documentElement.dataset.repeat="";else sessionStorage.setItem("wfIntroSeen","1")}catch(e){}</script>
-<script defer src="app.js?v=2"></script>
+<script defer src="app.js?v=3"></script>
 </head>
 <body class="home"><div class="doors" aria-hidden="true"><i></i><i></i></div>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="header"><div class="wrap bar">
 <a class="brand" href="#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
-<nav aria-label="ページメニュー"><a href="guide.html">使い方</a><a href="weather.html">天気を見る</a><a href="releases.html">リリース情報</a><a href="#features">アプリの機能</a><a href="#preview">画面イメージ</a><a href="#download">ダウンロード</a><a href="about.html">開発の思い</a><a href="#faq">よくある質問</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav></details>
+<nav aria-label="ページメニュー"><a href="guide.html">使い方</a><a href="weather.html">天気を見る</a><a href="releases.html">リリース情報</a><a href="#changelog" data-changelog>変更履歴</a><a href="#features">アプリの機能</a><a href="#preview">画面イメージ</a><a href="#download">ダウンロード</a><a href="about.html">開発の思い</a><a href="#faq">よくある質問</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav></details>
 </div></header>
 <main id="main">
 <section class="hero" id="top"><div class="wrap hero-grid">
@@ -24,7 +24,7 @@
 <p class="label"><span class="edition">ANDROID 1.0.1 PREVIEW</span> 日本の天気を知るアプリ</p>
 <h1>出かける前に、<br><em>空をひと目。</em></h1>
 <p class="lead">いま傘を持っていくか、少し待つか。<br class="wide">今日の天気とこれからの雨雲を、ひとつの画面で。</p>
-<div class="actions"><a class="button primary" href="weather.html">ブラウザーで天気を見る</a><a class="button outline" href="#download">Android アプリを入手</a></div>
+<div class="actions"><a class="button primary" href="weather.html">ブラウザーで天気を見る</a><a class="button outline" href="https://github.com/miyazk-dev/WeatherFlow-Japan-Releases/releases/download/v1.0.1-preview.1/WeatherFlow-Japan-v1.0.1-preview.apk">Android 試用版をダウンロード</a></div>
 <p class="subline">ブラウザー版はインストール不要。Android 8.0 以上では、1.0.1 のプレビューを試せます。正式版ではありません。</p>
 </div>
 <div class="hero-art">
@@ -63,8 +63,8 @@
 <section class="wrap story"><div><p class="label">開発の思い</p><h2>天気を調べる時間を、短く。</h2><p>機能を増やすより先に、玄関で知りたいことをひと目で分かるように。</p></div><a class="button outline" href="about.html">開発の思いを読む</a></section>
 <section class="wrap" id="download"><div class="install">
 <div><p class="label">ダウンロード</p><h2>1.0.1 プレビューを試す。</h2><p>1.0.0 Beta 1 と並べて使える別アプリです。設定は引き継がれません。正式な 1.0.1 はまだ配布していません。</p><div class="actions">
-<a class="button primary" href="releases.html">リリース情報・ダウンロード</a>
-<a class="button outline" href="guide.html">入れ方・使い方</a></div></div>
+<a class="button primary" href="https://github.com/miyazk-dev/WeatherFlow-Japan-Releases/releases/download/v1.0.1-preview.1/WeatherFlow-Japan-v1.0.1-preview.apk">1.0.1 試用版 APK をダウンロード</a>
+<a class="button outline" href="guide.html">入れ方・使い方</a></div><p class="subline"><a href="releases.html">リリース情報</a> ・ <a href="#changelog" data-changelog>変更履歴</a></p></div>
 <div class="facts"><p><b>バージョン</b><span>v1.0.1 Preview 1</span></p><p><b>対応端末</b><span>Android 8.0 以上</span></p><p><b>料金</b><span>無料</span></p><p><b>iPhone / iPad</b><span>インストール不可</span></p></div>
 </div></section>
 <section class="wrap faq" id="faq"><p class="label">よくある質問</p><h2>インストールの前に。</h2>
@@ -74,5 +74,12 @@
 <details><summary>通知だけで、積雪や凍結の判断はできますか？</summary><p>通知は目安です。実機での移動時の切り替えと通知は未検証です。避難や道路の安全判断には、気象庁の警報や道路管理者の情報をご確認ください。</p></details>
 </section>
 </main>
-<footer><div class="wrap foot"><div><a class="brand" href="#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="https://www.jma.go.jp/">気象庁</a> ／ アプリ地図：<a href="https://maps.gsi.go.jp/">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="guide.html">使い方</a><a href="releases.html">リリース情報</a><a href="about.html">開発の思い</a><a href="privacy.html">プライバシー</a><a href="terms.html">利用規約</a><a href="sources.html">データ出典</a><a href="https://github.com/miyazk-dev/WeatherFlow-Japan/commits/main/">変更履歴</a></nav></div></footer>
+<footer><div class="wrap changelog-wrap"><details class="changelog" id="changelog">
+<summary>変更履歴 <span>Android ・ Web</span></summary>
+<div class="changelog-body">
+<article><p class="label">WEB · <time datetime="2026-12-17">2026年12月17日</time></p><h2>インストールと変更履歴を見つけやすく</h2><p>ホームの Android ボタンから 1.0.1 試用版の APK を直接ダウンロードできるようにしました。変更履歴は、いま見ているページで開けます。</p></article>
+<article><p class="label">ANDROID · <time datetime="2026-12-17">2026年12月17日</time></p><h2>v1.0.1 Preview 1</h2><p>起動時に前回の天気を優先表示し、雨雲の更新中も直前の画像を保持。初回の注意、お知らせ、利用規約、更新確認をアプリ内に追加しました。旧ベータとは別アプリで、設定は共有されません。</p></article>
+<article><p class="label">WEB · <time datetime="2026-12-17">2026年12月17日</time></p><h2>ブラウザー版の基本予報を追加</h2><p>地域を選んで、今日・明日の天気、時間帯の降水確率、地点別の予想気温を確認できるようにしました。</p></article>
+<article><p class="label">ANDROID · <time datetime="2026-12-17">2026年12月17日</time></p><h2>v1.0.0 Beta 1</h2><p>現在地の天気、雨雲レーダー、週間予報、気象警報、通知、大小2種類のウィジェットを搭載した最初の公開ベータです。</p></article>
+</div></details></div><div class="wrap foot"><div><a class="brand" href="#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="https://www.jma.go.jp/">気象庁</a> ／ アプリ地図：<a href="https://maps.gsi.go.jp/">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="guide.html">使い方</a><a href="releases.html">リリース情報</a><a href="about.html">開発の思い</a><a href="privacy.html">プライバシー</a><a href="terms.html">利用規約</a><a href="sources.html">データ出典</a></nav></div></footer>
 </body></html>

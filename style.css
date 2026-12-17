@@ -144,3 +144,13 @@ html[data-repeat] .doors{display:none}
 .release-card{background:#fff;border:1px solid #c7d0e6;border-radius:17px;padding:clamp(16px,3vw,28px);min-width:0}
 .release-card h2{font-size:clamp(1.4rem,3vw,2rem);margin-block:.25em .4em}.release-card p+ p{margin-top:10px}.release-card ul{padding-inline-start:1.25em}.release-card details{margin-top:18px;overflow-wrap:anywhere}.release-card summary{min-height:44px;align-content:center;cursor:pointer;font-weight:750}.release-pill{display:inline-flex;background:#e2eaff;padding:3px 8px;border-radius:5px}.release-aside{background:#eceff9}.release-web{grid-column:1/-1}.release-web .button{margin-top:12px}.menu nav a[aria-current="page"]{background:#344466}
 @media(max-width:760px){.release-grid{grid-template-columns:1fr}.release-card .actions .button{max-width:100%}}
+.menu nav{max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);overflow-y:auto}
+.changelog-wrap{margin-bottom:20px}
+.changelog{scroll-margin-top:96px;background:#fff;border:1px solid #b9c5dd;border-radius:14px;overflow:hidden}
+.changelog summary{font-weight:750;cursor:pointer;min-height:44px;padding:10px 15px;align-content:center}
+.changelog summary span{font-size:.875rem;margin-left:.65em;color:var(--muted)}
+.changelog-body{padding:0 15px 16px}
+.changelog-body article{padding:12px 0 0;border-top:1px solid #d4deec}
+.changelog-body article+article{margin-top:13px}
+.changelog-body h2{font-size:1.12rem;letter-spacing:0;margin:.25em 0}
+.changelog-body p:not(.label){color:var(--muted)}

@@ -35,3 +35,14 @@ frames.forEach((button, i) => button.addEventListener('click', () => { stop(); s
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 controls.hidden = false;
 }
+
+document.querySelectorAll('[data-changelog]').forEach(link => {
+  link.addEventListener('click', () => {
+    const history = document.getElementById('changelog');
+    if (history) history.open = true;
+  });
+});
+if (location.hash === '#changelog') {
+  const history = document.getElementById('changelog');
+  if (history) history.open = true;
+}
