@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="WeatherFlow Japan は、今日の天気、雨雲の動き、週間予報を見やすくまとめた無料の Android 天気アプリです。">
+<meta name="theme-color" content="#edf6fb">
+<title>WeatherFlow Japan｜今日の空を、ひと目で。</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="header"><div class="wrap bar">
+<a class="brand" href="#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
+<details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
+<nav aria-label="ページメニュー"><a href="#features">アプリの機能</a><a href="#preview">画面イメージ</a><a href="#download">ダウンロード</a><a href="#faq">よくある質問</a><a href="https://github.com/miyazk-dev/WeatherFlow-Japan">開発ソース</a></nav></details>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="wrap hero-grid">
+<div>
+<p class="label">日本の天気を知る Android アプリ</p>
+<h1>今日の空を、<br><em>ひと目で。</em></h1>
+<p class="lead">家を出る前に、雨は降りそうか。移動先では、傘が要るか。現在地の天気と雨雲の動きを、ひとつのアプリで。</p>
+<div class="actions"><a class="button primary" href="#download">Android ベータ版を試す</a><a class="button outline" href="#preview">画面イメージを見る</a></div>
+<p class="subline">Android 8.0 以上 · 無料 · 広告・ログインなし</p>
+</div>
+<div class="hero-art">
+<svg class="isobars" viewBox="0 0 540 485" aria-hidden="true"><g fill="none" stroke="#87d5be" stroke-opacity=".29" stroke-width="1.4"><ellipse cx="315" cy="232" rx="267" ry="124" transform="rotate(-32 315 232)"/><ellipse cx="309" cy="235" rx="236" ry="107" transform="rotate(-32 309 235)"/><ellipse cx="303" cy="238" rx="203" ry="89" transform="rotate(-32 303 238)"/><ellipse cx="297" cy="241" rx="169" ry="71" transform="rotate(-32 297 241)"/><ellipse cx="291" cy="244" rx="133" ry="54" transform="rotate(-32 291 244)"/></g></svg>
+<p class="art-label">WEATHERFLOW JAPAN</p>
+<div class="phone">
+<div class="phone-top"><span>WeatherFlow</span><span class="status">サンプル</span></div>
+<div class="weather-title"><div><p>現在地の天気</p><h2>長野市</h2></div><svg class="cloud" width="64" height="53" viewBox="0 0 72 55" aria-hidden="true"><circle cx="48" cy="17" r="13" fill="#ffc957"/><path d="M18 44a10 10 0 0 1-1-20 17 17 0 0 1 32 3 9 9 0 1 1 7 17z" fill="#ebf7ff"/></svg></div>
+<div class="reading"><div><strong>8<span>°</span></strong><p>晴れのちくもり</p></div><div class="ring"><span><b>30%</b><small>降水確率</small></span></div></div>
+<div class="hours"><div><span>12時</span><b>9°</b></div><div><span>15時</span><b>8°</b></div><div><span>18時</span><b>5°</b></div></div>
+<p class="updated">更新 09:00 ／ 表示例</p>
+</div>
+<div class="signal"><span class="dot"></span>雨雲の動きもひと目で</div>
+<p class="art-note">画面イメージ・架空の気象データ</p>
+</div></div></section>
+<section class="wrap tools-section" id="features">
+<p class="label">アプリの機能</p><h2>出かける前に、知りたいことから。</h2>
+<div class="features">
+<article><span class="tile" aria-hidden="true">◎</span><h3>いまいる場所の天気</h3><p>位置情報を許可すると、現在地に合わせて予報エリアを選択。降水確率と週間天気、最新の更新時刻が分かります。</p></article>
+<article><span class="tile mint" aria-hidden="true">≋</span><h3>時間を動かす雨雲レーダー</h3><p>観測と予測を切り替え、雨雲の移動をアニメーションで確認。アメダスの観測値や気象警報も見られます。</p></article>
+<article><span class="tile gold" aria-hidden="true">▦</span><h3>アプリを開かずに確認</h3><p>ホーム画面には大小2種類のウィジェット。雨雲接近・大雪・路面凍結リスクの目安は通知で確認できます。</p></article>
+</div></section>
+<section class="demo" id="preview"><div class="wrap demo-grid">
+<div><p class="label">画面を試す</p><h2>雨雲は、どっちへ？</h2><p>時刻を切り替えるか、再生ボタンで雨雲の移動を見てみよう。このデモはサンプルで、現在の予報ではありません。</p><p>端末のダークモードに対応。通信できないときは、取得済みの天気と更新時刻を表示します。</p></div>
+<div class="radar"><div class="radar-top"><strong>雨雲レーダー</strong><span class="status">サンプル</span></div>
+<svg viewBox="0 0 600 216" class="map" role="img" aria-label="雨雲が西から東に移動する模式図">
+<defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#416b78" stroke-width="1"/></pattern></defs>
+<rect width="600" height="216" fill="#12394e"/><rect width="600" height="216" fill="url(#grid)"/>
+<path d="M0 173 82 142 105 123 151 125 207 78 250 101 315 71 347 88 391 53 460 48 531 9 600 0V216H0Z" fill="#235b60" stroke="#6aa39a" stroke-width="2"/>
+<path d="M0 206 67 176 141 174 199 133 275 145 343 116 419 114 468 86 550 74 600 52M102 216 167 193 221 190 285 163 334 179 400 152 478 147 600 103" fill="none" stroke="#88b7ac" stroke-opacity=".5"/>
+<g id="rain" style="--x:0px"><path d="M45 61Q74 42 105 56Q128 46 148 69Q171 72 178 95Q190 119 164 136Q135 148 108 133Q62 145 49 119Q20 99 45 61Z" fill="#3d8ae3" opacity=".85"/><path d="M73 72Q110 63 126 78Q151 80 146 106Q134 126 97 117Q68 121 65 96Z" fill="#64dbc1" opacity=".9"/><path d="M102 81Q135 76 134 95Q126 111 104 104Q87 96 102 81Z" fill="#ffe08a"/></g>
+<circle cx="348" cy="142" r="5" fill="#f7fcff"/><circle cx="348" cy="142" r="11" fill="none" stroke="#f7fcff" stroke-opacity=".55"/>
+</svg>
+<div class="radar-controls" hidden id="radar-controls"><button type="button" id="auto" aria-pressed="false">再生</button><div class="times" role="group" aria-label="サンプル時刻"><button type="button" aria-pressed="true" data-frame="0">いま</button><button type="button" aria-pressed="false" data-frame="1">15分後</button><button type="button" aria-pressed="false" data-frame="2">30分後</button></div></div>
+<p id="frame-text" aria-live="polite">いま：雨雲は西側</p></div></div></section>
+<section class="wrap" id="download"><div class="install">
+<div><p class="label">ダウンロード</p><h2>Android で試す。</h2><p>検証用のベータ版です。正式版とは署名が異なるため、正式版への切り替え時に再インストールが必要になる場合があります。</p><div class="actions">
+<a class="button primary" href="https://github.com/miyazk-dev/WeatherFlow-Japan-Releases/releases/tag/v1.0.0-beta.1">GitHub でベータ版を入手</a>
+<a class="button outline" href="https://github.com/miyazk-dev/WeatherFlow-Japan">開発ソースを見る</a></div></div>
+<div class="facts"><p><b>バージョン</b><span>v1.0.0 Beta 1</span></p><p><b>対応端末</b><span>Android 8.0 以上</span></p><p><b>料金</b><span>無料</span></p><p><b>iPhone / iPad</b><span>インストール不可</span></p></div>
+</div></section>
+<section class="wrap faq" id="faq"><p class="label">よくある質問</p><h2>インストールの前に。</h2>
+<details><summary>iPhone や iPad で使えますか？</summary><p>このアプリは Android 専用です。iPhone・iPad ではサイトの画面イメージを閲覧できますが、APK のインストールやアプリの実行はできません。</p></details>
+<details><summary>位置情報はどこに保存されますか？</summary><p>現在地から予報エリアを選ぶ処理は端末で行います。開発者のサーバーに GPS 座標は保存しません。この紹介サイトは位置情報を取得しません。</p></details>
+<details><summary>通知だけで、積雪や凍結の判断はできますか？</summary><p>通知は目安です。実機での移動時の切り替えと通知は未検証です。避難や道路の安全判断には、気象庁の警報や道路管理者の情報をご確認ください。</p></details>
+</section>
+</main>
+<footer><div class="wrap foot"><div><a class="brand" href="#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="https://www.jma.go.jp/">気象庁</a> ／ アプリ地図：<a href="https://maps.gsi.go.jp/">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><a href="https://github.com/miyazk-dev/WeatherFlow-Japan/commits/main/">変更履歴</a></div></footer>
+</body></html>
