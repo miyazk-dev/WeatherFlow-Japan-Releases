@@ -47,20 +47,7 @@
 <article><span class="tile mint" aria-hidden="true">≋</span><h3>時間を動かす雨雲レーダー</h3><p>観測と予測を切り替えられます。新しい画像を取得している間は、表示済みの画像とその時刻が残ります。</p></article>
 <article><span class="tile gold" aria-hidden="true">▦</span><h3>アプリを開かずに確認</h3><p>ホーム画面には大小2種類のウィジェット。雨雲接近・大雪・路面凍結リスクの目安は通知で確認できます。</p></article>
 </div></section>
-<section class="demo" id="preview"><div class="wrap demo-grid">
-<div><p class="label">画面を試す</p><h2>雨雲は、どっちへ？</h2><p>時刻を切り替えるか、再生ボタンで雨雲の移動を見てみよう。このデモはサンプルで、現在の予報ではありません。</p><p>端末のダークモードに対応。通信できないときは、取得済みの天気と更新時刻を表示します。</p></div>
-<div class="radar"><div class="radar-top"><strong>雨雲レーダー</strong><span class="status">サンプル</span></div>
-<svg viewBox="0 0 600 216" class="map" role="img" aria-label="雨雲が西から東に移動する模式図">
-<defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#416b78" stroke-width="1"/></pattern></defs>
-<rect width="600" height="216" fill="#12394e"/><rect width="600" height="216" fill="url(#grid)"/>
-<path d="M0 173 82 142 105 123 151 125 207 78 250 101 315 71 347 88 391 53 460 48 531 9 600 0V216H0Z" fill="#235b60" stroke="#6aa39a" stroke-width="2"/>
-<path d="M0 206 67 176 141 174 199 133 275 145 343 116 419 114 468 86 550 74 600 52M102 216 167 193 221 190 285 163 334 179 400 152 478 147 600 103" fill="none" stroke="#88b7ac" stroke-opacity=".5"/>
-<g id="rain" style="--x:0px"><path d="M45 61Q74 42 105 56Q128 46 148 69Q171 72 178 95Q190 119 164 136Q135 148 108 133Q62 145 49 119Q20 99 45 61Z" fill="#3d8ae3" opacity=".85"/><path d="M73 72Q110 63 126 78Q151 80 146 106Q134 126 97 117Q68 121 65 96Z" fill="#64dbc1" opacity=".9"/><path d="M102 81Q135 76 134 95Q126 111 104 104Q87 96 102 81Z" fill="#ffe08a"/></g>
-<circle cx="348" cy="142" r="5" fill="#f7fcff"/><circle cx="348" cy="142" r="11" fill="none" stroke="#f7fcff" stroke-opacity=".55"/>
-</svg>
-<div class="radar-controls" hidden id="radar-controls"><button type="button" id="auto" aria-pressed="false">再生</button><div class="times" role="group" aria-label="サンプル時刻"><button type="button" aria-pressed="true" data-frame="0">いま</button><button type="button" aria-pressed="false" data-frame="1">15分後</button><button type="button" aria-pressed="false" data-frame="2">30分後</button></div></div>
-<p id="frame-text" aria-live="polite">いま：雨雲は西側</p></div></div></section>
-<section class="wrap story"><div><p class="label">開発の思い</p><h2>天気を調べる時間を、短く。</h2><p>機能を増やすより先に、玄関で知りたいことをひと目で分かるように。</p></div><a class="button outline" href="about.html">開発の思いを読む</a></section>
+<section class="demo" id="preview"><div class="wrap"><p class="label">ブラウザーで見る</p><h2>雨雲は、どっちへ？</h2><p>インストール不要。雨雲の観測と最長60分先の予測を確認できます。</p><a class="button outline" href="weather.html#live-radar">雨雲レーダーを開く</a></div></section><section class="wrap story"><div><p class="label">開発の思い</p><h2>天気を調べる時間を、短く。</h2><p>機能を増やすより先に、玄関で知りたいことをひと目で分かるように。</p></div><a class="button outline" href="about.html">開発の思いを読む</a></section>
 <section class="wrap" id="download"><div class="install">
 <div><p class="label">ダウンロード</p><h2>1.0.2 雨雲修正試用版</h2><p>雨雲の読み込みを改善しました。1.0.1 試用版には削除せず上書きできます。正式版ではありません。</p><div class="actions">
 <a class="button primary" href="#android-download" data-android-download>Android 版をダウンロード</a>
@@ -80,7 +67,7 @@
 <div class="wx-days" id="wx-days"></div>
 <div class="wx-rain" id="wx-rain" hidden><h2>時間帯別の降水確率</h2><ul id="wx-pops"></ul></div>
 <div id="wx-temps" class="wx-rain" hidden><h2>地点別の予想気温</h2><label for="wx-point">気温の発表地点</label> <select id="wx-point"></select><p class="wx-source">選んだ地域の全体ではなく、表示地点の予報です。</p><ul id="wx-temps-list"></ul></div>
-<p class="wx-notes">出典：<span id="wx-official">気象庁の天気予報</span>。時刻は日本時間。雨雲レーダー、現在地の自動切り替え、気象警報、通知、ウィジェットは Android 版で利用できます。</p>
+<p class="wx-notes">出典：<span id="wx-official">気象庁の天気予報</span>。時刻は日本時間。現在地の自動切り替え、気象警報、通知、ウィジェットは Android 版で利用できます。</p>
 </section></div></div></section><section class="wrap site-info" id="site-info" aria-labelledby="site-info-heading">
 <header><p class="label">WEATHERFLOW JAPAN</p><h2 id="site-info-heading">運営情報</h2><p>お知らせ、更新内容、ご利用にあたっての規約と出典です。</p></header>
 <div class="site-info-grid">

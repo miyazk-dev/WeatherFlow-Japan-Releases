@@ -53,6 +53,23 @@
     });
     $('wx-rain').hidden = !pops.childElementCount;
     renderTemps(days);
+    renderWeek();
+  }
+  function renderWeek() {
+    const section=$('wx-week'), list=$('wx-week-list');
+    if(!section || !list) return;
+    const weekly=data?.[1], series=forecastSeries(weekly,'weatherCodes');
+    const region=rowFor(series,area.value) || (series?.areas?.length===1 ? series.areas[0] : null);
+    if (!region) { section.hidden=true; return; }
+    $('wx-week-region').textContent='発表地域：'+region.area.name+'。選択中の市町村単位の予報ではありません。';
+    const labels={'100':'晴れ','200':'くもり','300':'雨','400':'雪'};
+    list.replaceChildren();
+    series.timeDefines.forEach((t,i)=>{
+      const code=region.weatherCodes?.[i], pop=region.pops?.[i];
+      const family=labels[String(code||'')[0]+'00'];
+      if(family) list.append(make('li',dayLabel(t)+'：'+family+(code?.endsWith('00')?'':'を含む予報')+(hasValue(pop)?' ／ 降水確率 '+pop+'%':'')));
+    });
+    section.hidden=!list.childElementCount;
   }
   function renderTemps(days) {
     const temps = forecastSeries(data?.[0],'temps'), station = rowFor(temps,point.value);
@@ -87,6 +104,13 @@
     status.textContent = message(next[0],cached);
     render(); save();
   }
+  const savedReports = 'wfWebLastForecast';
+  function storedReport(code) {
+    try {
+      const snapshot=JSON.parse(localStorage.getItem(savedReports));
+      return snapshot?.code===code && Date.now()-snapshot.at<24*3600000 && Array.isArray(snapshot.next) && snapshot.next[0]?.timeSeries ? snapshot.next : null;
+    } catch { return null; }
+  }
   async function load() {
     const code = office.value, id = ++requestId;
     if (!known.has(code)) return;
@@ -94,7 +118,7 @@
     const old = officeLoaded === code ? area.value : saved.office === code ? saved.area : undefined;
     area.disabled = true;
     point.disabled = true;
-    $('wx-days').replaceChildren(); $('wx-rain').hidden = true; $('wx-temps').hidden = true;
+    $('wx-days').replaceChildren(); $('wx-rain').hidden = true; $('wx-temps').hidden = true; if($('wx-week')) $('wx-week').hidden=true;
     official.href = base+'forecast/#area_type=offices&area_code='+code;
     status.textContent = '気象庁の予報を読み込んでいます。';
     try {
@@ -102,9 +126,10 @@
       if (id !== requestId) return;
       activate(next,code,old,false);
       backed.set(code,next);
+      try { localStorage.setItem(savedReports,JSON.stringify({code,next,at:Date.now()})); } catch {}
     } catch {
       if (id !== requestId) return;
-      const prev = backed.get(code);
+      const prev = backed.get(code) || storedReport(code);
       if (prev) activate(prev,code,old,true);
       else status.textContent = '予報を取得できません。「予報を更新」または気象庁のページをご利用ください。';
     } finally {
@@ -132,7 +157,12 @@
       office.value = known.has(saved) ? saved : '200000';
     } catch {
       if (!office.options.length) office.append(new Option('長野県','200000'));
-      office.value = '200000';
+      const offline=readChoice().office;
+      if (/^\d{6}$/.test(offline||'') && offline!=='200000' && storedReport(offline)) {
+        known.add(offline);
+        office.append(new Option(storedReport(offline)[0].publishingOffice || '保存済みの予報区',offline));
+        office.value=offline;
+      } else office.value = '200000';
     }
     load();
   }
