@@ -1,0 +1,16 @@
+ .plus-wrap{padding-block:1.25rem 3.5rem}
+.plus-badge{background:#dbeafe;color:#12213b;border:1px solid #8aa1c0;border-radius:.7rem;padding:.75rem 1rem;font-weight:750}
+.plus-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1.2rem 2rem}
+.plus-card,.plus-answers{background:#17243c;color:#f7faff;border:1px solid #647795;border-radius:1rem;padding:clamp(.9rem,3vw,1.7rem);min-width:0}
+.plus-card{display:flex;flex-direction:column;align-items:flex-start}
+.plus-card-highlight{background:#102e40;border-color:#8bc9d8}
+.plus-card h2,.plus-answers h2,.plus-answers h3{color:#f7faff;margin-block:.5rem}
+.plus-kicker{color:#bcebf3;font-weight:800;letter-spacing:.08em;margin:0}
+.plus-price{font-size:1.25rem;font-weight:800;margin:.25rem 0}
+.plus-card ul{padding-inline-start:1.2rem;margin-block:.75rem 1.25rem;overflow-wrap:anywhere}
+.plus-action{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.5rem .8rem;margin-top:auto;border:1px solid #b8cfef;background:#edf4ff;color:#13243f;border-radius:.55rem;font-weight:800;text-decoration:none}
+.plus-action:hover,.plus-action:focus-visible{color:#13243f;background:#dbeafe;text-decoration:underline}
+.plus-primary{background:#b8f0f6;border-color:#b8f0f6;color:#102634}
+.plus-answers a{color:#bcebf3;text-decoration:underline}
+.hero .plus-home-link{color:#c9e7ff;text-decoration:underline}
+@media(max-width:620px){.plus-plans{grid-template-columns:1fr}}
