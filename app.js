@@ -6,6 +6,7 @@ document.addEventListener('click', event => { if (menu.open && !menu.contains(ev
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.open) { menu.open = false; trigger.focus(); } });
 const auto = document.querySelector('#auto');
 const controls = document.querySelector('#radar-controls');
+if (controls) {
 const frames = [...controls.querySelectorAll('[data-frame]')];
 const labels = ['いま：雨雲は西側','15分後：雨雲は中央付近へ','30分後：雨雲は東側へ'];
 const rain = document.querySelector('#rain');
@@ -33,3 +34,4 @@ auto.addEventListener('click', () => {
 frames.forEach((button, i) => button.addEventListener('click', () => { stop(); show(i); }));
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 controls.hidden = false;
+}
