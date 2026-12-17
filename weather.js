@@ -61,7 +61,22 @@
     });
     $('wx-rain').hidden = !pops.childElementCount;
     renderTemps(days);
+    renderOutdoor(code,today,wind,windRow,precip,pr);
     renderWeek();
+  }
+  function renderOutdoor(code,today,wind,windRow,precip,pr) {
+    const mode=$('wx-outdoor-mode'), summary=$('wx-outdoor-summary');
+    if(!mode || !summary) return;
+    const chosen=area.selectedOptions[0]?.textContent || '選択地域';
+    const idx=wind?.timeDefines?.findIndex(t=>t.startsWith(today));
+    const windText=idx>=0 ? windRow?.winds?.[idx] : null;
+    const chances=(precip?.timeDefines || []).map((t,i)=>t.startsWith(today)?pr?.pops?.[i]:null).filter(hasValue).map(Number).filter(v=>v>=0&&v<=100);
+    const temp=forecastSeries(data?.[0],'temps'), station=rowFor(temp,point.value);
+    const highIndex=temp?.timeDefines?.findIndex(t=>t.startsWith(today+'T09'));
+    const high=highIndex>=0?station?.temps?.[highIndex]:null;
+    summary.textContent=mode.value==='winter'
+      ? '今日の最高気温：'+(hasValue(high)?high+'℃（'+station.area.name+'）':'発表データなし')+'。路面の状態は気温だけでは判断できません。'
+      : chosen+'の今日：発表済み時間帯の最高降水確率 '+(chances.length?Math.max(...chances)+'%':'未発表')+' ／ 風 '+(windText?.replace(/\s+/g,' ').trim()||'未発表');
   }
   function renderWeek() {
     const section=$('wx-week'), list=$('wx-week-list');
@@ -126,6 +141,7 @@
     const old = officeLoaded === code ? area.value : saved.office === code ? saved.area : undefined;
     area.disabled = true;
     point.disabled = true;
+    if($('wx-outdoor-summary')) $('wx-outdoor-summary').textContent='この地域の予報を読み込み中、または未取得です。';
     $('wx-days').replaceChildren(); $('wx-rain').hidden = true; $('wx-temps').hidden = true; if($('wx-week')) $('wx-week').hidden=true;
     official.href = base+'forecast/#area_type=offices&area_code='+code;
     status.textContent = '気象庁の予報を読み込んでいます。';
@@ -147,6 +163,11 @@
   office.addEventListener('change',load);
   area.addEventListener('change',() => { render(); save(); });
   point.addEventListener('change',render);
+  const outdoor=$('wx-outdoor-mode');
+  if(outdoor){
+    try {outdoor.value=localStorage.getItem('wfOutdoorMode')==='winter'?'winter':'sport';} catch{}
+    outdoor.addEventListener('change',()=>{try{localStorage.setItem('wfOutdoorMode',outdoor.value);}catch{}render();});
+  }
   refresh.addEventListener('click',load);
   async function start() {
     try {

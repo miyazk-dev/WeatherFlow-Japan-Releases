@@ -230,7 +230,7 @@ document.addEventListener('click', event => {
     const installNote = make('p','download-help','このページから自動でインストールはできません。保存が始まらない場合は、Android の Chrome でこのページを開き直してください。');
     installGuide.append(installHeading,steps,installNote);
     actions.after(installGuide);
-    const packages = new Set(['WeatherFlow-Japan-v1.0.2-radar-preview.apk', 'WeatherFlow-Japan-v1.0.1-preview.apk', 'WeatherFlow-Japan-v1.0.0-debug.apk']);
+    const packages = new Set(['WeatherFlow-Japan-v1.0.3-preview.apk','WeatherFlow-Japan-v1.0.2-radar-preview.apk', 'WeatherFlow-Japan-v1.0.1-preview.apk', 'WeatherFlow-Japan-v1.0.0-debug.apk']);
     const link = make('a','button primary','同意して APK をダウンロード');
     if (packages.has(url)) {
       link.href = new URL(url, location.href).href;

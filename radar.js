@@ -3,7 +3,7 @@
 const $ = id => document.getElementById('r-'+id);
 const [city,time,play,refresh,map,stamp,status] = ['city','time','play','refresh','map','stamp','status'].map($);
 const root='https://www.jma.go.jp/bosai/jmatile/data/nowc/';
-const palette=new Set([0xf2f2ff,0xa0d2ff,0x218cff,0x0041ff,0xfafa00,0xff9900,0xff2800,0xb40068]);
+const palette=new Set([0xf2f2ff,0xa0d2ff,0x218cff,0x0041ff,0xfafa00,0xfaf500,0xff9900,0xff2800,0xb40068]);
 const cities={札幌:[43.06,141.35],仙台:[38.27,140.87],東京:[35.68,139.76],長野:[36.65,138.18],新潟:[37.92,139.04],名古屋:[35.17,136.91],大阪:[34.69,135.50],広島:[34.39,132.46],高松:[34.34,134.05],福岡:[33.59,130.40],那覇:[26.21,127.68]};
 const utc=s=>Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(8,10),+s.slice(10,12),+s.slice(12,14));
 const clock=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -50,6 +50,23 @@ function counts(image,crop){
     return {rain,unknown};
   } catch { return null; }
 }
+function clearOverlay(image){
+  if(!image || image.crossOrigin!=='anonymous' || image.naturalWidth!==256 || image.naturalHeight!==256) return image?.cloneNode();
+  const layer=document.createElement('canvas');layer.width=layer.height=256;layer.className='r-echo';layer.setAttribute('aria-hidden','true');
+  try {
+    const out=layer.getContext('2d',{willReadFrequently:true});
+    out.drawImage(image,0,0);
+    const pixels=out.getImageData(0,0,256,256), a=pixels.data;
+    for(let i=0;i<a.length;i+=4){
+      if(a[i+3]<100) continue;
+      const rgb=(a[i]<<16)|(a[i+1]<<8)|a[i+2];
+      if(rgb===0xf2f2ff){a[i]=88;a[i+1]=157;a[i+2]=223;}
+      else if(rgb===0xa0d2ff){a[i]=43;a[i+1]=128;a[i+2]=207;}
+      else if(rgb===0x218cff){a[i]=7;a[i+1]=96;a[i+2]=190;}
+    }
+    out.putImageData(pixels,0,0);return layer;
+  } catch {return image.cloneNode();}
+}
 const position=(lat,lon,z)=>{
  const n=2**z;
  return [n*(lon+180)/360,n*(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2];
@@ -78,7 +95,7 @@ async function show(index){
     status.textContent='この時刻の地図または雨雲画像を取得できません。別の時刻を選ぶか更新してください。';return false;
   }
   const grid=document.createElement('div');grid.className='r-grid';
-  for(const pair of layers){const tile=document.createElement('div'); if(pair.some(v=>!v)) tile.className='r-tile-missing'; tile.append(...pair.filter(Boolean).map(node=>node.cloneNode()));grid.append(tile);}
+  for(const pair of layers){const tile=document.createElement('div'); if(pair.some(v=>!v)) tile.className='r-tile-missing'; if(pair[0]) tile.append(pair[0].cloneNode()); if(pair[1]) tile.append(clearOverlay(pair[1]));grid.append(tile);}
   const pin=document.createElement('span');pin.className='r-pin';pin.textContent=name;
   pin.style.left=(x-left)/3*100+'%';pin.style.top=(y-top)/3*100+'%';
   map.replaceChildren(grid,pin);
