@@ -1,11 +1,58 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10162a"><meta name="description" content="WeatherFlow Japan の Android ベータ版ダウンロード、更新内容、対応端末とインストール時の注意。"><title>リリース情報｜WeatherFlow Japan</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=11"><script defer src="app.js?v=13"></script></head><body class="inner"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10162a"><meta name="description" content="WeatherFlow Japan の Android ベータ版ダウンロード、更新内容、対応端末とインストール時の注意。"><title>リリース情報｜WeatherFlow Japan</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=11"><script defer src="app.js?v=13"></script>
+<style>
+.release-hub {padding-block:clamp(1.2rem,4vw,2.6rem);color:#eef3ff}
+.release-hub a {color:#bce7ff;text-decoration:underline;text-underline-offset:.2em}
+.release-hub a:hover {color:#fff}
+.release-hub a:focus-visible,.release-hub summary:focus-visible {outline:3px solid #ffdb83;outline-offset:4px}
+.release-quick {display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.25rem}
+.release-quick a {background:#1d3450;border:1px solid #718bad;border-radius:.55rem;padding:.6rem .9rem;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.release-panels {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.release-panel {min-width:0;padding:clamp(.9rem,3vw,1.5rem);border-radius:1rem;border:1px solid #597093;background:#16243b;overflow-wrap:anywhere;scroll-margin-top:6rem}
+.release-panel h2 {font-size:clamp(1.2rem,3vw,1.5rem);margin:.35rem 0 .65rem;color:#fff}
+.release-panel p,.release-panel li {color:#eef3ff;line-height:1.65}
+.release-panel ul {margin-block:.55rem 1rem;padding-inline-start:1.35rem}
+.release-panel .release-status {display:inline-block;color:#0c2032;background:#c2ebff;padding:.15rem .55rem;border-radius:.35rem;font-size:.85rem;font-weight:800}
+.release-panel .release-status.plan {background:#ffdb83}
+.release-panel details {border-top:1px solid #597093;margin-top:.6rem;padding-top:.45rem}
+.release-panel summary {min-height:44px;padding-block:.55rem;color:#fff;cursor:pointer;font-weight:700}
+.release-hub .release-older {margin:1.1rem 0 0}
+#preview-105,#preview-104,#preview-103 {scroll-margin-top:6rem}
+@media (forced-colors:active) {.release-panel .release-status {border:1px solid CanvasText}}
+</style>
+</head><body class="inner"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
 <a class="brand" href="./#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
 <nav aria-label="ページメニュー"><a href="./">ホーム</a><a href="#info-weather" data-info="weather">天気</a><a href="guide.html">使い方</a><a href="#android-download" data-android-download>ダウンロード</a><a href="./#site-info">運営情報</a></nav></details>
 </div></header>
 <main id="main">
-<header class="inner-hero"><div class="wrap"><p class="label">WEATHERFLOW / RELEASES</p><h1>リリース情報</h1><p class="lead">Android 版のダウンロードと、Web 版の更新履歴。</p></div></header>
-<div class="wrap release-grid"><article class="release-card release-web" id="preview-105"><p class="label release-pill">ANDROID · 最新の無料ベータ</p><h2>v1.0.5 家と学校のPlusベータ</h2><p>2地点を同時に見るウィジェットを追加し、合計6種類に。設定で2地点を選べます。申込・課金はありません。1.0.4試用版に上書きできます。</p><div class="actions"><a class="button primary" href="#android-download" data-android-download>1.0.5をダウンロード</a><a class="button outline" href="guide.html#plus-widget">家と学校の設定方法</a><a class="button outline" href="plus.html">プラン・サブスク</a></div><section class="plain-answer"><h3>ファイルの確認情報（SHA-256）</h3><p><code>1697d399725cf7a4c2e49ce5ae11f8c39ae1ac4fc0c984aa3a2c69145f600fe6</code></p></section></article><article class="release-card release-web" id="preview-104"><p class="label release-pill">ANDROID · 過去の試用版</p><h2>v1.0.4 ウィジェット追加版</h2><p>1.0.3試用版から上書きできます。Windowsで署名する正式版とは別です。</p><ul><li>WeatherFlow ミニ：小さい枠に気温や降水確率。</li><li>WeatherFlow 時間帯別降水：発表済みの6時間帯ごとの降水確率。</li><li>WeatherFlow 3日間：今日から3日分の天気。</li></ul><div class="actions"><a class="button primary" href="#android-download-104" data-android-download>1.0.4をダウンロード</a><a class="button outline" href="guide.html#widgets-104">ホーム画面への置き方</a></div><section class="plain-answer"><h3>ファイルの確認情報（SHA-256）</h3><p><code>a00127f498afdcb05c2c443e53c100f87f413544d7f454b3ba9c2eee4d15ee08</code></p></section></article><article class="release-card release-web" id="preview-103"><p class="label release-pill">ANDROID · 1.0.3 試用版</p><h2>v1.0.3 通知・ウィジェット試用版</h2><p>Android 8.0以上。通知の地点・時間・条件とウィジェットを設定できます。正式署名済みの安定版ではありません。</p><section class="plain-answer"><h3>ファイルの確認情報（SHA-256）</h3><p><code>21eb23f384a82e45948d8544a581afbf27fce1ce1e3ac2644feb71a9b1ec610e</code></p></section></article><article class="release-card release-web" id="preview-radar"><p class="label release-pill">ANDROID · 過去の試用版</p><h2>v1.0.2 雨雲修正試用版</h2><p>Android 8.0 以上。雨雲を予報とは別に取得し、失敗時に再試行できます。1.0.1 試用版には削除せず上書きできます。正式版ではありません。</p><section class="plain-answer"><h3>ファイルの確認情報（SHA-256）</h3><p><code>680782d5d0caec6e89be237bf3551813c2c4fd91fa51746e364009d8c3d4c781</code></p></section></article><article class="release-card" id="preview-1">
+<header class="inner-hero"><div class="wrap"><p class="label">WEATHERFLOW / RELEASES</p><h1>リリース情報</h1><p class="lead">いま使える機能と、これから改善していく内容を確認できます。</p></div></header>
+
+<section class="wrap release-hub" aria-label="公開状況と今後の更新">
+<nav class="release-quick" aria-label="このページの項目"><a href="#preview-105">最新Androidベータ</a><a href="#web-updates">Web版で使える機能</a><a href="#roadmap">今後の開発予定</a><a href="#update-guide">更新方法</a><a href="#preview-104">過去の版</a></nav>
+<div class="release-panels">
+<article class="release-panel" id="web-updates">
+<span class="release-status">公開済み · 無料</span>
+<h2>Web版でいま使える機能</h2>
+<ul><li>今日・週間の天気と、<a href="weather.html#live-radar">雨雲レーダー</a></li><li><a href="weather.html#commute">通学・帰宅の天気</a>と、<a href="weather.html#weather-compare">2〜3地点の予報比較</a></li><li><a href="weather.html#weather-observations">アメダス・警報</a>と、<a href="weather.html#wx-outdoor">部活・冬の天気</a></li></ul>
+<p>iPhone・iPad・PCでもブラウザーで利用できます。Web版を見るためにAPKを入れる必要はありません。</p>
+</article>
+<article class="release-panel" id="roadmap">
+<span class="release-status plan">未公開 · 日程未定</span>
+<h2>今後の開発予定</h2>
+<details open><summary>優先して改善したいこと</summary><ul><li><strong>起動と更新：</strong>通信が弱いときも前回の予報を残し、いつ取得した内容か区別しやすくする。</li><li><strong>雨雲レーダー：</strong>読み込み中のちらつきを抑え、表示中の観測時刻と予測時刻を見分けやすくする。</li><li><strong>ウィジェット：</strong>小さい枠でも地点名や更新時刻が欠けないよう、機種・文字サイズごとに検証する。</li></ul></details>
+<details><summary>その先に検討していること</summary><p>通学・帰宅に使う時間帯の設定、比較する街の入れ替え、通知の頻度と届き方の調整を検討しています。内容・順番は変更することがあります。</p></details>
+<p>Android 1.0.6 は正式版の候補で、まだ配布していません。現在のPlusベータは無料で、有料契約の受付は行っていません。</p>
+</article>
+<article class="release-panel" id="update-guide">
+<span class="release-status">利用中の方へ</span>
+<h2>新しい版に更新するには</h2>
+<details open><summary>Androidの無料ベータを更新</summary><p>下の最新ベータのカードでバージョンを確認し、配布されたAPKを取得します。1.0.3・1.0.4試用版から1.0.5にはアプリを削除せず上書きできます。1.0.0 Beta 1は別アプリです。</p><p>このベータでは更新を強制しません。通知やウィジェットが見当たらないときは、<a href="guide.html#plus-widget">設定と使い方</a>を確認してください。</p></details>
+<details><summary>ブラウザー版を更新</summary><p>新しい機能が出たらページを再読み込みしてください。アプリのダウンロードや設定のリセットは不要です。</p></details>
+</article>
+</div>
+<p class="release-older"><a href="history.html">これまでのサイト変更履歴を読む</a></p>
+</section>
+<div class="wrap release-grid"><article class="release-card release-web" id="preview-105"><p class="label release-pill">ANDROID · 最新の無料ベータ</p><h2>v1.0.5 家と学校のPlusベータ</h2><p>2地点を同時に見るウィジェットを追加し、合計6種類に。設定で2地点を選べます。申込・課金はありません。1.0.4試用版に上書きできます。</p><details><summary>1.0.5で追加されたこと</summary><ul><li>「家と学校」ウィジェットで、2地点の天気をホーム画面に並べて表示。</li><li>設定で2地点を指定でき、従来の5種類のウィジェットも選べます。</li></ul></details><div class="actions"><a class="button primary" href="#android-download" data-android-download>1.0.5をダウンロード</a><a class="button outline" href="guide.html#plus-widget">家と学校の設定方法</a><a class="button outline" href="plus.html">無料・Plusベータの違い</a></div><section class="plain-answer"><h3>ファイルの確認情報（SHA-256）</h3><p><code>1697d399725cf7a4c2e49ce5ae11f8c39ae1ac4fc0c984aa3a2c69145f600fe6</code></p></section></article><article class="release-card release-web" id="preview-104"><p class="label release-pill">ANDROID · 過去の試用版</p><h2>v1.0.4 ウィジェット追加版</h2><p>1.0.3試用版から上書きできます。Windowsで署名する正式版とは別です。</p><ul><li>WeatherFlow ミニ：小さい枠に気温や降水確率。</li><li>WeatherFlow 時間帯別降水：発表済みの6時間帯ごとの降水確率。</li><li>WeatherFlow 3日間：今日から3日分の天気。</li></ul><div class="actions"><a class="button primary" href="#android-download-104" data-android-download>1.0.4をダウンロード</a><a class="button outline" href="guide.html#widgets-104">ホーム画面への置き方</a></div><section class="plain-answer"><h3>ファイルの確認情報（SHA-256）</h3><p><code>a00127f498afdcb05c2c443e53c100f87f413544d7f454b3ba9c2eee4d15ee08</code></p></section></article><article class="release-card release-web" id="preview-103"><p class="label release-pill">ANDROID · 1.0.3 試用版</p><h2>v1.0.3 通知・ウィジェット試用版</h2><p>Android 8.0以上。通知の地点・時間・条件とウィジェットを設定できます。正式署名済みの安定版ではありません。</p><section class="plain-answer"><h3>ファイルの確認情報（SHA-256）</h3><p><code>21eb23f384a82e45948d8544a581afbf27fce1ce1e3ac2644feb71a9b1ec610e</code></p></section></article><article class="release-card release-web" id="preview-radar"><p class="label release-pill">ANDROID · 過去の試用版</p><h2>v1.0.2 雨雲修正試用版</h2><p>Android 8.0 以上。雨雲を予報とは別に取得し、失敗時に再試行できます。1.0.1 試用版には削除せず上書きできます。正式版ではありません。</p><section class="plain-answer"><h3>ファイルの確認情報（SHA-256）</h3><p><code>680782d5d0caec6e89be237bf3551813c2c4fd91fa51746e364009d8c3d4c781</code></p></section></article><article class="release-card" id="preview-1">
 <p class="label release-pill">ANDROID · PREVIEW 1</p><h2>v1.0.1 Preview 1</h2>
 <p>Android 8.0 以上 ／ 無料 ／ プレビュー専用のテスト署名</p>
 <ul><li>起動時に初回の利用上の注意を表示。確認後は、前回の天気があれば表示したまま、位置と予報を裏で確認します。</li><li>「雨雲」は次の画像を取得していても前の画像を保持し、表示中の画像の時刻を示します。</li><li>「設定」に運営からのお知らせ、利用規約、プライバシーポリシー、データ出典、更新の確認をまとめました。アプリの中から外部サイトを開きません。</li><li>ウィジェットは大小2種類。通知は最後に取得した地点や設定地域をもとにした目安です。</li></ul>
@@ -32,7 +79,7 @@
 <p class="download-help">この端末で Android アプリを利用できるか、ブラウザーの端末情報で確認します。</p><noscript><p>端末確認と同意のため JavaScript を有効にしてください。</p></noscript>
 </div></template><noscript><p>ダウンロードの端末確認と規約への同意を行うには JavaScript を有効にしてください。</p></noscript></div><div class="download-entry" id="android-download-104"><template data-download-template><div class="download-body"><p class="label">ANDROID 8.0 以上 · 無料</p><h2>1.0.4 ウィジェット追加版</h2><p>1.0.3試用版にはアンインストールせず上書きできます。正式版とは別アプリです。</p><div class="actions"><button type="button" class="button primary" data-apk="WeatherFlow-Japan-v1.0.4-widgets-preview.apk" disabled>同意して APK をダウンロード</button></div></div></template></div><div class="download-entry" id="android-download-preview1"><a class="button outline" href="#android-download-preview1" data-android-download>Android 1.0.1 のダウンロード案内</a><template data-download-template><div class="download-body">
 <p class="label">ANDROID 8.0 以上 · 無料</p>
-<h2>1.0.1 Preview 1</h2><p>過去の試用版です。新規インストールは 1.0.3 をおすすめします。</p>
+<h2>1.0.1 Preview 1</h2><p>過去の試用版です。新規インストールには上部にある最新ベータをご利用ください。</p>
 <ol><li>下のボタンで Android 用のファイル（APK）を保存する。</li><li>端末の「ダウンロード」でファイルを開き、Android の確認画面に従う。</li></ol>
 <div class="actions"><button type="button" class="button primary" data-apk="WeatherFlow-Japan-v1.0.1-preview.apk" disabled>同意して APK をダウンロード</button></div>
 <p class="download-help">この端末で Android アプリを利用できるか、ブラウザーの端末情報で確認します。</p><noscript><p>端末確認と同意のため JavaScript を有効にしてください。</p></noscript>
