@@ -230,3 +230,61 @@ html[data-repeat] .doors{display:none}
 .site-info-card a{display:flex;align-items:center;min-height:44px;color:#254777;overflow-wrap:anywhere}
 .site-info-card a+a{border-top:1px solid #d9e1ef}
 .site-info-card a:target{outline:2px solid #315d8d}
+
+/* Shared phone layout. Physical properties are deliberate fallbacks for older WebKit. */
+.wrap{width:calc(100% - 32px);max-width:1160px;margin-left:auto;margin-right:auto}
+.menu nav{width:255px;max-width:calc(100vw - 24px);max-height:calc(100vh - 85px);overflow:auto}
+.menu summary:focus,.button:focus{outline:2px solid #2095c6;outline-offset:3px}
+.bar .brand{min-width:0}.bar .brand img{margin-right:8px}.bar .brand span{min-width:0;overflow-wrap:break-word}
+.foot nav a,.document a,.policy-flow a{overflow-wrap:break-word}
+a:target,section[id],article[id]{scroll-margin-top:6rem}
+@media(max-width:520px){
+  .bar{min-height:62px}
+  .bar .brand{font-size:1rem}
+  .bar .brand img{width:34px;height:34px}
+  .menu summary{padding:7px 9px}
+  .inner-hero{padding-top:28px;padding-bottom:28px}
+  .inner-hero h1{font-size:2rem;font-size:clamp(1.65rem,7vw,2.4rem);overflow-wrap:break-word}
+  .foot{align-items:flex-start;flex-direction:column}
+  .site-info-grid{grid-template-columns:1fr}
+}
+@media(max-width:340px){.wrap{width:calc(100% - 24px)}.bar .brand{font-size:.95rem}.bar .brand img{margin-right:4px}}
+.sky-landing{position:relative;overflow:hidden;background:#0a2438;color:#f4fbff}
+.sky-backdrop{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.sky-backdrop svg{width:100%;height:100%;display:block}
+.sky-inner{position:relative;display:flex;flex-direction:column;padding:42px 0}
+.sky-copy{min-width:0}
+.sky-tag{color:#b8f8e4;font-size:.78rem;font-weight:800;letter-spacing:.16em}
+.sky-copy h1{font-size:2.65rem;font-size:clamp(2.45rem,7vw,5.7rem);line-height:1.1;margin:.35em 0 .3em;letter-spacing:-.055em}
+.sky-copy h1 em{color:#a3f2d7}
+.sky-copy>p:last-of-type{max-width:34rem;color:#d6e8f1}
+.sky-actions{display:flex;flex-wrap:wrap;margin:18px -5px 0}
+.sky-actions a{margin:5px;min-height:48px}
+.sky-main{background:#b3f0d9;color:#092b2a}.sky-main:hover{background:#e0fff3;color:#092b2a}
+.sky-main span{margin-left:.55rem}.sky-alt{background:#16394f;border-color:#7295aa;color:#fff}
+.sky-live{margin-top:25px;min-width:0;padding:16px;background:#133449;border:1px solid #729baa;border-radius:18px}
+.sky-live h2{color:#f4fbff;letter-spacing:0;font-size:1.35rem}
+.sky-live-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.sky-chip{padding:.1em .65em;border:1px solid #8ab7bf;border-radius:100px;color:#e0f7f4;font-size:.79rem}
+#sky-city-form{display:flex;align-items:center;flex-wrap:wrap;margin:12px -4px 0}
+#sky-city-form>*{margin:3px 4px}
+#sky-city-form select,#sky-city-form button{font:inherit;min-height:44px;max-width:100%;padding:6px 9px;border:1px solid #8db9c1;border-radius:8px;background:#f5fcff;color:#12334a}
+#sky-city-form label{font-weight:700}
+.sky-result{padding:13px 0;min-height:110px}
+#sky-weather{font-size:1.25rem;font-weight:750;line-height:1.45}
+#sky-pops,#sky-time{margin-top:5px;color:#d8ebf3}
+#sky-time{font-size:.86rem}
+.sky-link{color:#b5fbe4;display:inline-block;padding:8px 0;text-decoration:underline}
+.sky-link:hover{color:#fff}
+.sky-directory{padding-top:33px;padding-bottom:18px}
+.sky-directory h2{font-size:1.55rem;color:#182f48;margin:.35em 0 .7em}
+.sky-tools{display:flex;flex-direction:column;margin:0 -5px}
+.sky-tools a{display:block;min-width:0;margin:5px;padding:12px 15px;border-radius:12px;border:1px solid #b7ced8;background:#f4f9fc;color:#284861;text-decoration:none}
+.sky-tools a:hover,.sky-tools a:focus{background:#e6f7f2;text-decoration:underline}
+.sky-tools a span{display:block;font-size:.72rem;letter-spacing:.075em;font-weight:800;color:#126355}
+.sky-tools a b{display:block;margin:.12em 0;color:#102e46;font-size:1.02rem}
+@media(min-width:560px){.sky-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sky-live{padding:22px}}
+@media(min-width:790px){.sky-inner{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;grid-gap:36px;padding:65px 0}.sky-live{margin-top:0}.sky-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.sky-backdrop svg{animation:sky-arrival 1.5s ease-out both}.sky-live{animation:sky-panel-in .55s ease-out both}}
+@keyframes sky-arrival{from{opacity:.4;transform:translateX(-3%)}to{opacity:1;transform:translateX(0)}}
+@keyframes sky-panel-in{from{transform:translateY(10px)}to{transform:translateY(0)}}

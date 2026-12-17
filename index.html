@@ -7,11 +7,10 @@
 <meta name="theme-color" content="#10162a">
 <title>WeatherFlow Japan｜今日の空を、ひと目で。</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=11">
-<script>try{if(sessionStorage.getItem("wfIntroSeen"))document.documentElement.dataset.repeat="";else sessionStorage.setItem("wfIntroSeen","1")}catch(e){}</script>
-<script defer src="app.js?v=13"></script>
-<link rel="stylesheet" href="weather-tools.css?v=1"><link rel="stylesheet" href="plus.css?v=1"></head>
-<body class="home"><div class="doors" aria-hidden="true"><i></i><i></i></div>
+<link rel="stylesheet" href="style.css?v=sky1">
+<script defer src="app.js?v=sky1"></script>
+<link rel="stylesheet" href="weather-tools.css?v=1"><link rel="stylesheet" href="plus.css?v=1"><script defer src="home-sky.js?v=sky1"></script></head>
+<body class="home sky-home">
 <a class="skip" href="#main">本文へ移動</a>
 <header class="header"><div class="wrap bar">
 <a class="brand" href="#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
@@ -19,27 +18,20 @@
 <nav aria-label="ページメニュー"><a href="./" aria-current="page">ホーム</a><a href="weather.html#web-tools">天気</a><a href="guide.html">使い方</a><a href="#android-download" data-android-download>ダウンロード</a><a href="#site-info">運営情報</a></nav></details>
 </div></header>
 <main id="main">
-<section class="hero" id="top"><div class="wrap hero-grid">
-<div>
-<p class="label"><span class="edition">ANDROID 1.0.5 BETA</span> 日本の天気を知るアプリ</p>
-<h1>出かける前に、<br><em>空をひと目。</em></h1>
-<p class="lead">いま傘を持っていくか、少し待つか。<br class="wide">今日の天気とこれからの雨雲を、ひとつの画面で。</p>
-<div class="actions"><a class="button primary" href="weather.html#web-tools">ブラウザーで天気を見る</a><a class="button outline" href="#android-download" data-android-download>Android 版の入れ方・ダウンロード</a></div>
-<nav class="wt-nav wt-home" aria-label="ブラウザーで使える天気の機能"><p class="wt-title">使いたい機能を選ぶ</p><div class="wt-grid"><a href="weather.html#forecast">今日・週間天気<span aria-hidden="true">›</span></a><a href="weather.html#live-radar">雨雲レーダー<span aria-hidden="true">›</span></a><a href="weather.html#commute">通学・帰宅<span aria-hidden="true">›</span></a><a href="weather.html#weather-compare">街の比較<span aria-hidden="true">›</span></a><a href="weather.html#weather-observations">アメダス・警報<span aria-hidden="true">›</span></a><a href="weather.html#wx-outdoor">部活・冬の天気<span aria-hidden="true">›</span></a></div></nav><p class="subline">ブラウザー版はインストール不要。Android 8.0 以上では、1.0.5 の無料ベータ版を試せます。正式版ではありません。<br><a class="plus-home-link" href="plus.html">無料・Plusベータの違いを見る</a></p>
-</div>
-<div class="hero-art">
-<svg class="isobars" viewBox="0 0 540 485" aria-hidden="true"><g fill="none" stroke="#87d5be" stroke-opacity=".29" stroke-width="1.4"><ellipse cx="315" cy="232" rx="267" ry="124" transform="rotate(-32 315 232)"/><ellipse cx="309" cy="235" rx="236" ry="107" transform="rotate(-32 309 235)"/><ellipse cx="303" cy="238" rx="203" ry="89" transform="rotate(-32 303 238)"/><ellipse cx="297" cy="241" rx="169" ry="71" transform="rotate(-32 297 241)"/><ellipse cx="291" cy="244" rx="133" ry="54" transform="rotate(-32 291 244)"/></g></svg>
-<p class="art-label">FORECAST / DISPLAY SAMPLE</p><span class="art-index" aria-hidden="true">WF</span>
-<div class="phone">
-<div class="phone-top"><span>WeatherFlow</span><span class="status">サンプル</span></div>
-<div class="weather-title"><div><p>現在地の天気</p><h2>長野市</h2></div><svg class="cloud" width="64" height="53" viewBox="0 0 72 55" aria-hidden="true"><circle cx="48" cy="17" r="13" fill="#ffc957"/><path d="M18 44a10 10 0 0 1-1-20 17 17 0 0 1 32 3 9 9 0 1 1 7 17z" fill="#ebf7ff"/></svg></div>
-<div class="reading"><div><strong>8<span>°</span></strong><p>晴れのちくもり</p></div><div class="ring"><span><b>30%</b><small>降水確率</small></span></div></div>
-<div class="hours"><div><span>12時</span><b>9°</b></div><div><span>15時</span><b>8°</b></div><div><span>18時</span><b>5°</b></div></div>
-<p class="updated">更新 09:00 ／ 表示例</p>
-</div>
-<div class="signal"><span class="dot"></span>雨雲の動きもひと目で</div>
-<p class="art-note">画面イメージ・架空の気象データ</p>
-</div></div></section>
+<section class="sky-landing" id="top" aria-labelledby="sky-title">
+<div class="sky-backdrop" aria-hidden="true"><svg viewBox="0 0 1100 520" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="sky-glow"><stop stop-color="#43c6b7" stop-opacity=".45"/><stop offset="1" stop-color="#43c6b7" stop-opacity="0"/></radialGradient></defs><ellipse cx="795" cy="165" rx="360" ry="260" fill="url(#sky-glow)"/><g fill="none" stroke="#77c8cb" stroke-opacity=".23" stroke-width="1.4"><path d="M-80 360Q250 140 520 365T1180 145"/><path d="M-80 390Q250 170 520 395T1180 175"/><path d="M-80 420Q250 200 520 425T1180 205"/><path d="M-80 450Q250 230 520 455T1180 235"/></g></svg></div>
+<div class="wrap sky-inner">
+<div class="sky-copy"><p class="sky-tag">WEATHERFLOW JAPAN</p><h1 id="sky-title">次の空を、<br><em>ひと足先に。</em></h1><p>出かける前に、今日の天気とこれからの雨を。ブラウザーならインストールも位置情報の許可も不要です。</p>
+<div class="sky-actions"><a class="button sky-main" href="weather.html#live-radar">雨雲レーダーを見る <span aria-hidden="true">→</span></a><a class="button sky-alt" href="weather.html#forecast">地域の天気</a></div></div>
+<section class="sky-live" aria-labelledby="sky-live-title">
+<div class="sky-live-head"><h2 id="sky-live-title">今日の天気</h2><span class="sky-chip">気象庁の予報</span></div>
+<form id="sky-city-form" hidden><label for="sky-city">地域</label><select id="sky-city"><option value="200000">長野県 北部</option><option value="130000">東京都 東京地方</option><option value="270000">大阪府</option><option value="016000">北海道 石狩地方</option><option value="400000">福岡県 福岡地方</option></select><button type="submit">更新</button></form>
+<div class="sky-result" id="sky-result" aria-live="polite"><p id="sky-weather">地域の詳しい天気は、予報ページで確認できます。</p><p id="sky-pops"></p><p id="sky-time"></p></div>
+<a class="sky-link" href="weather.html#forecast">週間予報・ほかの地域を見る <span aria-hidden="true">→</span></a>
+</section></div></section>
+<section class="wrap sky-directory" aria-labelledby="sky-directory-title"><p class="label">WEATHER TOOLS</p><h2 id="sky-directory-title">知りたいことから開く</h2>
+<nav class="sky-tools" aria-label="天気の機能"><a href="weather.html#live-radar"><span>01 / RADAR</span><b>雨はいつ来る？</b>雨雲の観測・予測</a><a href="weather.html#commute"><span>02 / ROUTINE</span><b>通学・帰宅の雨</b>出発地と到着地をチェック</a><a href="weather.html#weather-observations"><span>03 / OBSERVE</span><b>いまの観測と警報</b>アメダス・気象警報</a><a href="weather.html#weather-compare"><span>04 / COMPARE</span><b>街の天気を比べる</b>よく行く街の予報</a><a href="weather.html#wx-outdoor"><span>05 / OUTDOOR</span><b>外での活動</b>雨・風・冬の天気</a><a href="plus.html#plans"><span>06 / PLANS</span><b>無料・Plus・Pro</b>利用できる機能と開発候補</a></nav>
+</section>
 <section class="wrap tools-section" id="features">
 <p class="label">アプリの機能</p><h2>出かける前に、知りたいことから。</h2>
 <div class="features">
@@ -55,7 +47,7 @@
 <div class="facts"><p><b>バージョン</b><span>v1.0.5 ベータ版</span></p><p><b>対応端末</b><span>Android 8.0 以上</span></p><p><b>料金</b><span>無料</span></p><p><b>iPhone / iPad</b><span>インストール不可</span></p></div>
 </div></section>
 <section class="wrap faq" id="faq"><p class="label">よくある質問</p><h2>インストールの前に。</h2>
-<section class="plain-answer"><h3>iPhone や iPad で使えますか？</h3><p>Android アプリは iPhone・iPad に入れられませんが、<a href="#info-weather" data-info="weather">ブラウザー版</a>で今日・明日の天気と降水確率を確認できます。</p></section>
+<section class="plain-answer"><h3>iPhone や iPad で使えますか？</h3><p>Android アプリは iPhone・iPad に入れられませんが、<a href="weather.html#forecast">ブラウザー版</a>で今日・明日の天気と降水確率を確認できます。</p></section>
 <section class="plain-answer"><h3>位置情報はどこに保存されますか？</h3><p>現在地から予報エリアを選ぶ処理は端末で行います。開発者のサーバーに GPS 座標は保存しません。この紹介サイトは位置情報を取得しません。アプリで前回取得したおおよその地点や予報は端末内に保存します。</p></section>
 <section class="plain-answer"><h3>初めて開くときは？</h3><p>「はじめに」で注意を確認し、端末の位置情報を利用するか「設定」で地域を選びます。<a href="guide.html">画面ごとの使い方</a>をご覧ください。</p></section>
 <section class="plain-answer"><h3>通知だけで、積雪や凍結の判断はできますか？</h3><p>通知は目安です。実機での移動時の切り替えと通知は未検証です。避難や道路の安全判断には、気象庁の警報や道路管理者の情報をご確認ください。</p></section>
