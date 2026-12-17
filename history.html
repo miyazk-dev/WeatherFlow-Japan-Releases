@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10162a"><title>変更履歴｜WeatherFlow Japan</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=8"><script defer src="app.js?v=6"></script></head><body class="inner"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
+<a class="brand" href="./#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
+<details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
+<nav aria-label="ページメニュー"><a href="guide.html">使い方</a><a href="#info-weather" data-info="weather">天気を見る</a><a href="releases.html">リリース情報</a><a href="history.html" aria-current="page">変更履歴</a><a href="./#features">アプリの機能</a><a href="./#preview">画面イメージ</a><a href="#android-download" data-android-download>ダウンロード</a><a href="about.html">開発の思い</a><a href="./#faq">よくある質問</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><a href="notices.html">運営からのお知らせ</a><a href="sources.html">著作権・ライセンス</a></nav></details>
+</div></header>
+<main id="main"><header class="inner-hero"><div class="wrap"><p class="label">CHANGE LOG</p><h1>変更履歴</h1><p class="lead">Android アプリとウェブサイトの変更点を、新しい順に掲載します。</p></div></header><div class="wrap document policy-flow"><article><p class="label">WEB · <time datetime="2026-12-17">2026年12月17日</time></p><h2>お知らせと規約を専用ページに</h2><p>お知らせ、変更履歴、利用規約、プライバシーポリシー、著作権・ライセンスは、専用ページを開くと最初から全文を読めます。</p></article>
+<article><p class="label">WEB · <time datetime="2026-12-17">2026年12月17日</time></p><h2>端末に合わせたダウンロードとサイト内の案内</h2><p>Android 8.0 以上で規約を確認し、同意してから APK を保存できるようにしました。iPad・iPhone などにはブラウザー版を案内。運営のお知らせ、著作権・ライセンス、変更履歴もページを移動せず確認できます。</p></article>
+<article><p class="label">ANDROID · <time datetime="2026-12-17">2026年12月17日</time></p><h2>v1.0.1 Preview 1</h2><p>起動時に前回の天気を優先表示し、雨雲の更新中も直前の画像を保持。初回の注意、お知らせ、利用規約、更新確認をアプリ内に追加しました。旧ベータとは別アプリで、設定は共有されません。</p></article>
+<article><p class="label">WEB · <time datetime="2026-12-17">2026年12月17日</time></p><h2>ブラウザー版の基本予報を追加</h2><p>地域を選んで、今日・明日の天気、時間帯の降水確率、地点別の予想気温を確認できるようにしました。</p></article>
+<article><p class="label">ANDROID · <time datetime="2026-12-17">2026年12月17日</time></p><h2>v1.0.0 Beta 1</h2><p>現在地の天気、雨雲レーダー、週間予報、気象警報、通知、大小2種類のウィジェットを搭載した最初の公開ベータです。</p></article></div><section class="wrap info-wrap forecast-wrap" aria-label="ブラウザー版"><div class="info-panel" id="info-weather" hidden><h2>ブラウザーで天気を見る</h2><div class="info-content"><section class="browser-weather" aria-label="地域の天気予報">
+<div class="wx-select"><label>都道府県・予報区<select id="office"><option value="200000">長野県</option></select></label><label>地域<select id="area" disabled><option>読込中</option></select></label><button class="button outline" id="wx-refresh" type="button">予報を更新</button></div>
+<p class="wx-source" id="wx-status" role="status">気象庁の予報を読み込んでいます。</p>
+<noscript><p>予報を表示するには JavaScript を有効にしてください。</p></noscript>
+<div class="wx-days" id="wx-days"></div>
+<div class="wx-rain" id="wx-rain" hidden><h2>時間帯別の降水確率</h2><ul id="wx-pops"></ul></div>
+<div id="wx-temps" class="wx-rain" hidden><h2>地点別の予想気温</h2><label for="wx-point">気温の発表地点</label> <select id="wx-point"></select><p class="wx-source">選んだ地域の全体ではなく、表示地点の予報です。</p><ul id="wx-temps-list"></ul></div>
+<p class="wx-notes">出典：<span id="wx-official">気象庁の天気予報</span>。時刻は日本時間。雨雲レーダー、現在地の自動切り替え、気象警報、通知、ウィジェットは Android 版で利用できます。</p>
+</section></div></div></section></main><footer><div class="wrap download-wrap"><div class="download-entry" id="android-download"><a class="button outline" href="#android-download" data-android-download>Android のダウンロード案内</a><template data-download-template><div class="download-body">
+<p class="label">ANDROID 8.0 以上 · 無料</p>
+<h2>1.0.1 Preview 1</h2><p>最新の試用版です。旧ベータ版を消さずに入れられます。設定は引き継がれません。 正式版ではありません。</p>
+<ol><li>下のボタンで Android 用のファイル（APK）を保存する。</li><li>端末の「ダウンロード」でファイルを開き、Android の確認画面に従う。</li></ol>
+<div class="actions"><button type="button" class="button primary" data-apk="https://github.com/miyazk-dev/WeatherFlow-Japan-Releases/releases/download/v1.0.1-preview.1/WeatherFlow-Japan-v1.0.1-preview.apk" disabled>同意して APK をダウンロード</button></div>
+<p class="download-help">この端末で Android アプリを利用できるか、ブラウザーの端末情報で確認します。</p><noscript><p>端末確認と同意のため JavaScript を有効にしてください。</p></noscript>
+</div></template><noscript><p>ダウンロードの端末確認と規約への同意を行うには JavaScript を有効にしてください。</p></noscript></div></div><div class="wrap foot"><div><a class="brand" href="./#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="sources.html">気象庁</a> ／ アプリ地図：<a href="sources.html">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="guide.html">使い方</a><a href="releases.html">リリース情報</a><a href="about.html">開発の思い</a><a href="notices.html">運営からのお知らせ</a><a href="history.html">変更履歴</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="sources.html">著作権・ライセンス</a></nav></div></footer>
+</body></html>

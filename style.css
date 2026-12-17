@@ -188,3 +188,23 @@ html[data-repeat] .doors{display:none}
 .download-consent input{inline-size:20px;block-size:20px;flex:none;accent-color:#234e7a}
 [data-apk]:disabled{opacity:1;background:#e8edf4;color:#465470;border-color:#a9b5ca;cursor:not-allowed;box-shadow:none}
 .download-dialog .button,.download-panel .button{white-space:normal;overflow-wrap:anywhere}
+
+/* Standalone, always readable documents; only the site menu is collapsible. */
+.document-links{display:flex;flex-wrap:wrap;gap:8px 18px;padding-block:18px 32px}
+.document-links a{min-height:44px;display:inline-grid;align-items:center;color:#254777}
+.document-links a:target{outline:2px solid #345f9b;outline-offset:4px}
+.policy-flow,.wrap.document{overflow-wrap:anywhere}
+.policy-flow{display:grid;gap:14px}
+.policy-flow>article,.policy-flow [data-notice-feed]>article{padding:clamp(16px,3vw,24px);border:1px solid #b9c5dd;border-radius:14px;background:#fff;color:#17263e}
+.policy-flow h2,.policy-flow h3{margin:.25em 0 .45em;font-size:clamp(1.15rem,3vw,1.45rem);line-height:1.4;letter-spacing:0}
+.policy-flow [data-notice-feed]{display:grid;gap:14px}
+.plain-answer{margin-block:12px;padding:14px 18px;background:#fff;color:#17263e;border:1px solid #b9c5dd;border-radius:12px}
+.plain-answer h3,.home-screen-guide h3{font-size:1.04rem;margin:0 0 .3em;letter-spacing:0}
+.home-screen-guide{margin-top:14px;padding:12px;border-radius:10px;background:#e7efff;color:#1b3559}
+.download-docs{display:flex;flex-wrap:wrap;gap:4px 13px;margin-top:9px}
+.download-docs a{color:#254777;min-height:40px;display:inline-grid;align-items:center}
+.download-entry,#info-weather{scroll-margin-top:96px}
+.download-entry .button{white-space:normal}
+.download-entry .download-body{background:#fff;color:#17263e;border-radius:12px;margin-top:8px}
+#info-weather>h2{padding:12px 14px 7px;margin:0;font-size:1.2rem}
+.release-card .plain-answer code,.policy-flow code,.document code{overflow-wrap:anywhere}

@@ -36,17 +36,6 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stop(
 controls.hidden = false;
 }
 
-document.querySelectorAll('[data-changelog]').forEach(link => {
-  link.addEventListener('click', () => {
-    const history = document.getElementById('changelog');
-    if (history) history.open = true;
-  });
-});
-if (location.hash === '#changelog') {
-  const history = document.getElementById('changelog');
-  if (history) history.open = true;
-}
-
 // The detection is only a local compatibility hint. This page neither collects
 // device identifiers nor replaces the Android installer's security checks.
 function osFamily(agent = navigator) {
@@ -94,29 +83,27 @@ function loadForecast() {
   script.src = 'weather.js?v=2';
   script.addEventListener('error', () => {
     forecastLoaded = false;
-    document.querySelector('#wx-status').textContent = '予報を読み込めませんでした。案内をいったん閉じて開き直してください。';
+    document.querySelector('#wx-status').textContent = '予報を読み込めませんでした。「ブラウザーで天気を見る」を押すと再試行できます。';
   });
   document.head.append(script);
 }
 function openInfo(key) {
-  const panel = document.getElementById('info-' + key);
-  const target = panel || (key === 'weather' ? document.querySelector('.browser-weather') : null);
+  if (key !== 'weather') return false;
+  const panel = document.getElementById('info-weather');
+  const target = panel || document.querySelector('.browser-weather');
   if (!target) return false;
-  if (panel) panel.open = true;
-  const focus = panel?.querySelector('summary') || target.querySelector('select');
-  focus?.focus({preventScroll:true});
+  if (panel) {
+    panel.hidden = false;
+    loadForecast();
+  }
+  target.querySelector('select')?.focus({preventScroll:true});
   target.scrollIntoView({block:'start'});
   return true;
 }
-function updateInfo(panel) {
-  if (!panel.open) return;
-  if (panel.id === 'info-weather') loadForecast();
-  if (panel.id === 'info-notices') fillNotices(panel);
-}
-document.querySelectorAll('.info-panel[id]').forEach(panel => panel.addEventListener('toggle', () => updateInfo(panel)));
+const notices = document.querySelector('[data-notice-feed]');
+if (notices) fillNotices(notices.parentElement);
 function openDeepLink() {
-  const panel = /^#info-(weather|notices|terms|privacy|licenses)$/.exec(location.hash);
-  if (panel) openInfo(panel[1]);
+  if (location.hash === '#info-weather') openInfo('weather');
 }
 window.addEventListener('hashchange', openDeepLink);
 openDeepLink();
@@ -127,7 +114,7 @@ document.addEventListener('click', event => {
 });
 
 (() => {
-  const panels = [...document.querySelectorAll('.download-panel')];
+  const panels = [...document.querySelectorAll('.download-entry')];
   if (!panels.length) return;
   const family = osFamily();
   const dialog = document.createElement('dialog');
@@ -185,9 +172,9 @@ document.addEventListener('click', event => {
         'Android 用の APK はインストールできません。今日・明日の天気は、このページでそのまま使えます。';
       body.replaceChildren(make('p','device-status',status), make('p','',note),forecastAction(isModal));
       if (family === 'ios') {
-        const how = make('details','info-panel');
-        how.append(make('summary','','iPad・iPhone のホーム画面に追加する方法'),
-          make('p','info-content','Safari でこのサイトを開き、共有メニューから「ホーム画面に追加」を選んでください。これはブラウザー版へのショートカットで、Android アプリやネイティブのウィジェットはインストールされません。'));
+        const how = make('div','home-screen-guide');
+        how.append(make('h3','','iPad・iPhone のホーム画面に追加する方法'),
+          make('p','','Safari の共有メニューから「ホーム画面に追加」を選んでください。追加されるのはブラウザー版へのショートカットです。Android アプリやネイティブのウィジェットはインストールされません。'));
         body.append(how);
       }
       return;
@@ -196,12 +183,13 @@ document.addEventListener('click', event => {
     if (help) help.textContent = 'APK の保存後は Android の確認画面でインストールします。自動でインストールされません。';
     const actions = apk.parentElement;
     const docs = make('div','download-docs');
-    for (const [key,label] of [['terms','利用規約を読む'],['privacy','プライバシーポリシーを読む'],['licenses','著作権・ライセンスを読む']]) {
-      const panel = make('details','info-panel');
-      panel.append(make('summary','',label));
-      const copy = document.getElementById('info-' + key)?.querySelector('.info-content')?.cloneNode(true);
-      if (copy) panel.append(copy);
-      docs.append(panel);
+    docs.setAttribute('aria-label','ダウンロード前に確認する文書');
+    for (const [page,label] of [['terms.html','利用規約'],['privacy.html','プライバシーポリシー'],['sources.html','著作権・ライセンス']]) {
+      const link = make('a','',label + '（別タブ）');
+      link.href = page;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      docs.append(link);
     }
     const consent = make('label','download-consent');
     const check = make('input');
@@ -224,21 +212,27 @@ document.addEventListener('click', event => {
       feedback.textContent = '保存の操作を開始しました。完了したら端末の「ダウンロード」から APK を開いてください。';
     });
   }
-  const templates = new Map(panels.map(panel => [panel.id, panel.querySelector('.download-body').cloneNode(true)]));
-  for (const panel of panels) configure(panel.querySelector('.download-body'),false);
+  function templateFor(id) {
+    return document.getElementById(id)?.querySelector('[data-download-template]')?.content?.querySelector('.download-body');
+  }
   document.querySelectorAll('a[data-android-download]').forEach(link => {
     if (modal) link.setAttribute('aria-haspopup','dialog');
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return;
       const id = link.hash.slice(1);
-      if (!modal) {
-        const panel = document.getElementById(id);
-        if (panel) panel.open = true;
-        return;
-      }
-      const template = templates.get(id);
+      const template = templateFor(id);
       if (!template || dialog.open) return;
       event.preventDefault();
+      if (!modal) {
+        const panel = document.getElementById(id);
+        if (!panel.querySelector('.download-body')) {
+          const body = template.cloneNode(true);
+          configure(body,false);
+          panel.append(body);
+        }
+        panel.scrollIntoView({block:'start'});
+        return;
+      }
       invoker = link;
       dialog.querySelector('.download-body')?.remove();
       const body = template.cloneNode(true);
