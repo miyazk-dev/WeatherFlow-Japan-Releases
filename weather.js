@@ -111,7 +111,7 @@
   }
   function message(report, cached) {
     const time = report.reportDatetime;
-    return (cached ? '再取得できないため取得済みの予報を表示。 ' : '') + (report.publishingOffice || '気象庁') + (time ? ' · '+dayLabel(time)+' '+time.slice(11,16)+' 発表（日本時間）' : '');
+    return (cached ? '「予報を更新」を押して再試行。前回の予報 · ' : '') + (report.publishingOffice || '気象庁') + (time ? ' · '+dayLabel(time)+' '+time.slice(11,16)+' 発表（日本時間）' : '');
   }
   function activate(next, code, old, cached) {
     const sky = forecastSeries(next[0],'weathers');
@@ -141,10 +141,12 @@
     const old = officeLoaded === code ? area.value : saved.office === code ? saved.area : undefined;
     area.disabled = true;
     point.disabled = true;
-    if($('wx-outdoor-summary')) $('wx-outdoor-summary').textContent='この地域の予報を読み込み中、または未取得です。';
-    $('wx-days').replaceChildren(); $('wx-rain').hidden = true; $('wx-temps').hidden = true; if($('wx-week')) $('wx-week').hidden=true;
+    if (officeLoaded !== code || !data) {
+      if($('wx-outdoor-summary')) $('wx-outdoor-summary').textContent='';
+      $('wx-days').replaceChildren(); $('wx-rain').hidden = true; $('wx-temps').hidden = true; if($('wx-week')) $('wx-week').hidden=true;
+      status.textContent = '';
+    }
     official.href = base+'forecast/#area_type=offices&area_code='+code;
-    status.textContent = '気象庁の予報を読み込んでいます。';
     try {
       const next = await json(base+'forecast/data/forecast/'+code+'.json');
       if (id !== requestId) return;
@@ -155,7 +157,7 @@
       if (id !== requestId) return;
       const prev = backed.get(code) || storedReport(code);
       if (prev) activate(prev,code,old,true);
-      else status.textContent = '予報を取得できません。「予報を更新」または気象庁のページをご利用ください。';
+      else status.textContent = '接続を確認して「予報を更新」を押してください。気象庁の予報ページでも確認できます。';
     } finally {
       if (id === requestId) point.disabled = false;
     }

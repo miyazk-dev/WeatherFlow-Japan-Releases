@@ -103,7 +103,6 @@ async function show(index){
   const f=entries[index], name=city.value;
   if(!f) return false;
   const own=++request;
-  status.textContent=caption(f)+' の画像を取得中。地図上部の時刻は表示済み画像のものです。';
   const z=Number($('zoom').value), [lat,lon]=cities[name], [x,y]=position(lat,lon,z);
   const left=Math.floor(x)-1, top=Math.floor(y)-1;
   const layers=await Promise.all(Array.from({length:9},(_,i)=>{
@@ -114,7 +113,7 @@ async function show(index){
   if(own!==request) return false;
   const missing=layers.some(([base,echo])=>!base||!echo);
   if(!layers.some(pair=>pair[0])||!layers.some(pair=>pair[1])){
-    status.textContent='この時刻の地図または雨雲画像を取得できません。別の時刻を選ぶか更新してください。';return false;
+    status.textContent='別の時刻・範囲を選ぶか「更新」を押してください。この時刻の地図または雨雲がありません。';return false;
   }
   const grid=document.createElement('div');grid.className='r-grid';
   for(const [base,echo,crop] of layers){const tile=document.createElement('div');if(!base||!echo) tile.className='r-tile-missing';if(base) tile.append(base.cloneNode());if(echo) tile.append(clearOverlay(echo,crop));grid.append(tile);}
@@ -127,16 +126,15 @@ async function show(index){
   const evidence=layers.map(([,echo,crop])=>counts(echo,crop));
   $('scale-note').textContent=z===7?'「さらに広域」と同じ降水画像を、今の地図範囲に合わせて拡大しています。表示範囲の外にある降水は見えません。':z===6?'「広域」と同じ降水画像で、より広い範囲を表示しています。':'周辺は別の、細かい範囲の降水画像を使います。';
   $('rain-state').textContent=evidence.some(e=>e?.rain)
-    ? '表示範囲内に降水域があります。'
-    : evidence.every(e=>e && e.unknown===0)
-      ? 'この時刻、表示範囲に降水エコーはありません。雲そのものを表示する地図ではありません。'
-      : '地図は表示できましたが、色データの判定はできません。無降水とは限りません。';
-  status.textContent=missing?'画像の一部を取得できませんでした。表示が欠けた範囲の降水は確認できません。':'観測と予測は地図上部の表示で区別できます。';
+    ? '地図の範囲に降水あり'
+    : !missing && evidence.every(e=>e && e.unknown===0)
+      ? 'この時刻の降水エコーなし'
+      : '一部の降水は判定できません';
+  status.textContent=missing?'「更新」または別の範囲をお試しください。斜線部分の降水は不明です。':'';
   return true;
 }
 async function update(){
   stop();shownIndex=-1;const own=++request;refresh.disabled=time.disabled=play.disabled=true;
-  status.textContent='気象庁の観測・予測時刻を取得中…';
   const [a,b]=await Promise.allSettled([forecast('N1'),forecast('N2')]);
   if(own!==request) return;
   refresh.disabled=false;
@@ -145,7 +143,7 @@ async function update(){
   entries=[...obs,...candidates.filter(f=>f.basetime===last&&utc(f.validtime)>now&&utc(f.validtime)-utc(f.basetime)<=3600000).sort((a,b)=>a.validtime.localeCompare(b.validtime)).map(f=>({...f,future:true}))];
   whenChoices();
   time.replaceChildren(...entries.map((f,i)=>new Option(caption(f),i)));
-  if(!entries.length){status.textContent='新しいレーダーデータを取得できません。時間をおいて更新してください。';return;}
+  if(!entries.length){status.textContent='接続を確認し、少し待って「更新」を押してください。新しい雨雲データがありません。';return;}
   time.disabled=false;play.disabled=entries.length<2;
   const start=Math.max(0,obs.length-1), guard=request+1;
   time.value=String(start);
@@ -193,7 +191,7 @@ city.onchange=()=>{stop();if(!refresh.disabled&&entries.length) show(+time.value
 $('zoom').onchange=city.onchange;
 time.onchange=()=>{stop();show(+time.value);};refresh.onclick=update;
 play.onclick=()=>{
-  if(playing){stop();status.textContent='再生を停止しました。地図上部は最後に表示できた時刻です。';return;}
+  if(playing){stop();return;}
   if(entries.length<2) return;
   const token=++replayToken;
   playing=true;play.textContent='停止';play.setAttribute('aria-pressed','true');
@@ -204,12 +202,11 @@ play.onclick=()=>{
     const loaded=await show(index);
     if(token!==replayToken) return;
     if(loaded){
-      if(missed) status.textContent='取得できない時刻を飛ばして再生しています。';
       missed=0;
     }else{
       missed++;
-      if(missed>=entries.length){stop();status.textContent='再生できる画像が取得できません。「雨雲を更新」で再試行してください。';return;}
-      status.textContent='取得できない時刻を飛ばします。地図上部は表示済みの時刻です。';
+      if(missed>=entries.length){stop();status.textContent='「更新」を押すか、別の地点・範囲を選んでください。再生できる画像がありません。';return;}
+      status.textContent='一部の時刻をスキップします。別の範囲や「更新」も試せます。';
     }
     timer=setTimeout(next,loaded?1050:300);
   }

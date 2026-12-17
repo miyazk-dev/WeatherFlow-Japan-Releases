@@ -30,3 +30,33 @@
 .r-tile-missing::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,#18223855 0 4px,transparent 4px 12px)}
 .r-grid .r-cropped{position:absolute;inset:0;overflow:hidden}
 .r-grid .r-crop-image{inset:auto;max-width:none;max-height:none}
+
+/* Weather-page priority layout. Keep all nine map tiles at their true aspect ratio. */
+.wx-jump,.r-heading{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem}
+.wx-jump a,.r-heading a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .85rem;border-radius:.55rem;border:1px solid #809dbd;background:#1b3351;color:#f2f8ff;font-weight:750}
+.weather-hero{padding-block:clamp(1rem,3vw,2rem)}
+.weather-hero .lead{margin-block:.35rem .65rem}
+#forecast,#live-radar,#web-tools{scroll-margin-top:6rem}
+#live-radar :is(a,button,select,summary):focus-visible,.wx-jump a:focus-visible{outline:3px solid #f9d574;outline-offset:3px}
+#live-radar .r-heading{justify-content:space-between}
+#live-radar .r-heading h2{margin-block:.35rem .6rem}
+.r-dashboard{width:min(100%,48rem);min-width:0;padding:clamp(.55rem,2vw,1rem);background:#172942;color:#f2f8ff;border:1px solid #647e9f;border-radius:1rem;box-shadow:0 12px 28px #080f2080}
+#live-radar .r-dashboard :is(label,summary,.wx-source,.r-legend){color:#f2f8ff}
+#live-radar .r-controls.r-location{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-bottom:.6rem}
+#live-radar .r-controls.r-timeline{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:.45rem;margin-top:.6rem}
+#live-radar .r-timeline button{justify-content:center;width:100%;min-width:0;min-height:44px;padding-inline:.2rem;white-space:normal}
+#live-radar .r-controls select{min-height:44px;font-size:1rem}
+#live-radar .r-map-frame{background:#122238;border:1px solid #728cad;border-radius:.75rem;overflow:hidden}
+#live-radar #r-map{width:100%;max-width:none;border-radius:0}
+#live-radar #r-map:empty{background:linear-gradient(150deg,#233b58,#18283e)}
+#live-radar #r-stamp{margin:0;padding:.5rem .65rem;background:#122238;color:#fff;font-variant-numeric:tabular-nums}
+#live-radar #r-stamp:empty{display:none}
+#live-radar #r-status{min-height:0;margin:.5rem 0;padding:.6rem .7rem;background:#fff1cc;color:#382808;border-radius:.5rem;font-weight:700;line-height:1.55}
+#live-radar #r-status:empty,#live-radar #r-save-status:empty,#wx-status:empty{display:none}
+#live-radar .r-legend{margin:.65rem 0 .4rem}
+#live-radar .r-rain-state{margin:.4rem 0;color:#10253b;background:#e8f4ff;font-weight:670}
+#live-radar .r-options{border-top:1px solid #728cad;margin-top:.7rem}
+#live-radar .r-options summary{padding:.7rem .1rem;min-height:44px;cursor:pointer;font-weight:750}
+#live-radar .r-pin{max-width:80%;line-height:1.35;overflow-wrap:anywhere}
+#forecast .wx-select select{font-size:1rem;min-height:44px}
+@media(max-width:370px){#live-radar .r-controls.r-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}#live-radar .r-timeline label{grid-column:1/-1}}

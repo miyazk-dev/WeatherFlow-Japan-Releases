@@ -1,14 +1,14 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10162a"><title>ブラウザーで天気を見る｜WeatherFlow Japan</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=11"><script defer src="app.js?v=13"></script><script defer src="weather.js?v=4"></script><link rel="stylesheet" href="radar.css?v=7"><script defer src="radar.js?v=6"></script><link rel="stylesheet" href="weather-compare.css?v=1"><link rel="stylesheet" href="weather-observations.css?v=1"><script defer src="weather-compare.js?v=1"></script><script defer src="weather-observations.js?v=1"></script><link rel="stylesheet" href="weather-tools.css?v=1"></head><body class="inner"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10162a"><title>ブラウザーで天気を見る｜WeatherFlow Japan</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=11"><script defer src="app.js?v=13"></script><script defer src="weather.js?v=readable1"></script><link rel="stylesheet" href="radar.css?v=readable1"><script defer src="radar.js?v=readable1"></script><link rel="stylesheet" href="weather-compare.css?v=1"><link rel="stylesheet" href="weather-observations.css?v=1"><script defer src="weather-compare.js?v=1"></script><script defer src="weather-observations.js?v=1"></script><link rel="stylesheet" href="weather-tools.css?v=1"></head><body class="inner"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
 <a class="brand" href="./#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
 <nav aria-label="ページメニュー"><a href="./">ホーム</a><a href="#web-tools" aria-current="page">天気</a><a href="guide.html">使い方</a><a href="#android-download" data-android-download>ダウンロード</a><a href="./#site-info">運営情報</a></nav></details>
 </div></header>
 <main id="main">
-<header class="inner-hero weather-hero"><div class="wrap"><p class="label">WEATHERFLOW / WEB</p><h1>今日と明日の天気</h1><p class="lead">地域を選んで、天気と時間帯ごとの降水確率を確認。</p></div></header>
+<header class="inner-hero weather-hero"><div class="wrap"><p class="label">WEATHERFLOW / WEB</p><h1>天気と雨雲</h1><p class="lead">地域を選んで、今日からの天気を確認。</p><div class="wx-jump"><a href="#forecast">地域の天気</a><a href="#live-radar">雨雲レーダー</a></div></div></header>
 <nav id="web-tools" class="wrap wt-nav wt-page" aria-label="天気の機能一覧"><h2 class="wt-title">使いたい機能を選ぶ</h2><div class="wt-grid"><a href="#forecast">今日・週間天気<span aria-hidden="true">›</span></a><a href="#live-radar">雨雲レーダー<span aria-hidden="true">›</span></a><a href="#commute">通学・帰宅<span aria-hidden="true">›</span></a><a href="#weather-compare">街の比較<span aria-hidden="true">›</span></a><a href="#weather-observations">アメダス・警報<span aria-hidden="true">›</span></a><a href="#wx-outdoor">部活・冬の天気<span aria-hidden="true">›</span></a></div><p class="wt-note">位置情報・インストールは不要。<a href="guide.html#personalize">Androidの通知・ウィジェット設定</a>はアプリで利用できます。</p></nav>
 <section id="forecast" class="wrap browser-weather" aria-label="地域の天気予報">
 <div class="wx-select"><label>都道府県・予報区<select id="office"><option value="200000">長野県</option></select></label><label>地域<select id="area" disabled><option>読込中</option></select></label><button class="button outline" id="wx-refresh" type="button">予報を更新</button></div>
-<p class="wx-source" id="wx-status" role="status">気象庁の予報を読み込んでいます。</p>
+<p class="wx-source" id="wx-status" role="status"></p>
 <noscript><p>表示には JavaScript が必要です。<a href="https://www.jma.go.jp/bosai/forecast/">気象庁の天気予報</a>をご利用ください。</p></noscript>
 <section class="wx-rain" id="wx-outdoor"><h2>屋外活動の天気</h2><label for="wx-outdoor-mode">見る項目</label> <select id="wx-outdoor-mode"><option value="sport">部活・屋外活動（雨と風）</option><option value="winter">冬のお出かけ（気温と警報）</option></select><p id="wx-outdoor-summary">選択した地域の予報を表示します。</p><p><a href="#live-radar">雨雲</a> ・ <a href="#weather-observations">現在の観測・警報</a></p></section>
 <div class="wx-days" id="wx-days"></div>
@@ -25,11 +25,17 @@
 </section>
 <p class="wx-notes">出典：<a id="wx-official" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=200000">気象庁の天気予報</a>。時刻は日本時間。現在地の自動切り替え、通知、ウィジェットは <a href="./#download">Android 版</a>で利用できます。</p>
 <p class="wt-back"><a href="#web-tools">↑ 機能一覧へ</a></p></section><section class="wrap" id="live-radar" aria-labelledby="r-title">
-<p class="label">観測・予測 / 日本時間</p><h2 id="r-title">雨雲レーダー</h2>
-<p>都市と時刻を選んで雨雲の動きを確認できます。位置情報の許可は不要です。</p>
-<div class="r-controls"><label>地図の中心<select id="r-city"></select></label><label>表示時刻<select id="r-time" disabled><option>未取得</option></select></label><label>地図の範囲<select id="r-zoom"><option value="9">周辺</option><option value="7">広域</option><option value="6">さらに広域</option></select></label><button class="button outline" id="r-play" type="button" aria-pressed="false" disabled>再生</button><button class="button outline" id="r-refresh" type="button">雨雲を更新</button></div>
-<div class="r-controls r-extra"><button class="button outline" id="r-large" type="button" aria-pressed="false">文字を大きく</button><label>地点を保存する枠<select id="r-slot"><option>自宅</option><option>学校</option><option>よく行く駅</option></select></label><button class="button outline" id="r-save" type="button">選んだ都市を保存</button></div><div class="r-controls r-extra" id="r-favorites" aria-label="保存した都市"></div><p class="wx-source" id="r-save-status" role="status">お気に入りは、このブラウザー内に保存します。</p>
-<p id="r-scale-note" class="wx-source"></p><p id="r-stamp">レーダー未取得</p><p id="r-rain-state" class="r-rain-state"></p><div id="r-map" role="img" aria-label="雨雲レーダー地図は未取得"></div><p class="r-legend">降水の強さ：<span aria-hidden="true" class="r-legend-colors"></span> 弱い → 強い</p><p id="r-status" role="status">更新ボタンからも取得できます。</p>
+<div class="r-heading"><h2 id="r-title">雨雲レーダー</h2><a href="#forecast">地域の天気 ↑</a></div>
+<div class="r-dashboard">
+<div class="r-controls r-location"><label>地点<select id="r-city"></select></label><label>範囲<select id="r-zoom"><option value="9">周辺</option><option value="7">広域</option><option value="6">さらに広域</option></select></label></div>
+<p id="r-status" role="status"></p>
+<div class="r-map-frame"><p id="r-stamp"></p><div id="r-map" role="img" aria-label="雨雲レーダー地図"></div></div>
+<div class="r-controls r-timeline"><label>時刻（日本時間）<select id="r-time" disabled><option>—</option></select></label><button class="button outline" id="r-play" type="button" aria-pressed="false" disabled>再生</button><button class="button outline" id="r-refresh" type="button">更新</button></div>
+<p class="r-legend">降水の強さ：<span aria-hidden="true" class="r-legend-colors"></span> 弱い → 強い</p>
+<p id="r-rain-state" class="r-rain-state"></p>
+<div class="r-controls r-extra" id="r-favorites" aria-label="保存した都市"></div>
+<details class="r-options"><summary>地点を保存・読みやすさの設定</summary><div class="r-controls r-extra"><button class="button outline" id="r-large" type="button" aria-pressed="false">文字を大きく</button><label>保存先<select id="r-slot"><option>自宅</option><option>学校</option><option>よく行く駅</option></select></label><button class="button outline" id="r-save" type="button">選んだ地点を保存</button></div><p class="wx-source" id="r-save-status" role="status"></p><p id="r-scale-note" class="wx-source"></p><p>保存先はこのブラウザー内です。位置情報の許可は不要です。</p></details>
+</div>
 <p class="wx-notes">出典：気象庁 高解像度降水ナウキャスト ／ 国土地理院 地理院タイル（淡色地図）。視認性のため弱い降水の色を調整し、地図に重ねて表示。予測は最長60分先の目安です。<a href="sources.html">出典とライセンス</a></p>
 <noscript><p>雨雲レーダーには JavaScript が必要です。</p></noscript><p class="wt-back"><a href="#web-tools">↑ 機能一覧へ</a></p></section><section class="wrap wx-rain" id="commute"><h2>通学・帰宅の雨チェック</h2>
 <p>出発と到着の時刻に、選んだ都市の中心付近に降水エコーがあるか確認できます。位置情報は取得しません。</p>
