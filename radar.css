@@ -18,3 +18,13 @@
 #r-favorites:empty{display:none}
 .radar-large #live-radar,.radar-large .browser-weather{font-size:1.23rem}
 .radar-large #live-radar button,.radar-large .browser-weather button{font-size:inherit}
+.r-rain-state{padding:.55rem .8rem;background:#e5f1fa;color:#14213b;border-radius:.45rem}
+.r-rain-state:empty{display:none}
+.r-legend-colors{display:inline-block;width:5.5em;height:.9em;vertical-align:middle;border:1px solid #697993;border-radius:.15rem;background:linear-gradient(90deg,#f2f2ff 0 13%,#a0d2ff 13% 25%,#218cff 25% 38%,#0041ff 38% 50%,#fafa00 50% 63%,#ff9900 63% 75%,#ff2800 75% 88%,#b40068 88%)}
+#commute{scroll-margin-top:5rem;margin-bottom:3rem}
+.radar-large #commute{font-size:1.23rem}
+.wx-shortcuts{display:flex;flex-wrap:wrap;gap:.5rem 1rem;padding-block:1rem}
+.wx-shortcuts a{color:inherit;min-height:44px;display:inline-flex;align-items:center;padding:0 .65rem;border:1px solid currentColor;border-radius:.45rem}
+#forecast{scroll-margin-top:5rem}
+#wx-pops meter{display:block;width:min(8rem,100%);height:1rem}
+.r-tile-missing::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,#18223855 0 4px,transparent 4px 12px)}

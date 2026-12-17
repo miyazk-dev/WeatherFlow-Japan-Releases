@@ -2,7 +2,8 @@
 (() => {
 const $ = id => document.getElementById('r-'+id);
 const [city,time,play,refresh,map,stamp,status] = ['city','time','play','refresh','map','stamp','status'].map($);
-const root='https://www.jma.go.jp/bosai/jmatile/data/nowc/', z=9, n=2**z;
+const root='https://www.jma.go.jp/bosai/jmatile/data/nowc/';
+const palette=new Set([0xf2f2ff,0xa0d2ff,0x218cff,0x0041ff,0xfafa00,0xff9900,0xff2800,0xb40068]);
 const cities={札幌:[43.06,141.35],仙台:[38.27,140.87],東京:[35.68,139.76],長野:[36.65,138.18],新潟:[37.92,139.04],名古屋:[35.17,136.91],大阪:[34.69,135.50],広島:[34.39,132.46],高松:[34.34,134.05],福岡:[33.59,130.40],那覇:[26.21,127.68]};
 const utc=s=>Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(8,10),+s.slice(10,12),+s.slice(12,14));
 const clock=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -18,45 +19,79 @@ async function forecast(id){
   } finally {clearTimeout(t);}
 }
 const cache=new Map();
-function img(url,cls){
-  if(cache.has(url)) return cache.get(url);
+function img(url,cls,cors=false){
+  const key=url+(cors?'#read':'');
+  if(cache.has(key)) return cache.get(key);
   if(cache.size>=240) cache.delete(cache.keys().next().value);
   const result=new Promise(resolve=>{
     const node=new Image();
     node.alt='';node.className=cls;node.referrerPolicy='no-referrer';
+    if(cors) node.crossOrigin='anonymous';
     const guard=setTimeout(()=>finish(null),7500);
     function finish(value){clearTimeout(guard);node.onload=node.onerror=null;resolve(value);}
     node.onload=()=>finish(node);node.onerror=()=>finish(null);node.src=url;
   });
-  cache.set(url,result);
-  result.then(value=>{if(!value && cache.get(url)===result) cache.delete(url);});
+  cache.set(key,result);
+  result.then(value=>{if(!value && cache.get(key)===result) cache.delete(key);});
   return result;
 }
+const canvas=document.createElement('canvas'); canvas.width=256;canvas.height=256;
+const context=canvas.getContext('2d',{willReadFrequently:true});
+function counts(image,crop){
+  if(!image||image.naturalWidth!==256||image.naturalHeight!==256||image.crossOrigin!=='anonymous'||!context) return null;
+  try {
+    context.clearRect(0,0,256,256);context.drawImage(image,0,0);
+    const data=context.getImageData(...(crop||[0,0,256,256])).data;
+    let rain=0,unknown=0;
+    for(let i=0;i<data.length;i+=4){
+      if(data[i+3]<100) continue;
+      if(palette.has((data[i]<<16)|(data[i+1]<<8)|data[i+2])) rain++; else unknown++;
+    }
+    return {rain,unknown};
+  } catch { return null; }
+}
+const position=(lat,lon,z)=>{
+ const n=2**z;
+ return [n*(lon+180)/360,n*(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2];
+};
+const echoUrl=(f,tile)=>root+f.basetime+'/none/'+f.validtime+'/surf/hrpns/'+tile;
+const readableEcho=async(f,tile,fallback)=>{
+ const url=echoUrl(f,tile), image=await img(url,'r-echo',true);
+ return image || (fallback?await img(url,'r-echo'):null);
+};
 async function show(index){
   const f=entries[index], name=city.value;
   if(!f) return false;
   const own=++request;
   pending=true;
   if(!timer) status.textContent='雨雲画像を取得中。表示済みの地図はそのままです。';
-  const [lat,lon]=cities[name], x=n*(lon+180)/360, y=n*(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2;
+  const z=Number($('zoom').value), [lat,lon]=cities[name], [x,y]=position(lat,lon,z);
   const left=Math.floor(x)-1, top=Math.floor(y)-1;
   const layers=await Promise.all(Array.from({length:9},(_,i)=>{
     const tile=z+'/'+(left+i%3)+'/'+(top+Math.floor(i/3))+'.png';
-    return Promise.all([img('https://cyberjapandata.gsi.go.jp/xyz/pale/'+tile,'r-base'),img(root+f.basetime+'/none/'+f.validtime+'/surf/hrpns/'+tile,'r-echo')]);
+    return Promise.all([img('https://cyberjapandata.gsi.go.jp/xyz/pale/'+tile,'r-base'),readableEcho(f,tile,true)]);
   }));
   if(own!==request) return false;
   pending=false;
-  if(layers.some(pair=>pair.some(v=>!v))){
+  const missing=layers.some(pair=>pair.some(v=>!v));
+  if(!layers.some(pair=>pair[0])||!layers.some(pair=>pair[1])){
     status.textContent='この時刻の地図または雨雲画像を取得できません。別の時刻を選ぶか更新してください。';return false;
   }
   const grid=document.createElement('div');grid.className='r-grid';
-  for(const pair of layers){const tile=document.createElement('div');tile.append(...pair.map(node=>node.cloneNode()));grid.append(tile);}
+  for(const pair of layers){const tile=document.createElement('div'); if(pair.some(v=>!v)) tile.className='r-tile-missing'; tile.append(...pair.filter(Boolean).map(node=>node.cloneNode()));grid.append(tile);}
   const pin=document.createElement('span');pin.className='r-pin';pin.textContent=name;
   pin.style.left=(x-left)/3*100+'%';pin.style.top=(y-top)/3*100+'%';
   map.replaceChildren(grid,pin);
   const label=name+' ／ '+caption(f)+' JST';
   stamp.textContent=label;map.setAttribute('aria-label',label+'の降水レーダー');
-  time.value=String(index);status.textContent='観測と予測は地図上部の表示で区別できます。';
+  time.value=String(index);
+  const evidence=layers.map(pair=>counts(pair[1]));
+  $('rain-state').textContent=evidence.some(e=>e?.rain)
+    ? '表示範囲内に降水域があります。'
+    : evidence.every(e=>e && e.unknown===0)
+      ? 'この時刻、表示範囲に降水エコーはありません。雲そのものを表示する地図ではありません。'
+      : '地図は表示できましたが、色データの判定はできません。無降水とは限りません。';
+  status.textContent=missing?'画像の一部を取得できませんでした。表示が欠けた範囲の降水は確認できません。':'観測と予測は地図上部の表示で区別できます。';
   return true;
 }
 async function update(){
@@ -68,6 +103,7 @@ async function update(){
   const now=Date.now(), obs=(a.value||[]).filter(f=>utc(f.validtime)>now-7200000 && utc(f.validtime)<=now+300000).sort((a,b)=>a.validtime.localeCompare(b.validtime)).slice(-6);
   const candidates=b.value||[], last=candidates.map(f=>f.basetime).sort().pop();
   entries=[...obs,...candidates.filter(f=>f.basetime===last&&utc(f.validtime)>now&&utc(f.validtime)-utc(f.basetime)<=3600000).sort((a,b)=>a.validtime.localeCompare(b.validtime)).map(f=>({...f,future:true}))];
+  whenChoices();
   time.replaceChildren(...entries.map((f,i)=>new Option(caption(f),i)));
   if(!entries.length){pending=false;status.textContent='新しいレーダーデータを取得できません。時間をおいて更新してください。';return;}
   time.disabled=false;play.disabled=entries.length<2;
@@ -114,9 +150,46 @@ $('large').onclick=()=>{
 try {textSize(localStorage.getItem(largeKey)==='1');} catch {}
 favorites();
 city.onchange=()=>{stop();if(!refresh.disabled&&entries.length) show(+time.value);};
+$('zoom').onchange=city.onchange;
 time.onchange=()=>{stop();show(+time.value);};refresh.onclick=update;
 play.onclick=()=>{if(timer) return stop();play.textContent='停止';play.setAttribute('aria-pressed','true');let index=+time.value;
  timer=setInterval(async()=>{if(pending) return;index=(index+1)%entries.length;if(!await show(index)) stop();},1600);};
+const from=$('trip-from'), to=$('trip-to'), when=$('trip-time'), duration=$('trip-duration');
+for(const person of Object.keys(cities)){from.add(new Option(person,person));to.add(new Option(person,person));}
+from.value=to.value='長野';
+function whenChoices(){
+ const times=entries.filter(f=>f.future&&utc(f.validtime)>Date.now());
+ when.replaceChildren(...times.map(f=>new Option(clock.format(utc(f.validtime))+' JST',f.validtime)));
+ $('trip-check').disabled=!times.length;
+}
+refresh.addEventListener('click',()=>{$('trip-list').replaceChildren();});
+async function spot(f,cityName){
+ const z=10,[x,y]=position(...cities[cityName],z), a=Math.floor(x), b=Math.floor(y);
+ const image=await readableEcho(f,z+'/'+a+'/'+b+'.png',false);
+ const px=Math.floor((x-a)*256), py=Math.floor((y-b)*256);
+ const left=Math.max(0,px-2), top=Math.max(0,py-2);
+ const data=counts(image,[left,top,Math.min(255,px+2)-left+1,Math.min(255,py+2)-top+1]);
+ if(data?.rain) return '周辺に降水エコーあり';
+ if(data && !data.unknown) return '周辺に目立つ降水エコーなし';
+ return 'データを判定できません';
+}
+$('trip-check').onclick=async()=>{
+ const button=$('trip-check'), list=$('trip-list'), message=$('trip-status'), departure=entries.find(f=>f.future&&f.validtime===when.value);
+ if(!departure||utc(departure.validtime)<=Date.now()){message.textContent='予測時刻を更新してから、もう一度お試しください。';return;}
+ const a=from.value,b=to.value, arriving=utc(departure.validtime)+Number(duration.value)*60000;
+ const end=entries.find(f=>f.future&&utc(f.validtime)===arriving);
+ button.disabled=true;list.replaceChildren();message.textContent='出発地と到着地の予測を確認中…';
+ try{
+  const rows=await Promise.all([
+   spot(departure,a).then(x=>'出発 '+clock.format(utc(departure.validtime))+' '+a+'：'+x),
+   end?spot(end,b).then(x=>'到着 '+clock.format(arriving)+' '+b+'：'+x):'到着 '+clock.format(arriving)+' '+b+'：現在の予測範囲外',
+  ]);
+  for(const row of rows){const li=document.createElement('li');li.textContent=row;list.append(li);}
+  message.textContent='出発地と到着地の都市中心付近のみの目安です。移動経路の予測ではありません。';
+ }finally{button.disabled=false;}
+};
 document.addEventListener('visibilitychange',()=>{if(document.hidden) stop();});
-if('IntersectionObserver' in window){const observer=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){observer.disconnect();if(!entries.length&&!refresh.disabled) update();}});observer.observe($('stamp'));}
+const autoLoad=()=>{if(!entries.length&&!refresh.disabled) update();};
+if(['#live-radar','#commute'].includes(location.hash)) autoLoad();
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){observer.disconnect();autoLoad();}});observer.observe($('title'));observer.observe($('trip-check'));}
 })();

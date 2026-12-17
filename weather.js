@@ -37,19 +37,27 @@
     const tomorrow = dateJapan.format(new Date(Date.now() + 86400000));
     const days = [today,tomorrow];
     const daily = $('wx-days'), pops = $('wx-pops');
+    const wind=forecastSeries(report,'winds'), windRow=rowFor(wind,code);
     daily.replaceChildren(); pops.replaceChildren();
     for(const [index, date] of days.entries()) {
       const i = sky?.timeDefines?.findIndex(t => t.startsWith(date));
       const value = i >= 0 ? row?.weathers?.[i] : null;
       const card = make('article', '', 'wx-day');
       card.append(make('h2', (index ? '明日' : '今日') + ' · ' + dayLabel(date)), make('p', value?.replace(/\s+/g, ' ').trim() || '発表データなし'));
+      const windIndex=wind?.timeDefines?.findIndex(t=>t.startsWith(date));
+      const windValue=windIndex>=0 ? windRow?.winds?.[windIndex] : null;
+      if(windValue && $('wx-week')) card.append(make('p','風：'+windValue.replace(/\s+/g,' ').trim()));
       daily.append(card);
     }
     const precip = forecastSeries(report,'pops'), pr = rowFor(precip,code);
     precip?.timeDefines?.forEach((t,i) => {
       if (!days.includes(t.slice(0,10))) return;
       const hour = +t.slice(11,13), v = pr?.pops?.[i];
-      pops.append(make('li',dayLabel(t) + ' ' + hour + '〜' + (hour+6) + '時：' + (hasValue(v) ? v + '%' : '発表なし')));
+      const item=make('li',dayLabel(t) + ' ' + hour + '〜' + (hour+6) + '時：' + (hasValue(v) ? v + '%' : '発表なし'));
+      if($('wx-week') && hasValue(v) && Number(v)>=0 && Number(v)<=100){
+        const bar=document.createElement('meter');bar.max=100;bar.value=Number(v);bar.setAttribute('aria-hidden','true');item.append(bar);
+      }
+      pops.append(item);
     });
     $('wx-rain').hidden = !pops.childElementCount;
     renderTemps(days);

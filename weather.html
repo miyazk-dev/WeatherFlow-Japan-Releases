@@ -1,11 +1,12 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10162a"><title>ブラウザーで天気を見る｜WeatherFlow Japan</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=11"><script defer src="app.js?v=10"></script><script defer src="weather.js?v=2"></script><link rel="stylesheet" href="radar.css?v=3"><script defer src="radar.js?v=2"></script></head><body class="inner"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10162a"><title>ブラウザーで天気を見る｜WeatherFlow Japan</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=11"><script defer src="app.js?v=10"></script><script defer src="weather.js?v=3"></script><link rel="stylesheet" href="radar.css?v=5"><script defer src="radar.js?v=3"></script><link rel="stylesheet" href="weather-compare.css?v=1"><link rel="stylesheet" href="weather-observations.css?v=1"><script defer src="weather-compare.js?v=1"></script><script defer src="weather-observations.js?v=1"></script></head><body class="inner"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
 <a class="brand" href="./#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
 <nav aria-label="ページメニュー"><a href="./">ホーム</a><a href="#main" aria-current="page">天気</a><a href="guide.html">使い方</a><a href="#android-download" data-android-download>ダウンロード</a><a href="./#site-info">運営情報</a></nav></details>
 </div></header>
 <main id="main">
-<header class="inner-hero weather-hero"><div class="wrap"><p class="label">WEATHERFLOW / WEB</p><h1>今日と明日の天気</h1><p class="lead">地域を選んで、天気と時間帯ごとの降水確率を確認。<br><a href="#live-radar">雨雲レーダーへ移動 ↓</a></p></div></header>
-<section class="wrap browser-weather" aria-label="地域の天気予報">
+<header class="inner-hero weather-hero"><div class="wrap"><p class="label">WEATHERFLOW / WEB</p><h1>今日と明日の天気</h1><p class="lead">地域を選んで、天気と時間帯ごとの降水確率を確認。</p></div></header>
+<nav class="wrap wx-shortcuts" aria-label="天気画面内の移動"><a href="#live-radar">雨雲</a><a href="#commute">通学・帰宅</a><a href="#forecast">予報</a><a href="#weather-compare">街を比較</a><a href="#weather-observations">観測・警報</a></nav>
+<section id="forecast" class="wrap browser-weather" aria-label="地域の天気予報">
 <div class="wx-select"><label>都道府県・予報区<select id="office"><option value="200000">長野県</option></select></label><label>地域<select id="area" disabled><option>読込中</option></select></label><button class="button outline" id="wx-refresh" type="button">予報を更新</button></div>
 <p class="wx-source" id="wx-status" role="status">気象庁の予報を読み込んでいます。</p>
 <noscript><p>表示には JavaScript が必要です。<a href="https://www.jma.go.jp/bosai/forecast/">気象庁の天気予報</a>をご利用ください。</p></noscript>
@@ -13,15 +14,42 @@
 <div class="wx-rain" id="wx-rain" hidden><h2>時間帯別の降水確率</h2><ul id="wx-pops"></ul></div>
 <div id="wx-temps" class="wx-rain" hidden><h2>地点別の予想気温</h2><label for="wx-point">気温の発表地点</label> <select id="wx-point"></select><p class="wx-source">選んだ地域の全体ではなく、表示地点の予報です。</p><ul id="wx-temps-list"></ul></div>
 <div id="wx-week" class="wx-rain" hidden><h2>週間天気</h2><p id="wx-week-region" class="wx-source"></p><ul id="wx-week-list"></ul></div>
-<p class="wx-notes">出典：<a id="wx-official" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=200000">気象庁の天気予報</a>。時刻は日本時間。現在地の自動切り替え、気象警報、通知、ウィジェットは <a href="./#download">Android 版</a>で利用できます。</p>
+<section id="weather-observations" aria-labelledby="wf-observations-heading">
+<div class="wf-obs-header"><h2 id="wf-observations-heading">観測と気象警報</h2><button type="button" class="button outline" id="wf-observations-refresh">観測・警報を更新</button></div>
+<div class="wf-data-grid">
+  <article class="wf-data-card" aria-labelledby="wf-amedas-heading"><h3 id="wf-amedas-heading">アメダス</h3><p id="wf-amedas-status" class="wx-source" role="status">読み込みを待っています。</p><label for="wf-station">代表観測点<select id="wf-station" disabled></select></label><ul id="wf-observations"></ul><p class="wx-source">表示は観測点の値です。地域全体や現在地の値ではありません。</p><a href="https://www.jma.go.jp/bosai/amedas/">気象庁のアメダスを開く</a></article>
+  <article class="wf-data-card" aria-labelledby="wf-warning-heading"><h3 id="wf-warning-heading">気象警報・注意報</h3><p id="wf-warning-status" class="wx-source" role="status">読み込みを待っています。</p><ul id="wf-warnings"></ul><p class="wx-source">選択した予報区の集約です。市町村ごとの詳細や指定河川洪水予報は、気象庁でご確認ください。</p><a id="wf-warning-source" href="https://www.jma.go.jp/bosai/warning/">気象庁の警報を開く</a></article>
+</div>
+<noscript><p>観測・警報の表示にはJavaScriptが必要です。</p></noscript>
+</section>
+<p class="wx-notes">出典：<a id="wx-official" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=200000">気象庁の天気予報</a>。時刻は日本時間。現在地の自動切り替え、通知、ウィジェットは <a href="./#download">Android 版</a>で利用できます。</p>
 </section><section class="wrap" id="live-radar" aria-labelledby="r-title">
 <p class="label">観測・予測 / 日本時間</p><h2 id="r-title">雨雲レーダー</h2>
 <p>都市と時刻を選んで雨雲の動きを確認できます。位置情報の許可は不要です。</p>
-<div class="r-controls"><label>地図の中心<select id="r-city"></select></label><label>表示時刻<select id="r-time" disabled><option>未取得</option></select></label><button class="button outline" id="r-play" type="button" aria-pressed="false" disabled>再生</button><button class="button outline" id="r-refresh" type="button">雨雲を更新</button></div>
+<div class="r-controls"><label>地図の中心<select id="r-city"></select></label><label>表示時刻<select id="r-time" disabled><option>未取得</option></select></label><label>地図の範囲<select id="r-zoom"><option value="9">周辺</option><option value="7">広域</option></select></label><button class="button outline" id="r-play" type="button" aria-pressed="false" disabled>再生</button><button class="button outline" id="r-refresh" type="button">雨雲を更新</button></div>
 <div class="r-controls r-extra"><button class="button outline" id="r-large" type="button" aria-pressed="false">文字を大きく</button><label>地点を保存する枠<select id="r-slot"><option>自宅</option><option>学校</option><option>よく行く駅</option></select></label><button class="button outline" id="r-save" type="button">選んだ都市を保存</button></div><div class="r-controls r-extra" id="r-favorites" aria-label="保存した都市"></div><p class="wx-source" id="r-save-status" role="status">お気に入りは、このブラウザー内に保存します。</p>
-<p id="r-stamp">レーダー未取得</p><div id="r-map" role="img" aria-label="雨雲レーダー地図は未取得"></div><p id="r-status" role="status">更新ボタンからも取得できます。</p>
+<p id="r-stamp">レーダー未取得</p><p id="r-rain-state" class="r-rain-state"></p><div id="r-map" role="img" aria-label="雨雲レーダー地図は未取得"></div><p class="r-legend">降水の強さ：<span aria-hidden="true" class="r-legend-colors"></span> 弱い → 強い</p><p id="r-status" role="status">更新ボタンからも取得できます。</p>
 <p class="wx-notes">出典：気象庁 高解像度降水ナウキャスト ／ 国土地理院 地理院タイル（淡色地図）。地図に雨雲情報を重ねて表示。予測は最長60分先の目安です。<a href="sources.html">出典とライセンス</a></p>
-<noscript><p>雨雲レーダーには JavaScript が必要です。</p></noscript></section></main><footer><div class="wrap download-wrap"><div class="download-entry" id="android-download"><a class="button outline" href="#android-download" data-android-download>Android のダウンロード案内</a><template data-download-template><div class="download-body">
+<noscript><p>雨雲レーダーには JavaScript が必要です。</p></noscript></section><section class="wrap wx-rain" id="commute"><h2>通学・帰宅の雨チェック</h2>
+<p>出発と到着の時刻に、選んだ都市の中心付近に降水エコーがあるか確認できます。位置情報は取得しません。</p>
+<div class="r-controls"><label>出発地<select id="r-trip-from"></select></label><label>到着地<select id="r-trip-to"></select></label><label>出発時刻<select id="r-trip-time"></select></label><label>所要時間<select id="r-trip-duration"><option value="10">10分</option><option value="20">20分</option><option value="30">30分</option><option value="45">45分</option></select></label><button type="button" class="button outline" id="r-trip-check" disabled>降水をチェック</button></div>
+<p class="wx-source" id="r-trip-status" role="status">雨雲を取得すると出発時刻を選べます。データは最大60分先までです。</p><ul id="r-trip-list"></ul>
+</section><section class="wrap wf-compare" id="weather-compare" aria-labelledby="wf-compare-title">
+  <p class="label">CITY COMPARE</p>
+  <h2 id="wf-compare-title">よく見る街を比べる</h2>
+  <p>今日と明日の予報を2〜3か所で並べます。選んだ街はこのブラウザーだけに保存します。位置情報は使いません。</p>
+  <form class="wf-compare-controls">
+    <label>街 1<select id="wf-compare-city-1" required></select></label>
+    <label>街 2<select id="wf-compare-city-2" required></select></label>
+    <label>街 3（任意）<select id="wf-compare-city-3"></select></label>
+    <button type="submit" class="button outline">予報を比べる</button>
+  </form>
+  <p class="wf-compare-status" role="status">街を選んで「予報を比べる」を押してください。</p>
+  <div class="wf-compare-results" aria-label="街別の予報"></div>
+  <p class="wf-compare-note">街名は気象庁の予報地域に対応します。表示の降水確率は、当日に発表済みの時間帯のうち最も高い値です。未発表は 0% ではありません。出典：<a href="https://www.jma.go.jp/bosai/forecast/">気象庁</a>。</p>
+  <noscript><p>街の比較には JavaScript が必要です。</p></noscript>
+</section>
+</main><footer><div class="wrap download-wrap"><div class="download-entry" id="android-download"><a class="button outline" href="#android-download" data-android-download>Android のダウンロード案内</a><template data-download-template><div class="download-body">
 <p class="label">ANDROID 8.0 以上 · 無料</p>
 <h2>1.0.2 雨雲修正試用版</h2><p>1.0.1 試用版には、アンインストールせず上書きできます。1.0.0 Beta 1 とは別アプリです。</p>
 <ol><li>下のボタンで Android 用のファイル（APK）を保存する。</li><li>端末の「ダウンロード」でファイルを開き、Android の確認画面に従う。</li></ol>
