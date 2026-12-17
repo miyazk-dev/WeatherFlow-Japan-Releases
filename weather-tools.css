@@ -1,0 +1,14 @@
+.wt-title{font-size:1rem;font-weight:800;line-height:1.35;margin:0 0 .6rem}
+.wt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.wt-grid a{display:flex;align-items:center;justify-content:space-between;gap:.3rem;padding:.38rem .56rem;min-height:44px;border:1px solid #9caac4;border-radius:.55rem;background:#eff4fe;color:#14213b;font-weight:750;font-size:.9rem;line-height:1.35;text-decoration:none;overflow-wrap:anywhere}
+.wt-grid a:hover,.wt-grid a:focus-visible{background:#dce8fa;text-decoration:underline}
+.wt-grid a:focus-visible,.wt-back a:focus-visible{outline:3px solid #2480ca;outline-offset:3px}
+.wt-grid a span{flex:none}
+.wt-home{margin-block:1rem}
+.wt-page{margin-block:1rem 1.75rem}
+.wt-note,.wt-back{margin:.85rem 0 0}
+.wt-back a{display:inline-flex;align-items:center;min-height:44px}
+.wt-note a,.wt-back a{color:inherit;text-decoration:underline}
+#web-tools,#wx-outdoor,#weather-observations,#weather-compare{scroll-margin-top:5.5rem}
+@media(min-width:740px){.wt-page .wt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.hero{padding-top:1.45rem}.hero h1{font-size:clamp(1.9rem,8vw,2.65rem)}.wt-home{margin-block:.8rem}}
