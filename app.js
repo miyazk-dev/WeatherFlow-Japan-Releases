@@ -201,15 +201,18 @@ document.addEventListener('click', event => {
     feedback.setAttribute('role','status');
     actions.after(feedback);
     check.addEventListener('change', () => { apk.disabled = !check.checked; });
+    const packages = new Set(['WeatherFlow-Japan-v1.0.1-preview.apk', 'WeatherFlow-Japan-v1.0.0-debug.apk']);
     apk.addEventListener('click', () => {
-      if (!check.checked || !/^https:\/\/github\.com\/miyazk-dev\/WeatherFlow-Japan-Releases\/releases\/download\/[\w.-]+\/[\w.-]+\.apk$/.test(url)) return;
+      if (!check.checked || !packages.has(url)) return;
+      // A same-origin file makes the browser's native download attribute
+      // effective and prevents Android from opening a GitHub app/site link.
       const anchor = document.createElement('a');
-      anchor.href = url;
-      anchor.download = url.split('/').at(-1);
+      anchor.href = new URL(url, location.href).href;
+      anchor.download = url;
       document.body.append(anchor);
       anchor.click();
       anchor.remove();
-      feedback.textContent = '保存の操作を開始しました。完了したら端末の「ダウンロード」から APK を開いてください。';
+      feedback.textContent = '端末のダウンロード通知をご確認ください。保存した APK を開くと Android のインストール画面が出ます。保存が始まらない場合は、このページを Chrome で開き直してください。';
     });
   }
   function templateFor(id) {
