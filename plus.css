@@ -14,3 +14,6 @@
 .plus-answers a{color:#bcebf3;text-decoration:underline}
 .hero .plus-home-link{color:#c9e7ff;text-decoration:underline}
 @media(max-width:620px){.plus-plans{grid-template-columns:1fr}}
+
+.plus-answers+.plus-answers{margin-top:1rem}.plus-card-pro{background:#282441;border-color:#9b94bd}.plus-card-pro .plus-kicker{color:#e5ddff}.plus-wrap [id]{scroll-margin-top:6rem}.plus-jumps{display:flex;flex-wrap:wrap;gap:.55rem;margin-block:1rem}.plus-jumps .plus-action{margin-top:0}.plus-answers li+li{margin-top:.65rem}@media(min-width:900px){.plus-plans{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:621px) and (max-width:899px){.plus-card-pro{grid-column:1/-1}}
+

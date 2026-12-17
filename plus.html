@@ -1,19 +1,31 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="WeatherFlow Japanで無料で使える機能と、Plusウィジェットの無料ベータをご案内します。現在は有料申込を受け付けていません。">
-<meta name="theme-color" content="#10162a"><title>プラン・サブスク｜WeatherFlow Japan</title>
-<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=11"><link rel="stylesheet" href="plus.css?v=1"><script defer src="app.js?v=13"></script></head>
+<meta name="description" content="WeatherFlow Plusの無料ベータ、無料プランとの違い、今後の開発候補をご案内します。現在は有料申込を受け付けていません。">
+<meta name="theme-color" content="#10162a"><title>WeatherFlow Plus｜プランと無料ベータ</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=11"><link rel="stylesheet" href="plus.css?v=plans3"><script defer src="app.js?v=13"></script></head>
 <body class="inner"><a class="skip" href="#main">本文へ移動</a>
 <header class="header"><div class="wrap bar"><a class="brand" href="./"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
 <nav aria-label="ページメニュー"><a href="./">ホーム</a><a href="weather.html#web-tools">天気</a><a href="guide.html">使い方</a><a href="releases.html#preview-105">ダウンロード</a><a href="./#site-info">運営情報</a></nav></details></div></header>
-<main id="main"><header class="inner-hero"><div class="wrap"><p class="label">WEATHERFLOW PLANS</p><h1>プラン・サブスク</h1><p class="lead">今使える無料機能と、Plusの違い。</p></div></header>
-<div class="wrap plus-wrap"><p class="plus-badge">Plusは無料ベータ中。有料の申し込みはまだ開始していません。</p>
-<section class="plus-plans" aria-label="プラン比較">
+<main id="main"><header class="inner-hero"><div class="wrap"><p class="label">WEATHERFLOW PLUS</p><h1>通学と帰宅の天気を、ひと目で。</h1><p class="lead">無料・Plus・Proの比較。今使えるものと、これからの開発候補。</p></div></header>
+<div class="wrap plus-wrap"><p class="plus-badge">無料プランとAndroidのPlus無料ベータを提供中。Proは構想段階です。課金・自動請求はありません。</p>
+<nav class="plus-jumps" aria-label="このページ"><a class="plus-action" href="#plans">プラン比較</a><a class="plus-action" href="#roadmap">開発候補</a><a class="plus-action" href="#faq">よくある質問</a></nav>
+<section class="plus-plans" id="plans" aria-label="プラン比較">
 <article class="plus-card"><p class="plus-kicker">FREE</p><h2>無料</h2><p class="plus-price">0円</p><ul><li>今日・週間天気、雨雲、アメダス・警報</li><li>通学・帰宅の雨チェック、街の比較</li><li>Androidの基本ウィジェット5種類</li></ul><a class="plus-action" href="weather.html#web-tools">無料の天気を開く <span aria-hidden="true">›</span></a></article>
-<article class="plus-card plus-card-highlight"><p class="plus-kicker">PLUS BETA</p><h2>Plus</h2><p class="plus-price">ベータ中は0円</p><ul><li>無料プランの機能</li><li>「家と学校」ウィジェット。設定した2つの予報地域をホーム画面に並べられます。</li><li>Android 1.0.5のベータ版で利用可能</li></ul><a class="plus-action plus-primary" href="releases.html#preview-105">Android版で無料で試す <span aria-hidden="true">›</span></a></article>
+<article class="plus-card plus-card-highlight"><p class="plus-kicker">PLUS BETA</p><h2>Plus</h2><p class="plus-price">無料ベータ中：0円</p><ul><li>無料プランの機能</li><li>「家と学校」ウィジェット。設定した2つの予報地域をホーム画面に並べられます。</li><li>Android 1.0.5ベータで試せます。出発・帰宅前の通知や追加ウィジェットは開発候補です。</li></ul><a class="plus-action plus-primary" href="releases.html#preview-105">Android版で無料で試す <span aria-hidden="true">›</span></a></article>
+<article class="plus-card plus-card-pro"><p class="plus-kicker">PRO / 構想段階</p><h2>Pro</h2><p class="plus-price">未提供・料金未定</p><ul><li>スポーツ・登山・屋外イベント向け。</li><li>候補：雨・風のしきい値を設定する地点別通知、複数の候補地・時間帯の一括比較。</li><li>提供・申込はまだありません。</li></ul><a class="plus-action" href="#pro-roadmap">Proの開発候補を見る <span aria-hidden="true">›</span></a></article>
 </section>
-<section class="plus-answers"><h2>料金と利用条件</h2>
+<section class="plus-answers" id="roadmap"><h2>Plusの開発候補</h2>
+<p>以下は開発候補です。現在のベータには含まれていません。提供日・料金は未定です。</p>
+<ol>
+<li><h3>出発・帰宅前の天気通知</h3><p>曜日と時刻を設定し、家と学校の雨・雪の見込みを出かける前にまとめて確認。移動中の位置追跡は前提にしません。</p></li>
+<li><h3>ホーム画面で次の1時間の雨を見る</h3><p>降水の予測を時間順に表示。データがないときは「雨なし」と区別します。</p></li>
+<li><h3>よく行く場所をまとめて見る</h3><p>自宅・学校・駅などの登録地点を一画面に並べ、都度切り替えずに見られるようにします。</p></li>
+</ol>
+<p>基本の雨雲レーダーと気象警報は無料プランのまま。Plusは、毎日の確認の手間を減らす機能を中心に検討します。</p>
+</section>
+<section class="plus-answers" id="pro-roadmap"><h2>Proの開発候補</h2><p>雨や風が気になる屋外の活動に向けて、次の機能を検討しています。提供は未定です。</p><ul><li>地点ごとに通知の条件を設定する。</li><li>活動候補地と時間帯を並べ、雨・風の予報を比較する。</li><li>用途ごとに確認する地点や条件を保存する。</li></ul><p>条件通知は気象庁の警報・注意報とは別の機能です。</p></section>
+<section class="plus-answers" id="faq"><h2>料金と利用条件</h2>
 <h3>ベータが終わったら自動で有料になりますか？</h3><p>なりません。今は購入・自動更新・請求の仕組みはありません。有料提供を始める場合は、料金と条件を事前に案内します。料金・開始日は未定です。</p>
 <h3>iPhone・iPadでも使えますか？</h3><p>基本の天気や雨雲はブラウザーで使えます。「家と学校」のホーム画面ウィジェットは現在Androidベータ版のみです。</p>
 <p><a href="guide.html#plus-widget">ウィジェットの設定方法</a> ／ <a href="terms.html">利用規約</a> ／ <a href="privacy.html">プライバシーポリシー</a></p>
