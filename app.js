@@ -129,6 +129,9 @@ document.addEventListener('click', event => {
   };
   const heading = make('h2', '', 'Android 版のダウンロード');
   heading.id = 'android-dialog-title';
+  const liveStatus = make('p','download-start-status');
+  liveStatus.setAttribute('role','status');
+  liveStatus.setAttribute('aria-atomic','true');
   const close = make('button', 'button outline', '閉じる');
   close.type = 'button';
   close.addEventListener('click', () => dialog.close());
@@ -136,7 +139,7 @@ document.addEventListener('click', event => {
     dialog.className = 'download-dialog';
     dialog.setAttribute('aria-labelledby', heading.id);
     const header = make('div', 'download-dialog-head');
-    header.append(heading,close);
+    header.append(heading,close,liveStatus);
     dialog.append(header);
     document.body.append(dialog);
     dialog.addEventListener('close', () => {
@@ -182,6 +185,8 @@ document.addEventListener('click', event => {
     body.prepend(make('p','device-status','Android 端末を確認しました。対応：Android 8.0 以上'));
     if (help) help.textContent = 'APK の保存後は Android の確認画面でインストールします。自動でインストールされません。';
     const actions = apk.parentElement;
+    const instructions = [...body.children].filter(el => el.matches('p:not(.label):not(.device-status):not(.download-help), ol'));
+    for (const item of instructions) body.insertBefore(item,help || null);
     const docs = make('div','download-docs');
     docs.setAttribute('aria-label','ダウンロード前に確認する文書');
     for (const [page,label] of [['terms.html','利用規約'],['privacy.html','プライバシーポリシー'],['sources.html','著作権・ライセンス']]) {
@@ -197,22 +202,31 @@ document.addEventListener('click', event => {
     check.autocomplete = 'off';
     consent.append(check,document.createTextNode('利用規約に同意し、プライバシーポリシーを確認しました。'));
     actions.before(docs,consent);
-    const feedback = make('p','download-help');
-    feedback.setAttribute('role','status');
-    actions.after(feedback);
+    const status = isModal ? liveStatus : make('p','download-start-status');
+    if (!isModal) {
+      status.setAttribute('role','status');
+      status.setAttribute('aria-atomic','true');
+      actions.before(status);
+    }
+    const helpText = make('p','download-help','保存が始まらない場合は、Chrome でこのページを開き、もう一度お試しください。');
+    helpText.hidden = true;
+    actions.after(helpText);
+    let requestedAt = -Infinity;
     check.addEventListener('change', () => { apk.disabled = !check.checked; });
     const packages = new Set(['WeatherFlow-Japan-v1.0.1-preview.apk', 'WeatherFlow-Japan-v1.0.0-debug.apk']);
     apk.addEventListener('click', () => {
-      if (!check.checked || !packages.has(url)) return;
-      // A same-origin file makes the browser's native download attribute
-      // effective and prevents Android from opening a GitHub app/site link.
+      if (!check.checked || !packages.has(url) || performance.now() - requestedAt < 1500) return;
+      requestedAt = performance.now();
+      // Set visible feedback synchronously, before the native download starts.
+      // The browser handles transfer progress and any install confirmations.
+      status.textContent = 'APK の保存をリクエストしました。端末のダウンロード通知をご確認ください。';
+      helpText.hidden = false;
       const anchor = document.createElement('a');
       anchor.href = new URL(url, location.href).href;
       anchor.download = url;
       document.body.append(anchor);
       anchor.click();
       anchor.remove();
-      feedback.textContent = '端末のダウンロード通知をご確認ください。保存した APK を開くと Android のインストール画面が出ます。保存が始まらない場合は、このページを Chrome で開き直してください。';
     });
   }
   function templateFor(id) {
@@ -237,13 +251,15 @@ document.addEventListener('click', event => {
         return;
       }
       invoker = link;
+      liveStatus.textContent = '';
       dialog.querySelector('.download-body')?.remove();
       const body = template.cloneNode(true);
       configure(body,true);
       heading.textContent = family === 'android' ? 'Android 版のダウンロード' : 'お使いの端末について';
       dialog.append(body);
+      document.documentElement.dataset.repeat = '';
       dialog.showModal();
-      close.focus();
+      close.focus({preventScroll:true});
     });
   });
 })();
