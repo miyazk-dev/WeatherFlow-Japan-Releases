@@ -25,3 +25,6 @@
   #forecast .wf-week, #forecast .wf-week-day, #forecast .wf-week-date { border-color:CanvasText; }
 }
 
+
+#forecast .wf-daily-local { color:#263955;background:#edf2fa;border:1px solid #bacbe1;border-radius:8px;padding:.55rem .7rem;font-size:.92rem;font-weight:500;margin:.55rem 0;overflow-wrap:anywhere; }
+#forecast .wf-daily-local strong { display:block;color:#1a3b61;font-size:.85rem;margin-bottom:.15rem; }

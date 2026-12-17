@@ -43,7 +43,17 @@
       const i = sky === null || sky === void 0 || (_sky$timeDefines = sky.timeDefines) === null || _sky$timeDefines === void 0 ? void 0 : _sky$timeDefines.findIndex((t) => t.startsWith(date));
       const value = i >= 0 ? row === null || row === void 0 || (_row$weathers = row.weathers) === null || _row$weathers === void 0 ? void 0 : _row$weathers[i] : null;
       const card = make('article', '', 'wx-day');
-      card.append(make('h2', (index ? '明日' : '今日') + ' · ' + dayLabel(date)), make('p', (value === null || value === void 0 ? void 0 : value.replace(/\s+/g, ' ').trim()) || '発表データなし'));
+      const forecast = typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
+      const localAt = forecast.indexOf('所により');
+      const general = localAt < 0 ? forecast : forecast.slice(0, localAt).trim();
+      const local = localAt < 0 ? '' : forecast.slice(localAt + '所により'.length).trim();
+      card.append(make('h2', (index ? '明日' : '今日') + ' · ' + dayLabel(date)));
+      if (general || !local) card.append(make('p', general || '発表データなし', 'wf-daily-general'));
+      if (local) {
+        const note = make('p', '', 'wf-daily-local');
+        note.append(make('strong', '一部の地域'), document.createTextNode(local.replace(/ +(?=まで|から)/g, '')));
+        card.append(note);
+      }
       const windIndex = wind === null || wind === void 0 || (_wind$timeDefines = wind.timeDefines) === null || _wind$timeDefines === void 0 ? void 0 : _wind$timeDefines.findIndex((t) => t.startsWith(date));
       const windValue = windIndex >= 0 ? windRow === null || windRow === void 0 || (_windRow$winds = windRow.winds) === null || _windRow$winds === void 0 ? void 0 : _windRow$winds[windIndex] : null;
       if (windValue && $('wx-week')) card.append(make('p', '風：' + windValue.replace(/\s+/g, ' ').trim()));

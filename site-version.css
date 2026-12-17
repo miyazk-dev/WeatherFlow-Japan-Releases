@@ -1,0 +1,14 @@
+.wf-release-status{display:flex;flex-wrap:wrap;gap:.4rem .65rem;color:inherit;font-size:.875rem;padding-block:.9rem;margin-block:0}.wf-release-status a{color:inherit;text-decoration:underline}.wf-site-update{background:#eef4fc;color:#192943;border:1px solid #8799b3;border-radius:.55rem;padding:.75rem 1rem;margin-block:.65rem}.wf-site-update[hidden]{display:none}.wf-site-update button{font:inherit;font-weight:bold;padding:.3rem .75rem;background:#163765;color:#fff;border:1px solid currentColor;border-radius:.4rem;margin-inline-start:.5rem;cursor:pointer}.wf-site-update button:focus-visible{outline:2px solid #163765;outline-offset:3px}
+
+/* Shared reading layout for guides, updates, sources and policies. */
+main .document { font-size:1rem; line-height:1.75; overflow-wrap:anywhere; }
+main .document h2, main .document h3 { line-height:1.35; text-wrap:pretty; }
+main .document li + li { margin-block-start:.38em; }
+main .document a:not(.button) { text-underline-offset:.16em; }
+main .document nav { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .5rem; }
+main .document nav a { display:inline-flex; align-items:center; min-height:40px; }
+@media(max-width:560px) {
+  main .document :is(ol,ul) { padding-inline-start:1.42em; }
+  .wf-release-status { gap:.35rem .5rem; }
+  .wf-site-update button { margin:.45rem 0 0; display:block; }
+}

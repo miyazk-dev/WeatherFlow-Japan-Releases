@@ -48,7 +48,13 @@
       const weather = typeof weathers[at] === 'string' ? weathers[at].replace(/\s+/g, ' ').trim() : '';
       const rain = ((_pr$timeDefines = pr === null || pr === void 0 ? void 0 : pr.timeDefines) !== null && _pr$timeDefines !== void 0 ? _pr$timeDefines : []).map((t, j) => typeof t === 'string' && t.startsWith(d) && typeof probs[j] === 'string' && /^\d{1,3}$/.test(probs[j]) && Number(probs[j]) <= 100 ? Number(probs[j]) : null).filter((n) => n !== null);
       const p = elem('p'),date = elem('strong', (i ? '明日' : '今日') + ' ' + dateLabel(d));
-      p.append(date, document.createElement('br'), document.createTextNode(weather || '予報未発表'), document.createElement('br'), document.createTextNode('最大降水確率：' + (rain.length ? Math.max(...rain) + '%' : '未発表')));
+      const localAt = weather.indexOf('所により');
+      const general = localAt < 0 ? weather : weather.slice(0, localAt).trim();
+      const local = localAt < 0 ? '' : weather.slice(localAt + '所により'.length).trim();
+      p.append(date);
+      if (general || !local) p.append(document.createElement('br'), document.createTextNode(general || '予報未発表'));
+      if (local) p.append(document.createElement('br'), document.createTextNode('一部の地域：' + local.replace(/ +(?=まで|から)/g, '')));
+      p.append(document.createElement('br'), document.createTextNode('最大降水確率：' + (rain.length ? Math.max(...rain) + '%' : '未発表')));
       box.append(p);
     });
     const issued = typeof report.reportDatetime === 'string' ? report.reportDatetime : '';
