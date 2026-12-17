@@ -8,11 +8,29 @@ const cities={札幌:[43.06,141.35],仙台:[38.27,140.87],東京:[35.68,139.76],
 const utc=s=>Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(8,10),+s.slice(10,12),+s.slice(12,14));
 const clock=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const caption=f=>(f.future?'予測 ':'観測 ')+clock.format(utc(f.validtime));
+const [seek,prev,latest,nextTime,mode,speed]=['seek','prev','latest','next','mode','speed'].map($);
+let newestObservation=-1;
 let entries=[], request=0, timer, playing=false, replayToken=0, shownIndex=-1;
+function playbackIndices(){
+  return entries.reduce((indices,f,i)=>{
+    if(mode.value==='all'||(mode.value==='future'?!!f.future:!f.future)) indices.push(i);
+    return indices;
+  },[]);
+}
+function syncTimeline(index){
+  seek.max=String(Math.max(0,entries.length-1));
+  seek.value=String(Math.max(0,index));
+  seek.setAttribute('aria-valuetext',entries[index]?caption(entries[index])+' JST':'時刻なし');
+  seek.disabled=entries.length<2;
+  prev.disabled=index<=0;
+  nextTime.disabled=index<0||index>=entries.length-1;
+  latest.disabled=newestObservation<0||index===newestObservation;
+  play.disabled=playbackIndices().length<2;
+}
 function stop(){
   clearTimeout(timer);timer=undefined;
   ++replayToken;
-  if(playing) { ++request; if(shownIndex>=0) time.value=String(shownIndex); }
+  if(playing) { ++request; if(shownIndex>=0) {time.value=String(shownIndex);syncTimeline(shownIndex);} }
   playing=false;
   play.textContent='再生';play.setAttribute('aria-pressed','false');
 }
@@ -127,7 +145,7 @@ async function show(index){
   map.replaceChildren(grid,pin);
   const label=name+' ／ '+caption(f)+' JST';
   stamp.textContent=label;map.setAttribute('aria-label',label+'の降水レーダー');
-  time.value=String(index);shownIndex=index;
+  time.value=String(index);shownIndex=index;syncTimeline(index);
   const evidence=layers.map(([,echo,crop])=>counts(echo,crop));
   $('scale-note').textContent='どの範囲も、同じ時刻の降水画像を使います。降水が地図の外にある場合は「広域」や「さらに広域」で確認できます。';
   $('rain-state').textContent=evidence.some(e=>e?.rain)
@@ -140,18 +158,20 @@ async function show(index){
 }
 async function update(){
   stop();shownIndex=-1;const own=++request;refresh.disabled=time.disabled=play.disabled=true;
+  seek.disabled=prev.disabled=nextTime.disabled=latest.disabled=true;
   const [a,b]=await Promise.allSettled([forecast('N1'),forecast('N2')]);
   if(own!==request) return;
   refresh.disabled=false;
   const now=Date.now(), obs=(a.value||[]).filter(f=>utc(f.validtime)>now-7200000 && utc(f.validtime)<=now+300000).sort((a,b)=>a.validtime.localeCompare(b.validtime)).slice(-6);
   const candidates=b.value||[], last=candidates.map(f=>f.basetime).sort().pop();
   entries=[...obs,...candidates.filter(f=>f.basetime===last&&utc(f.validtime)>now&&utc(f.validtime)-utc(f.basetime)<=3600000).sort((a,b)=>a.validtime.localeCompare(b.validtime)).map(f=>({...f,future:true}))];
+  newestObservation=obs.length-1;
   whenChoices();
   time.replaceChildren(...entries.map((f,i)=>new Option(caption(f),i)));
   if(!entries.length){status.textContent='接続を確認し、少し待って「更新」を押してください。新しい雨雲データがありません。';return;}
-  time.disabled=false;play.disabled=entries.length<2;
+  time.disabled=false;
   const start=Math.max(0,obs.length-1), guard=request+1;
-  time.value=String(start);
+  time.value=String(start);syncTimeline(start);
   if(!await show(start)&&guard===request&&start>0) await show(start-1);
 }
 for(const name of Object.keys(cities)) city.add(new Option(name,name));
@@ -194,26 +214,47 @@ try {textSize(localStorage.getItem(largeKey)==='1');} catch {}
 favorites();
 city.onchange=()=>{stop();if(!refresh.disabled&&entries.length) show(+time.value);};
 $('zoom').onchange=city.onchange;
-time.onchange=()=>{stop();show(+time.value);};refresh.onclick=update;
+async function goTo(index){
+  if(!entries[index]||refresh.disabled) return;
+  stop();
+  // Keep the requested position for rapid stepping, even while its tiles arrive.
+  time.value=String(index);syncTimeline(index);
+  const pending=show(index), own=request;
+  if(!await pending&&request===own&&shownIndex>=0){
+    time.value=String(shownIndex);syncTimeline(shownIndex);
+  }
+}
+time.onchange=()=>goTo(+time.value);
+seek.oninput=()=>{
+  const frame=entries[Number(seek.value)];
+  if(frame) seek.setAttribute('aria-valuetext',caption(frame)+' JST');
+};
+seek.onchange=()=>goTo(+seek.value);
+prev.onclick=()=>goTo(+time.value-1);
+nextTime.onclick=()=>goTo(+time.value+1);
+latest.onclick=()=>goTo(newestObservation);
+mode.onchange=()=>{if(refresh.disabled) return;stop();play.disabled=playbackIndices().length<2;};
+refresh.onclick=update;
 play.onclick=()=>{
   if(playing){stop();return;}
-  if(entries.length<2) return;
+  const indices=playbackIndices();
+  if(indices.length<2) return;
   const token=++replayToken;
   playing=true;play.textContent='停止';play.setAttribute('aria-pressed','true');
-  let index=shownIndex>=0?shownIndex:Number(time.value), missed=0;
+  let cursor=indices.indexOf(shownIndex>=0?shownIndex:Number(time.value)), missed=0;
   async function next(){
     if(token!==replayToken) return;
-    index=(index+1)%entries.length;
-    const loaded=await show(index);
+    cursor=(cursor+1)%indices.length;
+    const loaded=await show(indices[cursor]);
     if(token!==replayToken) return;
     if(loaded){
       missed=0;
     }else{
       missed++;
-      if(missed>=entries.length){stop();status.textContent='「更新」を押すか、別の地点・範囲を選んでください。再生できる画像がありません。';return;}
+      if(missed>=indices.length){stop();status.textContent='「更新」を押すか、別の地点・範囲を選んでください。再生できる画像がありません。';return;}
       status.textContent='一部の時刻をスキップします。別の範囲や「更新」も試せます。';
     }
-    timer=setTimeout(next,loaded?1050:300);
+    timer=setTimeout(next,loaded?Number(speed.value):300);
   }
   next();
 };
