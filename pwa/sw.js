@@ -1,9 +1,7 @@
 const scope = new URL(self.registration.scope);
 const prefix = 'wf-weather-only:' + scope.pathname + ':';
-const cacheName = prefix + 'daylight-v1';
-const source = ['./', './index.html', './app-v3-daylight.css', './app-daylight.css', './breeze-v2-daylight.css', './readable-quick-v1-daylight.css', './atlas-pwa-aligned-v1-daylight.css', './map-view-v2.css', './map-view-v2.js', './sky-v1-daylight.css', './sky-v1.js', './app-daylight-v1.js', './daylight-v1.css', './forecast-v3.js', './regions-v3.js',
-  './radar-sky-v1.js', './offices-v3.json', './municipalities-v3.json', './manifest.webmanifest',
-  './terms.html', './privacy.html', './icon-192.png', './icon-512.png'];
+const cacheName = prefix + 'static-c2c277c3565b';
+const source = ["./","./index.html","./map-view-v2.js","./sky-v1.js","./app-daylight-v1.js","./forecast-v3.js","./regions-v3.js","./radar-sky-v1.js","./offices-v3.json","./municipalities-v3.json","./manifest.webmanifest","./terms.html","./privacy.html","./icon-192.png","./icon-512.png","./wf-pwa-0f482d71c215.css","./wf-pwa-a9e2b965de72.css"];
 const paths = new Map(source.map(item => {
   const u = new URL(item, scope);
   return [u.pathname, u.href];
