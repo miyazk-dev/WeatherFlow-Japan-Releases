@@ -52,7 +52,7 @@ def pack(folder,urls,role):
  generated.add(key)
  return '<link rel="stylesheet" href="./'+name+'" data-wf-css="'+escape('|'.join(urls),quote=True)+'">'
 
-def css_groups(section,folder,is_pwa):
+def css_groups(section,folder,is_pwa,keep_parallel=False):
  matches=list(SAFE_CSS.finditer(section))
  entries=[]
  for m in matches:
@@ -62,7 +62,7 @@ def css_groups(section,folder,is_pwa):
  groups=[]
  for url,m in entries:
   f=relative_url(url)
-  if not is_pwa and f=='style.css':role='keep'
+  if keep_parallel or (not is_pwa and f=='style.css'):role='keep'
   elif not is_pwa and f in {'atlas-aligned-v1-daylight.css','daylight-v1.css'}:role='shell'
   else:role='pwa' if is_pwa else 'page'
   if not groups or groups[-1][0]!=role:groups.append((role,[]))
@@ -81,8 +81,10 @@ def build_html(file,is_pwa):
  head,tail=s.split('</head>',1)
  fragments=INLINE.split(head)
  styles=INLINE.findall(head)
- head=''.join(css_groups(chunk,file.parent,is_pwa)+(styles[i] if i<len(styles) else '') for i,chunk in enumerate(fragments))
+ head=''.join(css_groups(chunk,file.parent,is_pwa,file.name=='weather.html')+(styles[i] if i<len(styles) else '') for i,chunk in enumerate(fragments))
  head=re.sub(r'<script type="speculationrules" id="wf-prefetch-rules">[\s\S]*?</script>','',head)
+ head=re.sub(r'<style id="wf-navigation-motion">[\s\S]*?</style>','',head)
+ if not is_pwa and file.name=='weather.html':head+='<style id="wf-navigation-motion">'+SHELL_CSS+'</style>'
  if not is_pwa:
   def eligible(m):
    rest=m[2].replace(' data-wf-prefetch','')
