@@ -3,13 +3,59 @@
   "notices": [
     {
       "date": "2026-12-18",
-      "title": "Android版の配布案内を休止中",
-      "body": "安全確認のため、公式サイトでのAndroid版の配布案内を一時休止しています。確認が終わるまで、公式サイトのWebベータをご利用ください。 https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/"
+      "category": "配布",
+      "title": "Android 1.1.4 正式版を公開",
+      "body": "Android 8.0以上に対応しています。1.1.4の試験版を使っている場合、正式版は同じAPKのため入れ直しは不要です。",
+      "id": "release-114",
+      "important": true
     },
     {
-      "date": "2026-12-17",
-      "title": "WeatherFlow Japan からのお知らせ",
-      "body": "アプリの設定から新しいお知らせを確認できます。天気は気象庁の公開データをもとに表示しています。雨雲接近や路面凍結の通知は目安です。"
+      "date": "2026-12-18",
+      "category": "お知らせ",
+      "title": "1.1.4への更新は任意です",
+      "body": "機能更新は任意です。必要な修正でのみ必須更新を使います。更新は利用者の同意を経て、Androidのインストール確認画面で行います。",
+      "id": "optional-updates",
+      "important": false
+    },
+    {
+      "date": "2026-12-18",
+      "category": "配布",
+      "title": "1.1.3の開発用APKについて",
+      "body": "未署名の開発用ファイルはインストールできません。Androidでは「パッケージが無効」などと表示されることがあります。公式サイトから署名済み1.1.4を選んでください。",
+      "id": "unsigned-113",
+      "important": true
+    },
+    {
+      "date": "2026-12-18",
+      "category": "使い方",
+      "title": "雨雲は表示中の時刻を確認",
+      "body": "観測と予測は別のデータです。雨雲が映っていなくても、雨が降らないことを保証するものではありません。",
+      "id": "radar-time",
+      "important": false
+    },
+    {
+      "date": "2026-12-18",
+      "category": "気象情報",
+      "title": "アメダスと現在地は同じ地点ではありません",
+      "body": "気温などは観測所の値です。現在地そのものの観測値ではありません。また観測所によって、測っている項目が異なります。",
+      "id": "amedas-station",
+      "important": false
+    },
+    {
+      "date": "2026-12-18",
+      "category": "気象情報",
+      "title": "雨雲と路面凍結の通知は目安",
+      "body": "天気の通知は通信状況や端末の省電力設定などで遅れることがあります。避難・安全の判断は自治体や気象庁の情報を優先してください。",
+      "id": "alert-limit",
+      "important": false
+    },
+    {
+      "date": "2026-12-18",
+      "category": "使い方",
+      "title": "位置情報は必要なときだけ許可",
+      "body": "位置情報を許可しなくても地域を手動で選べます。現在地の利用はAndroidの設定で変更できます。",
+      "id": "location-permission",
+      "important": false
     }
   ]
 }
