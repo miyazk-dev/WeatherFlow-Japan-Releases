@@ -9,14 +9,14 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=sky1">
 <script defer src="app.js?v=stable111"></script>
-<meta name="wf-site-revision" content="2026121803"><link rel="stylesheet" href="site-version.css?v=1"><script defer src="site-version.js?v=1"></script><link rel="stylesheet" href="home-bulletin-v1.css"><link rel="stylesheet" href="./site-breeze-v2.css"></head>
-<body class="wf-breeze home wx-bulletin">
+<meta name="wf-site-revision" content="2026121803"><link rel="stylesheet" href="site-version.css?v=1"><script defer src="site-version.js?v=1"></script><link rel="stylesheet" href="home-bulletin-v1.css"><link rel="stylesheet" href="./site-breeze-v2.css"><link rel="stylesheet" href="./atlas-v1.css"></head>
+<body class="wf-atlas wf-breeze home wx-bulletin" data-atlas="home">
 <a class="skip" href="#main">本文へ移動</a>
 <header class="header"><div class="wrap bar">
 <a class="brand" href="#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
 <nav aria-label="ページメニュー"><a href="./" aria-current="page">ホーム</a><a href="weather.html#web-tools">天気</a><a href="./weather-tools-beta.html">全国の天気（試験版）</a><a href="guide.html">使い方</a><a href="./pwa/">Webベータを開く</a><a href="#download">Android 開発用ベータ</a><a href="#site-info">運営情報</a></nav></details>
-</div></header>
+</div></header><nav class="atlas-tabs" aria-label="主要ページ"><div class="atlas-track"><a href="./" aria-current="location">ホーム</a><a href="./weather-tools-beta.html">天気</a><a href="./radar.html">雨雲</a><a href="./guide.html">使い方</a><a href="./features.html">機能一覧</a></div></nav>
 <main id="main" class="wx-sheet">
   <section class="wx-mast" id="top" aria-labelledby="wx-title">
     <div class="wx-copy">
@@ -41,7 +41,7 @@
   </section>
 
   <section class="wx-band" id="web-beta" aria-labelledby="wx-links">
-    <h2 id="wx-links" class="wx-section-title">ブラウザーで見る</h2>
+    <div class="atlas-band-head"><h2 id="wx-links" class="wx-section-title">ブラウザーで見る</h2><a href="./features.html">すべての機能を見る →</a></div>
     <nav class="wx-rows" aria-label="天気を確認する">
       <a href="./weather-tools-beta.html"><span class="wx-index">01</span><div><strong>全国の天気</strong><p>47都道府県・週間予報・地域比較</p></div><span aria-hidden="true">→</span></a>
       <a href="./radar.html"><span class="wx-index">02</span><div><strong>雨雲レーダー</strong><p>観測・予測を切り替えて見る</p></div><span aria-hidden="true">→</span></a>

@@ -1,0 +1,40 @@
+/* The same forecast notebook system guides the brochure, tools and documents. */
+body.wf-atlas{--atlas-ink:#173a43;--atlas-sub:#365961;--atlas-line:#bcd6d3;--atlas-link:#124f51;--atlas-paper:#fbfdfb;--atlas-tint:#e4f2ef;--atlas-accent:#247574;--atlas-focus:#99521d;}
+body.wf-atlas[data-atlas="weather"]{--atlas-accent:#1b6883;--atlas-tint:#e7f2f8}
+body.wf-atlas[data-atlas="radar"]{--atlas-accent:#2f6482;--atlas-tint:#e9f2f8}
+body.wf-atlas[data-atlas="policy"]{--atlas-accent:#665a85;--atlas-tint:#f0edf7}
+.wf-atlas .atlas-tabs{background:var(--atlas-paper);border-bottom:1px solid var(--atlas-line)}
+.wf-atlas .atlas-track,.wf-atlas .atlas-location{width:min(1160px,calc(100% - 28px));margin-inline:auto}
+.wf-atlas .atlas-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px}
+.wf-atlas .atlas-track a{display:grid;place-items:center;min-height:44px;text-align:center;padding:6px 4px;color:var(--atlas-link);text-decoration:none;border-bottom:3px solid transparent;font-weight:680;font-size:.92rem;line-height:1.4}
+.wf-atlas .atlas-track a[aria-current]{border-color:var(--atlas-accent);background:var(--atlas-tint);font-weight:760}
+.wf-atlas .atlas-track a:is(:hover,:focus-visible){background:var(--atlas-tint);color:var(--atlas-link)}
+.wf-atlas .atlas-track a:focus-visible{outline-offset:-4px}
+.wf-atlas .atlas-location{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;font-size:.85rem;padding:7px 0;color:var(--atlas-sub)}
+.wf-atlas .atlas-location a{color:var(--atlas-link);padding:5px 0}
+.wf-atlas .inner-hero,.wf-atlas .r-page-intro{background:var(--atlas-tint);color:var(--atlas-ink);width:min(1160px,calc(100% - 28px));margin:0 auto;border:1px solid var(--atlas-line);border-inline-start:5px solid var(--atlas-accent);border-radius:15px;padding:clamp(13px,2vw,22px) clamp(12px,2.5vw,26px)}
+.wf-atlas .inner-hero>.wrap{width:100%;margin:0}
+.wf-atlas :is(.inner-hero,.r-page-intro) h1{font-size:clamp(1.55rem,4.8vw,3rem);line-height:1.23;margin:.15em 0 .25em;color:var(--atlas-ink)}
+.wf-atlas :is(.inner-hero,.r-page-intro) p,.wf-atlas .inner-hero :is(.lead,.label){color:var(--atlas-sub)}
+.wf-atlas .r-page-intro>p:first-child:has(a){display:none}
+.wf-atlas .r-page-intro nav{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:6px}
+.wf-atlas .r-page-intro nav a{color:var(--atlas-link);min-height:44px;display:inline-flex;align-items:center}
+.wf-atlas .atlas-toc{padding:12px 14px;margin:0 0 12px;border:1px solid var(--atlas-line);border-radius:14px;background:var(--atlas-paper);color:var(--atlas-ink)}
+.wf-atlas .atlas-toc strong{font-size:.91rem}.wf-atlas .atlas-toc div{display:flex;gap:2px 14px;flex-wrap:wrap}
+.wf-atlas .atlas-toc a{color:var(--atlas-link);display:inline-flex;min-height:39px;align-items:center}
+.wf-atlas .atlas-document section h2{border-inline-start:3px solid var(--atlas-accent);padding-inline-start:9px}
+.wf-atlas .forecast-wrap:has(> [hidden]):not(:has(> :not([hidden]))){display:none}
+.wf-atlas .wx-copy{border-top:3px solid var(--atlas-accent)}
+.wf-atlas .wx-copy h1{letter-spacing:-.032em}
+.wf-atlas .wx-package{border-inline-start-width:5px}
+.wf-atlas .wx-rows a{border-bottom:2px solid transparent}
+.wf-atlas .wx-rows a:hover{border-bottom-color:#247574}
+.wf-atlas.wx-tools>header{border-inline-start:5px solid var(--atlas-accent);max-width:min(72rem,calc(100% - 24px))}
+.wf-atlas .atlas-dashboard-nav a{display:inline-flex;align-items:center;min-height:44px}
+.wf-atlas #live-radar{scroll-margin-top:85px}
+@media(max-width:440px){.wf-atlas .atlas-track{width:calc(100% - 14px)}.wf-atlas .atlas-track a{font-size:.86rem}.wf-atlas .atlas-toc{padding:8px 10px}.wf-atlas .atlas-location{padding-block:3px}.wf-atlas .atlas-location a{padding-block:7px}}
+@media(prefers-color-scheme:dark){.wf-atlas.wx-bulletin,.wf-atlas.wx-tools{--atlas-ink:#edf9f6;--atlas-sub:#c7e0dd;--atlas-line:#709997;--atlas-link:#b4f5e6;--atlas-paper:#1a383e;--atlas-tint:#25484c;--atlas-accent:#8bdccc}}
+.wf-atlas .atlas-track:not(.finder-page .atlas-track){grid-template-columns:repeat(5,minmax(0,1fr))}
+.wf-atlas .atlas-band-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:0 10px}
+.wf-atlas .atlas-band-head>a{color:var(--atlas-link);font-size:.87rem}
+@media(max-width:360px){.wf-atlas .atlas-track a{font-size:.8rem;padding-inline:1px}}
