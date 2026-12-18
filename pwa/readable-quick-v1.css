@@ -1,0 +1,13 @@
+/* Always pair a foreground with a surface; test both automatic and manual themes. */
+:root{--quick-ink:#164b46;--quick-bg:#f7fffc;--quick-edge:#628d87;--quick-hover:#dcefe8;--quick-active:#c5e3d9;--quick-ring:#8b481a;--quick-hero:radial-gradient(ellipse at 82% 14%,#c9e9e1,transparent 68%),#e6f4ee;--quick-hero-ink:#193e45;--quick-hero-note:#335e61}
+:root[data-theme="dark"]{--quick-ink:#e6fff8;--quick-bg:#173941;--quick-edge:#99c7be;--quick-hover:#244d55;--quick-active:#32626a;--quick-ring:#ffce87;--quick-hero:#21454b;--quick-hero-ink:#f1f8f6;--quick-hero-note:#cee4e2}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){--quick-ink:#e6fff8;--quick-bg:#173941;--quick-edge:#99c7be;--quick-hover:#244d55;--quick-active:#32626a;--quick-ring:#ffce87;--quick-hero:#21454b;--quick-hero-ink:#f1f8f6;--quick-hero-note:#cee4e2}
+}
+main section.hero{background:var(--quick-hero);color:var(--quick-hero-ink)}
+main .hero :is(.note,.eyebrow){color:var(--quick-hero-note)}
+main .hero .quick a,main .hero .quick a:visited{color:var(--quick-ink);background:var(--quick-bg);border-color:var(--quick-edge);border-radius:12px;text-decoration-thickness:.08em;text-underline-offset:.2em;font-weight:680}
+main .hero .quick a:is(:hover,:focus-visible){color:var(--quick-ink);background:var(--quick-hover)}
+main .hero .quick a:active{color:var(--quick-ink);background:var(--quick-active)}
+main .hero .quick a:focus-visible{outline:3px solid var(--quick-ring);outline-offset:3px}
+@media(forced-colors:active){main .hero .quick a{color:LinkText;background:Canvas;border-color:ButtonText}main .hero .quick a:focus-visible{outline-color:Highlight}}
