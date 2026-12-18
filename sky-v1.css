@@ -1,0 +1,105 @@
+/* WeatherFlow rain workspace: the map is the main surface, not a card in a card. */
+.sky-heading{align-items:end;gap:10px 24px;flex-wrap:wrap}
+.sky-heading h1{font-size:clamp(2rem,6vw,3.25rem);font-weight:850;line-height:1.12;letter-spacing:-.035em;margin:0}
+.sky-heading p{margin:.35rem 0}
+.sky-heading .sky-kicker{font-size:.72rem;font-weight:800;letter-spacing:.16em}
+.wf-sky{
+ --sky-paper:#f6f9ff;--sky-panel:#e6eefb;--sky-ink:#102744;--sky-muted:#3b536d;
+ --sky-line:#9eafca;--sky-brand:#184bb8;--sky-on:#fff;--sky-deep:#152b4e;--sky-deeper:#0e223f;
+ --sky-cloud:#d9e7fe;--sky-ring:#075fb7;color:var(--sky-ink);
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme=light]) .wf-sky{--sky-paper:#14243a;--sky-panel:#203756;--sky-ink:#f3f7ff;--sky-muted:#c1d3ef;--sky-line:#7692bf;--sky-brand:#adcaff;--sky-on:#102742;--sky-deep:#14243d;--sky-deeper:#0b1930;--sky-cloud:#c8dcff;--sky-ring:#ffd382}
+}
+:root[data-theme=dark] .wf-sky{--sky-paper:#14243a;--sky-panel:#203756;--sky-ink:#f3f7ff;--sky-muted:#c1d3ef;--sky-line:#7692bf;--sky-brand:#adcaff;--sky-on:#102742;--sky-deep:#14243d;--sky-deeper:#0b1930;--sky-cloud:#c8dcff;--sky-ring:#ffd382}
+#live-radar .r-dashboard.wf-sky,.card.wf-sky{
+ width:100%;max-width:64rem;min-width:0;
+ padding:clamp(10px,2.3vw,22px);border:0;background:var(--sky-paper);color:var(--sky-ink);
+ box-shadow:0 1px 0 #62789530,0 14px 34px #122a5220;border-radius:clamp(17px,3vw,30px);
+}
+#live-radar .r-dashboard.wf-sky :is(label,summary,.wx-source,.r-legend),.card.wf-sky :is(label,.note,h2),
+.wf-sky :is(#r-status,#r-geo-status,.r-rain-state,.sky-fine){color:var(--sky-ink)}
+.wf-sky .r-rain-state{background:var(--sky-panel);border-radius:10px}
+.wf-sky .r-location{margin-block:0 6px}
+.wf-sky .r-position {margin-block:0 6px}
+.wf-sky .r-location select,.wf-sky .controls select,.wf-sky .sky-stage select,.wf-sky .sky-save select{
+ background:var(--sky-panel);color:var(--sky-ink);border:1px solid var(--sky-line);border-radius:12px;max-width:100%;min-height:44px
+}
+.wf-sky .wf-tuner{margin:0 0 8px;padding:6px 0;color:var(--sky-ink)}
+.wf-sky .wf-tuner:not(:has(.wf-tuner-button)){display:none}
+.wf-sky .wf-tuner-heading{font-size:.84rem;font-weight:750;line-height:1.35;margin:0 0 4px;color:var(--sky-muted)}
+.wf-sky .wf-tuner-empty{color:var(--sky-muted);font-size:.84rem;margin:4px 0}
+.wf-sky .wf-tuner-list:not(:empty)+.wf-tuner-empty{display:none}
+.wf-sky .wf-tuner-list,.wf-sky .sky-shifts{display:flex;flex-wrap:wrap;gap:6px}
+.wf-sky :is(.wf-tuner-button,.sky-shifts button,.sky-save button,.sky-dialog-top button,.r-position .button,.controls>button,.r-step .button,.r-extra .button,.r-timeline .button){
+ font:inherit;font-weight:720;min-height:44px;min-width:44px;max-width:100%;
+ border:1px solid var(--sky-line);border-radius:999px;
+ padding:5px 12px;background:var(--sky-panel);color:var(--sky-ink);white-space:normal;line-height:1.35;cursor:pointer
+}
+.wf-sky :is(.wf-tuner-button[aria-pressed=true],#r-locate,#radar-gps,#r-play,#play){
+ color:var(--sky-on);background:var(--sky-brand);border-color:var(--sky-brand)
+}
+.wf-sky :is(button,select,summary):focus-visible{outline:3px solid var(--sky-ring);outline-offset:2px}
+.wf-sky :is(.sky-shifts button,.r-timeline button,.r-step button,.sky-save button):disabled{
+ opacity:1;color:var(--sky-muted);background:var(--sky-panel);border-style:dashed;cursor:default
+}
+.wf-sky .sky-shifts{margin-block:8px 4px}
+.wf-sky .sky-shifts[hidden],.wf-sky [data-sky-expand][hidden]{display:none!important}
+.wf-sky .sky-stage {min-width:0}
+#live-radar .wf-sky .r-map-frame,.wf-sky .sky-stage>[data-map-view]{
+ border:0;border-radius:clamp(12px,2.5vw,25px);background:var(--sky-deep);overflow:hidden
+}
+.wf-sky .sky-stage>[data-map-view]:not(:has(.wf-map-viewport>#map:not([hidden]))){background:transparent}
+#live-radar .wf-sky #r-stamp,.wf-sky .sky-stage #radar-status:not(:empty){
+ padding:7px 10px;margin:0;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.4;color:#f4f8ff;background:var(--sky-deep);border-radius:12px
+}
+.wf-sky #r-stamp:empty{display:none}
+.wf-sky .wf-map-actions{background:var(--sky-deeper);color:#f2f7ff;padding:7px 9px;gap:5px;justify-content:center}
+.wf-sky .wf-map-actions>button{border-radius:999px;color:#162d4e;background:#e4efff;border:1px solid #a5bedc}
+.wf-sky .wf-map-actions>button[aria-disabled=true]{color:#354b69;background:#c1d0e7}
+.wf-sky .wf-map-actions>button[aria-pressed=true]{color:#fff;background:#2457ae;border-color:#b2cfff}
+.wf-sky .wf-map-actions>small{color:#e1ebfa;margin-left:auto}
+.wf-sky .wf-map-actions>output{color:#f2f7ff}
+.wf-sky .wf-map-viewport{border-radius:0}
+.wf-sky .r-map-frame .wf-map-viewport,.wf-sky #map{width:min(100%,720px);margin-inline:auto}
+.wf-sky .sky-base-only :is(.r-echo,#map-rain){visibility:hidden}
+.wf-sky .sky-save {margin:14px 0;padding:5px 0;border-block-start:1px solid var(--sky-line)}
+.wf-sky .sky-save summary{min-height:44px;padding-block:11px;font-weight:740;cursor:pointer}
+.wf-sky .sky-fine{font-size:.87rem;color:var(--sky-muted)}
+.wf-sky .sky-dialog{
+ width:min(100%,960px);max-width:100%;max-height:100%;max-height:100dvh;overscroll-behavior:contain;
+ padding:clamp(10px,2vw,16px);border:none;border-radius:20px;background:var(--sky-paper);color:var(--sky-ink);box-sizing:border-box
+}
+.wf-sky .sky-dialog::backdrop{background:#061329b8}
+.wf-sky .sky-dialog-top{position:sticky;top:0;z-index:10;background:var(--sky-paper);display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:3px 7px}
+.wf-sky .sky-dialog .wf-map-viewport{width:min(100%,760px, max(320px, 74dvh))}
+@media(max-width:600px){
+ .sky-heading h1{font-size:2rem}
+ .wf-sky .wf-map-actions{justify-content:start}
+ .wf-sky .wf-map-actions>small{display:none}
+ .wf-sky .sky-dialog{width:100%;height:100%;height:100dvh;margin:0;padding:max(8px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom));border-radius:0}
+}
+body[data-atlas=radar]{background:#edf3ff;color:#142d52}
+body[data-atlas=radar]>.header{background:#10294c;color:#f5f8ff}
+body[data-atlas=radar] .sky-heading>a{background:none;color:inherit;border:0;padding:5px 0;min-height:0;text-underline-offset:.2em;box-shadow:none}
+body[data-atlas=radar] .sky-heading{margin:0 0 8px}
+.wf-sky .sky-place{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
+#live-radar .wf-sky .sky-place .r-location,.wf-sky .sky-place .r-position{margin:0;min-width:0}
+.wf-sky .sky-place .r-position .button{margin:0 0 1px}
+.wf-sky [data-map-view]{display:flex;flex-direction:column}
+.wf-sky [data-map-view] .wf-map-actions{order:1}
+body.pwa-atlas{--page:#edf3ff;--card:#f9fbff;--ink:#142d52;--sub:#3b536d;--line:#9eafca;--link:#174aa9;--cta:#174aa9;--on-cta:#fff;--accent:#174aa9;background:var(--page);color:var(--ink)}
+body.pwa-atlas>header{background:#10294c;color:#f5f8ff}
+body.pwa-atlas.pwa-atlas main section.hero{background:#e2edff;color:#132e57;border-inline-start-color:#5690e5}
+body.pwa-atlas.pwa-atlas main>section.card>h2{border-inline-start-color:#5690e5}
+body.pwa-atlas .hero .quick a{background:#f7faff;color:#1c4590;border-color:#8da9d8}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme=light]) body[data-atlas=radar]{background:#0c182c;color:#f0f5ff}
+ :root:not([data-theme=light]) body.pwa-atlas{--page:#0c182c;--card:#152840;--ink:#f0f5ff;--sub:#c1d4ee;--line:#7894c1;--link:#b0cdff;--cta:#b0cdff;--on-cta:#102742;--accent:#b0cdff}
+ :root:not([data-theme=light]) body.pwa-atlas.pwa-atlas main section.hero{background:#162f53;color:#f0f5ff}
+ :root:not([data-theme=light]) body.pwa-atlas .hero .quick a{background:#203b60;color:#eff5ff}
+}
+:root[data-theme=dark] body.pwa-atlas{--page:#0c182c;--card:#152840;--ink:#f0f5ff;--sub:#c1d4ee;--line:#7894c1;--link:#b0cdff;--cta:#b0cdff;--on-cta:#102742;--accent:#b0cdff}
+:root[data-theme=dark] body.pwa-atlas.pwa-atlas main section.hero{background:#162f53;color:#f0f5ff}
+:root[data-theme=dark] body.pwa-atlas .hero .quick a{background:#203b60;color:#eff5ff}
+@media(max-width:355px){.wf-sky .sky-place{grid-template-columns:1fr}.wf-sky .sky-place .r-position{margin-top:2px}}
