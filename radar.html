@@ -18,31 +18,54 @@
 .wf-sky .rain-film-frame small{font-size:.73rem;color:inherit}
 .wf-sky .rain-film-empty{margin:2px 0;color:#2c4c71;font-size:.85rem}
 .wf-sky .rain-film[hidden],.wf-sky .rain-film-empty[hidden]{display:none!important}
-</style><script defer src="./film-controls-v1.js"></script></head><body class="wf-atlas wf-breeze inner" data-atlas="radar"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
+</style><script defer src="./film-controls-v1.js"></script><style id="wf-radar-station">
+#live-radar .weather-station-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.25rem;margin-block:0 1rem}
+.weather-station-head nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.9rem}
+.weather-station-head nav a{color:#153e57;text-underline-offset:.2em;padding-block:.65rem}
+#live-radar .r-dashboard.wf-sky{width:100%;border-radius:24px;background:#fff;color:#162e40;border-color:#c6dbe5;box-shadow:0 12px 32px #253f5510}
+#live-radar .station-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(10px,2vw,22px);align-items:start}
+.station-map,.station-console{min-width:0}
+#live-radar .station-stage .r-map-frame{border-radius:19px;border-color:#b8d4de;background:#f3faff}
+#live-radar .station-stage #r-stamp{background:#dceff3;color:#153648;padding:.62rem .85rem}
+#live-radar .station-map .wf-map-viewport{width:100%}
+#live-radar .station-map .r-legend{margin:.5rem 0;color:#234456}
+#live-radar .station-console .rain-film{--film-ink:#17394b;--film-line:#aacbd4;--film-blue:#165766;background:#f3faf8;border-radius:19px;margin:0 0 .5rem}
+#live-radar .station-console .rain-film-kicker{color:#355767;letter-spacing:.08em}
+#live-radar .station-console .rain-film-now{color:#234b5d}
+#live-radar .station-console .rain-film-frames{background:#e3f1ee}
+#live-radar .station-console .rain-film-frame[aria-current=true]:not([aria-pressed=true]){border:2px solid #165766}
+#live-radar .station-console .sky-shifts{flex-wrap:wrap}
+#live-radar .station-console .r-timeline{margin-top:.6rem}
+#live-radar .station-stage button:focus-visible,.weather-station-head a:focus-visible{outline:3px solid #12598a;outline-offset:2px}
+@media(min-width:920px){#live-radar .station-stage{grid-template-columns:minmax(0,1fr) minmax(300px,.52fr)}}
+@media(max-width:355px){#live-radar .weather-station-head{margin-bottom:.55rem}.weather-station-head nav{font-size:.82rem;gap:0 .75rem}}
+@media(forced-colors:active){#live-radar .station-console .rain-film-frame[aria-current=true]{outline:2px solid Highlight;outline-offset:-3px}}
+</style></head><body class="wf-atlas wf-breeze inner" data-atlas="radar"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
 <a class="brand" href="./#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
 <nav class="atlas-menu" aria-label="ページメニュー"><div class="atlas-menu-group"><p>天気を見る</p><a href="./weather-tools-beta.html">全国の天気</a><a href="./weather.html">天気とアメダス</a><a href="./radar.html" aria-current="page">雨雲レーダー</a></div><div class="atlas-menu-group"><p>アプリを使う</p><a href="./pwa/">ホーム画面用Webアプリ</a><a href="./guide.html">使い方</a><a href="./releases.html">Androidのリリース</a></div><div class="atlas-menu-group"><p>サイト情報</p><a href="./notices.html">お知らせ</a><a href="./history.html">変更履歴</a><a href="./index.html#site-info">規約・運営情報</a></div></nav></details>
 </div></header><nav class="atlas-tabs" aria-label="主要ページ"><div class="atlas-track"><a href="./" data-wf-prefetch>ホーム</a><a href="./weather-tools-beta.html" data-wf-prefetch>天気</a><a href="./radar.html" aria-current="page">雨雲</a><a href="./guide.html" data-wf-prefetch>使い方</a><a href="./features.html" data-wf-prefetch>機能一覧</a></div></nav><nav class="atlas-location" aria-label="現在のページ"><a href="./">ホーム</a><span aria-hidden="true">›</span><span aria-current="page">雨雲レーダー</span></nav>
 <main id="main" data-radar-page><section class="wrap" id="live-radar" aria-labelledby="r-title">
-<div class="r-heading sky-heading"><div><p class="sky-kicker">WEATHERFLOW / RAIN RADAR</p><h1 id="r-title">雨雲の動き</h1><p>いまの雨雲と、これからの予測。</p></div><a href="weather.html#forecast">地域の天気 →</a></div>
+<div class="r-heading sky-heading weather-station-head"><div><p class="sky-kicker">WEATHERFLOW / RADAR STATION</p><h1 id="r-title">雨雲レーダー</h1></div><nav aria-label="関連機能"><a href="weather.html#forecast">地域の天気</a><a href="#commute">通学・帰宅の雨チェック ↓</a></nav></div>
 <div class="r-dashboard wf-sky">
 
 <div class="sky-place"><div class="r-controls r-location"><label>地点<select id="r-city"></select></label><label>範囲<select id="r-zoom"><option value="9">周辺</option><option value="7">広域</option><option value="6">さらに広域</option></select></label></div>
 <div class="r-position"><button class="button outline" id="r-locate" type="button">現在地</button><button class="button outline" id="r-unpin" type="button" hidden>ピンを解除</button></div></div>
 <section class="wf-tuner" aria-labelledby="wf-tuner-title"><h3 id="wf-tuner-title" class="wf-tuner-heading">お気に入り地点</h3><div class="wf-tuner-list" id="r-favorites"></div></section><p id="r-geo-status" role="status" class="r-geo-status"></p>
 <p id="r-status" role="status"></p>
-<div class="sky-stage"><div class="r-map-frame"><p id="r-stamp"></p><div class="wf-map-web" data-map-view data-map-reset-on="r-city r-zoom"><div class="wf-map-actions" role="group" aria-label="地図の拡大と縮小" hidden><button type="button" data-map-minus aria-label="地図を縮小">−</button><output data-map-level aria-live="polite">1倍</output><button type="button" data-map-plus aria-label="地図を拡大">＋</button><button type="button" data-map-reset>元の大きさ</button><small>2本指でも拡大できます。</small><button type="button" data-sky-layer aria-pressed="false">地図のみ</button><button type="button" data-sky-expand hidden>大きく見る</button></div><div class="wf-map-viewport" role="group" aria-label="拡大した地図は矢印キーで移動できます"><div id="r-map" role="img" aria-label="雨雲レーダー地図"></div></div></div></div>
+<div class="sky-stage station-stage"><div class="station-map"><div class="r-map-frame"><p id="r-stamp"></p><div class="wf-map-web" data-map-view data-map-reset-on="r-city r-zoom"><div class="wf-map-actions" role="group" aria-label="地図の拡大と縮小" hidden><button type="button" data-map-minus aria-label="地図を縮小">−</button><output data-map-level aria-live="polite">1倍</output><button type="button" data-map-plus aria-label="地図を拡大">＋</button><button type="button" data-map-reset>元の大きさ</button><small>2本指でも拡大できます。</small><button type="button" data-sky-layer aria-pressed="false">地図のみ</button><button type="button" data-sky-expand hidden>大きく見る</button></div><div class="wf-map-viewport" role="group" aria-label="拡大した地図は矢印キーで移動できます"><div id="r-map" role="img" aria-label="雨雲レーダー地図"></div></div></div></div>
+<p class="r-legend">降水の強さ：<span aria-hidden="true" class="r-legend-colors"></span> 弱い → 強い</p>
+<p id="r-rain-state" class="r-rain-state"></p></div><div class="station-console">
 <section class="rain-film" aria-labelledby="rain-film-title" hidden>
- <div class="rain-film-header"><div><p class="rain-film-kicker">RAIN FILM / JST</p><h3 id="rain-film-title">雨雲フィルム</h3></div><p class="rain-film-now">時刻を選べます</p></div>
- <div class="rain-film-nav"><div class="rain-film-kinds" role="group" aria-label="コマの種類"><button type="button" data-film-kind="observation" aria-pressed="true">観測</button><button type="button" data-film-kind="forecast" aria-pressed="false">予測</button></div><div class="rain-film-step" role="group" aria-label="コマ送り"><button type="button" data-film-step="-1" aria-label="前のコマ">‹</button><button type="button" data-film-step="1" aria-label="次のコマ">›</button></div></div>
+ <div class="rain-film-header"><div><p class="rain-film-kicker">時刻は日本時間</p><h3 id="rain-film-title">雨雲フィルム</h3></div><p class="rain-film-now">時刻を選べます</p></div>
+ <div class="rain-film-nav"><div class="rain-film-kinds" role="group" aria-label="コマの種類"><button type="button" data-film-kind="observation" aria-pressed="true">観測</button><button type="button" data-film-kind="forecast" aria-pressed="false">予測</button></div><div class="rain-film-step" role="group" aria-label="コマ送り"><button type="button" data-film-step="-1" aria-label="前のコマ">←</button><button type="button" data-film-step="1" aria-label="次のコマ">→</button></div></div>
  <div class="rain-film-frames" role="group" aria-label="表示時刻を選ぶ"></div>
  <p class="rain-film-empty" hidden>表示できる予測のコマはありません。観測を選ぶか、少し待って更新してください。</p>
 </section>
 <div class="r-controls r-timeline"><label>時刻（日本時間）<select id="r-time" disabled><option>—</option></select></label><button class="button outline" id="r-play" type="button" aria-pressed="false" disabled>再生</button><button class="button outline" id="r-refresh" type="button">更新</button></div>
 <div class="sky-shifts" hidden role="group" aria-label="予測へのショートカット"><button type="button" data-sky-time="0">最新の観測</button><button type="button" data-sky-time="15">＋15分</button><button type="button" data-sky-time="30">＋30分</button></div>
-</div><dialog class="sky-dialog" aria-label="雨雲レーダーの拡大表示"><div class="sky-dialog-top"><strong>雨雲レーダー</strong><button type="button" data-sky-close>閉じる</button></div></dialog><details class="sky-save"><summary>お気に入り地点を保存</summary><div class="r-controls wf-tuner-save"><label>保存先<select id="r-slot"><option>自宅</option><option>学校</option><option>よく行く駅</option></select></label><button class="button outline" id="r-save" type="button">選んだ地点を保存</button></div><p class="sky-fine" id="r-save-status" role="status"></p><p class="sky-fine">このブラウザーに保存します。現在地ピンは保存されません。</p></details>
-<p class="r-legend">降水の強さ：<span aria-hidden="true" class="r-legend-colors"></span> 弱い → 強い</p>
-<p id="r-rain-state" class="r-rain-state"></p>
+</div></div><dialog class="sky-dialog" aria-label="雨雲レーダーの拡大表示"><div class="sky-dialog-top"><strong>雨雲レーダー</strong><button type="button" data-sky-close>閉じる</button></div></dialog><details class="sky-save"><summary>お気に入り地点を保存</summary><div class="r-controls wf-tuner-save"><label>保存先<select id="r-slot"><option>自宅</option><option>学校</option><option>よく行く駅</option></select></label><button class="button outline" id="r-save" type="button">選んだ地点を保存</button></div><p class="sky-fine" id="r-save-status" role="status"></p><p class="sky-fine">このブラウザーに保存します。現在地ピンは保存されません。</p></details>
+
 
 <details class="r-options"><summary>再生・雨雲の濃さ・文字の設定</summary><label class="r-opacity" for="r-opacity">雨雲の濃さ <output id="r-opacity-label" for="r-opacity">86%</output><input id="r-opacity" type="range" min="0" max="100" value="86"></label><div class="r-controls r-extra"><label>再生する範囲<select id="r-mode"><option value="all">観測と予測</option><option value="obs">観測だけ</option><option value="future">予測だけ</option></select></label><label>再生速度<select id="r-speed"><option value="1050">標準</option><option value="550">速い</option><option value="1750">ゆっくり</option></select></label></div><div class="r-controls r-extra"><button class="button outline" id="r-large" type="button" aria-pressed="false">文字を大きく</button></div><p id="r-scale-note" class="wx-source"></p><p>都市の保存先はこのブラウザー内です。現在地ピンは保存されません。</p></details>
 </div>
