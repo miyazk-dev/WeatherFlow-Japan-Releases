@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope);
 const prefix = 'wf-weather-only:' + scope.pathname + ':';
-const cacheName = prefix + 'sky-v1';
-const source = ['./', './index.html', './app-v3.css', './app.css', './breeze-v2.css', './readable-quick-v1.css', './atlas-pwa-v1.css', './map-view-v2.css', './map-view-v2.js', './sky-v1.css', './sky-v1.js', './app-sky-v1.js', './forecast-v3.js', './regions-v3.js',
+const cacheName = prefix + 'aligned-v1';
+const source = ['./', './index.html', './app-v3.css', './app.css', './breeze-v2.css', './readable-quick-v1.css', './atlas-pwa-aligned-v1.css', './map-view-v2.css', './map-view-v2.js', './sky-v1.css', './sky-v1.js', './app-sky-v1.js', './forecast-v3.js', './regions-v3.js',
   './radar-sky-v1.js', './offices-v3.json', './municipalities-v3.json', './manifest.webmanifest',
   './terms.html', './privacy.html', './icon-192.png', './icon-512.png'];
 const paths = new Map(source.map(item => {
