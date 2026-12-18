@@ -1,0 +1,17 @@
+/* Same surface and controls as the site; keep radar colors and data states intact. */
+:root{--page:#edf6f2;--card:#fcfffc;--ink:#183a42;--sub:#425e65;--line:#9ebfba;--link:#07584e;--cta:#0b5d52;--on-cta:#fff;--accent:#176457;--pwa-shade:0 5px 16px #2149450e}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;background:var(--page);color:var(--ink)}
+body>header{background:#173b43;color:#f6fcfa;padding-block:.55rem;border-bottom:1px solid #67888a}
+body>header .brand{color:#f6fcfa}
+body>header a:not(.brand){color:#d8f8ef}
+main.wrap{padding-block:.8rem;gap:.8rem}
+main section.hero{background:radial-gradient(ellipse at 82% 14%,#c9e9e1,transparent 68%),#e6f4ee;color:#193e45;border-color:#a3c6bb;padding:clamp(.8rem,2vw,1.2rem)}
+main .hero .note,main .hero .eyebrow{color:#335e61}
+main :is(.hero,.card){border-radius:17px;box-shadow:var(--pwa-shade)}
+main :is(.day,.place,select,button,input){border-radius:12px}
+main h1,main h2{letter-spacing:-.025em}
+main h1{line-height:1.24}
+main :is(button,select,a,input):focus-visible{outline:3px solid #99551e;outline-offset:3px}
+body>footer{color:var(--sub);background:var(--page)}
+@media(prefers-color-scheme:dark){:root{--page:#10272e;--card:#18343b;--ink:#f1f8f6;--sub:#c4ded9;--line:#759d97;--link:#aff2e2;--cta:#aff2e2;--on-cta:#10352e;--accent:#aff2e2;--pwa-shade:none}main section.hero{background:#21454b;border-color:#719e96;color:#f1f8f6}main .hero .note,main .hero .eyebrow{color:#cee4e2}main :is(button,select,a,input):focus-visible{outline-color:#ffd291}}
+@media(max-width:440px){main.wrap{width:calc(100% - 22px)}}
