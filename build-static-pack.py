@@ -65,7 +65,7 @@ def css_groups(section,folder,is_pwa,keep_parallel=False):
   if keep_parallel or (not is_pwa and f=='style.css'):role='keep'
   elif not is_pwa and f in {'atlas-aligned-v1-daylight.css','daylight-v1.css'}:role='shell'
   else:role='pwa' if is_pwa else 'page'
-  if not groups or groups[-1][0]!=role:groups.append((role,[]))
+  if role=='keep' or not groups or groups[-1][0]!=role:groups.append((role,[]))
   groups[-1][1].append((url,m))
  pieces={}
  for role,members in groups:
