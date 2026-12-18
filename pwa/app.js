@@ -1,121 +1,162 @@
-import {regions,readForecast} from './forecast.js';
-const get = id => document.getElementById(id);
-const storageKey = 'wf-pwa:v1:';
-const stored = (key, fallback) => {
-  try {return JSON.parse(localStorage.getItem(storageKey+key)) ?? fallback;}
-  catch {return fallback;}
-};
-const remember = (key,value) => {try {localStorage.setItem(storageKey+key,JSON.stringify(value));} catch {}};
-const region = get('region'), comparison = get('compare-region'), plus = get('plus');
-const useCode = (storedCode, fallback) => Object.hasOwn(regions,storedCode) ? storedCode : fallback;
-for (const [code,name] of Object.entries(regions)) {
-  region.add(new Option(name,code)); comparison.add(new Option(name,code));
+import {prefectures,officeCodes} from './regions.js';
+import {readForecast} from './forecast.js';
+import {setupRadar} from './radar.js';
+const get=id=>document.getElementById(id), prefix='wf-pwa:v1:';
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(prefix+key))??fallback;}catch{return fallback;}};
+const remember=(key,value)=>{try{localStorage.setItem(prefix+key,JSON.stringify(value));}catch{}};
+const region=get('region'),office=get('office'),area=get('area'),compareRegion=get('compare-region'),plus=get('plus'),theme=get('theme');
+const pref=()=>prefectures.find(p=>p.code===region.value)??prefectures[19];
+let config={}, mainSerial=0,compareSerial=0,mostRecent=null;
+const iso=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const dateFmt=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',weekday:'short'});
+const dateText=date=>dateFmt.format(new Date(date+'T00:00:00+09:00'));
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
+const findPref=code=>prefectures.find(p=>p.code===code);
+const opts=(list)=>list.map(([name,value])=>new Option(name,value));
+function validFaves(){const a=read('favorites',[]);return Array.isArray(a)?a.filter(v=>findPref(v?.pref)&&officeCodes(v.pref).includes(v.office)&&typeof v.area==='string').slice(0,5):[];}
+const keyOf=x=>[x.pref,x.office,x.area].join(':');
+function selection(){return {pref:pref().code,office:office.value||pref().code,area:area.value||''};}
+function fillRegions(sel){
+ if(!findPref(sel?.pref))sel={pref:region.value};
+ region.value=findPref(sel.pref)?.code??'200000';
+ const offices=officeCodes(region.value);
+ office.replaceChildren(...opts(offices.map(code=>[config[code]?.name??findPref(code)?.name??code,code])));
+ office.value=offices.includes(sel.office)?sel.office:offices[0];
+ get('office-wrap').hidden=offices.length===1;
+ const children=config[office.value]?.children??[];
+ area.replaceChildren(...opts((children.length?children:[{name:'最初の予報区域',code:''}]).map(c=>[c.name,c.code])));
+ if(children.some(c=>c.code===sel.area))area.value=sel.area;
 }
-region.value = useCode(stored('region',null),'200000');
-comparison.value = useCode(stored('compare',null),'150000');
-plus.checked = stored('plus',false) === true;
-get('plus-panel').hidden = !plus.checked;
-let mainRequest=0, compareRequest=0;
-const issuedFormat = new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-const dateFormat = new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',weekday:'short'});
-const el = (name,text,cls) => {
-  const node=document.createElement(name);
-  if (text) node.textContent=text;
-  if (cls) node.className=cls;
-  return node;
-};
-function checkedCache(code) {
-  const entry=stored('cache:'+code,null);
-  return entry && typeof entry.area === 'string' && Number.isFinite(entry.issued) && Array.isArray(entry.days) &&
-    Date.now()-entry.issued < 7*24*3600e3 ? entry : null;
+function favorites(){
+ const list=validFaves(),current=selection();
+ const isFavorite=list.some(x=>keyOf(x)===keyOf(current));
+ get('star').textContent=isFavorite?'保存を解除':'この地域を保存';
+ get('star').setAttribute('aria-pressed',String(isFavorite));
+ get('favorites').replaceChildren(...list.map(f=>{
+   const title=findPref(f.pref).name+(config[f.office]?.children?.find(a=>a.code===f.area)?.name?'・'+config[f.office].children.find(a=>a.code===f.area).name:'');
+   const b=el('button',title,'mini');b.type='button';b.addEventListener('click',()=>{fillRegions(f);void refresh();if(plus.checked)void compare();});return b;
+ }));
 }
-async function load(code) {
-  if (!Object.hasOwn(regions,code)) throw new Error('予報区が不明');
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),6500);
-  try {
-    const response=await fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/'+code+'.json',{
-      signal:controller.signal, credentials:'omit', cache:'no-store'
-    });
-    if (!response.ok) throw new Error('データ取得失敗');
-    const result=readForecast(await response.json());
-    remember('cache:'+code,result);
-    return {...result,cached:false};
-  } catch {
-    const cached=checkedCache(code);
-    if (cached) return {...cached,cached:true};
-    throw new Error('天気を取得できません。通信を確認し、もう一度お試しください。');
-  } finally {clearTimeout(timer);}
+for(const p of prefectures){region.add(new Option(p.name,p.code));compareRegion.add(new Option(p.name,p.code));}
+const getInitial=()=>read('selection',{pref:read('region','200000')});
+fillRegions(getInitial());
+compareRegion.value=findPref(read('compare','150000'))?.code??'150000';
+plus.checked=read('plus',false)===true;
+get('plus-panel').hidden=!plus.checked;
+theme.value=['light','dark'].includes(read('theme','auto'))?read('theme','auto'):'auto';
+document.documentElement.dataset.theme=theme.value;
+function cached(sel){
+ const data=read('weather:'+sel.office+':'+sel.area,null);
+ return data && Array.isArray(data.days)&&Number.isFinite(data.issued)&&Date.now()-data.issued<7*864e5?data:null;
 }
-function draw(value, title, isPlus=false) {
-  const panel=el('div','',isPlus?'place':undefined);
-  panel.append(el('h3',title+'｜'+value.area),el('p',(value.cached?'保存済み・最新ではありません。 ':'')+'気象庁 発表 '+issuedFormat.format(value.issued)+' JST','note'));
-  const days=el('div','','days');
-  for (const day of (isPlus?value.days.slice(0,2):value.days)) {
-    const box=el('article','','day');
-    box.append(el('p',dateFormat.format(new Date(day.date+'T00:00:00+09:00')),'date'),
-      el('p',day.main));
-    if (day.local) box.append(el('p','一部の地域：'+day.local,'note'));
-    box.append(el('p',day.pop==null?'降水確率：未取得':'降水確率：'+day.pop+'%（時間帯別の最大）','note'));
-    days.append(box);
-  }
-  panel.append(days);
-  if (isPlus) {
-    const rainy=value.days.filter(day=>day.pop!=null && day.pop>=50);
-    panel.append(el('p',rainy.length?'傘メモ：'+rainy.map(d=>d.date.slice(5).replace('-','/')+' '+d.pop+'%').join('、'):
-      '傘メモ：取得した予報に50%以上の時間帯なし。未発表は含みません。','note'));
-  }
-  return panel;
+async function load(sel){
+ if(!officeCodes(sel.pref).includes(sel.office))throw Error('予報区が不正です。');
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),6500);
+ try{
+   const r=await fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/'+sel.office+'.json',{credentials:'omit',signal:abort.signal,cache:'no-store',referrerPolicy:'no-referrer'});
+   if(!r.ok)throw Error();
+   const data=readForecast(await r.json(),sel.area);
+   if(sel.area && data.areaCode!==sel.area)throw Error();
+   remember('weather:'+sel.office+':'+sel.area,data);return {...data,saved:false};
+ }catch{
+   const old=cached(sel);if(old)return {...old,saved:true};
+   throw Error('予報を取得できません。通信を確認して、もう一度天気を更新してください。');
+ }finally{clearTimeout(timer);}
 }
-async function refreshMain() {
-  const id=++mainRequest;
-  const code=region.value;
-  remember('region',code);
-  const status=get('weather-status'), out=get('weather-results');
-  const cached=checkedCache(code);
-  if (cached) out.replaceChildren(draw({...cached,cached:true},regions[code]));
-  else {out.replaceChildren();status.textContent='先に地域を選べます。予報を確認しています。';}
-  try {
-    const value=await load(code);
-    if (id!==mainRequest) return;
-    out.replaceChildren(draw(value,regions[code]));
-    status.textContent='表示は、この予報区で発表された一つの地域の予報です。';
-  } catch (e) {if (id===mainRequest) status.textContent=e.message;}
+function heading(result,title){
+ const panel=el('div','','place');
+ panel.append(el('h3',title+'｜'+result.area),el('p',(result.saved?'保存済み・最新ではありません。 ':'')+'気象庁 発表 '+iso.format(result.issued)+' JST','note'));
+ return panel;
 }
-async function compare() {
-  if (!plus.checked) return;
-  const id=++compareRequest, codes=[region.value,comparison.value];
-  remember('compare',codes[1]);
-  const status=get('plus-status'), target=get('compare-results');
-  if (codes[0]===codes[1]) {target.replaceChildren();status.textContent='別の予報区を選ぶと比較できます。';return;}
-  status.textContent='2つの予報を確認しています。';target.replaceChildren();
-  const result=await Promise.allSettled(codes.map(load));
-  if (id!==compareRequest || !plus.checked) return;
-  target.replaceChildren(...result.map((item,i)=>item.status==='fulfilled'?
-    draw(item.value,regions[codes[i]],true):el('p',regions[codes[i]]+'：天気を取得できません。','place')));
-  status.textContent='予報区の比較です。通学ルートの予報ではありません。';
+function draw(result,title,limited=false){
+ const panel=heading(result,title),list=el('div','','days');
+ for(const day of (limited?result.days.slice(0,2):result.days)){
+  const c=el('article','','day');c.append(el('p',dateText(day.date),'date'),el('p',day.main));
+  if(day.local)c.append(el('p','一部の地域：'+day.local,'note'));
+  c.append(el('p',day.pop==null?'降水確率：未発表または取得なし':'降水確率：'+day.pop+'%（時間帯別の最大）','note'));
+  list.append(c);
+ }
+ panel.append(list);
+ if(limited){
+  const rainy=result.days.filter(day=>day.pop!=null&&day.pop>=50);
+  panel.append(el('p',rainy.length?'傘メモ：'+rainy.map(d=>dateText(d.date)+' '+d.pop+'%').join('、'):
+    '傘メモ：取得した範囲に50%以上の値はありません。未発表は含みません。','note'));
+ }
+ return panel;
 }
-get('weather-form').addEventListener('submit',e=>{e.preventDefault();void refreshMain();});
-region.addEventListener('change',()=>{void refreshMain();if(plus.checked)void compare();});
+function forecastDetails(result){
+ const time=get('periods'),week=get('weekly');
+ time.replaceChildren(el('p','時刻は予報対象の時間帯の開始時刻です。','note'));
+ for(const p of (result.periods??[]))time.append(el('p',iso.format(new Date(p.time))+' から：'+p.percent+'%'));
+ if(!result.periods?.length)time.append(el('p','時間帯別の降水確率がありません。'));
+ week.replaceChildren(el('p',result.weeklyArea?'発表区域：'+result.weeklyArea+(result.weekIssued?' ／ '+iso.format(result.weekIssued)+' 発表':'' )+'。細分区域より広い場合があります。':'この区域に対応する週間予報を確認できません。','note'));
+ for(const d of (result.week??[]))week.append(el('p',dateText(d.date)+' ／ '+(d.pop==null?'降水確率なし':d.pop+'%')+(d.confidence?' ／ 信頼度 '+d.confidence:'')+
+    (result.tempArea&&(d.low!=null||d.high!=null)?' ／ '+result.tempArea+'：'+(d.low??'—')+'℃ / '+(d.high??'—')+'℃':'')));
+}
+function outing(){
+ const target=get('outing');target.replaceChildren();if(!plus.checked||!mostRecent)return;
+ const first=mostRecent.days[0],t=el('section','','day');
+ t.append(el('h3','外出前のひと目チェック'),el('p',dateText(first.date)+'：'+(first.pop==null?'降水確率は判断できません。':
+  '発表済みの時間帯で最大 '+first.pop+'%。'+(first.pop>=50?'雨具の準備を検討してください。':'出発前に雨雲も確認できます。')),'note'));
+ if(mostRecent.saved)t.append(el('p','保存済み。最新の情報ではありません。','note'));
+ target.append(t);
+}
+async function refresh(){
+ const id=++mainSerial,sel=selection(),out=get('weather-results'),status=get('weather-status');
+ remember('selection',sel);favorites();
+ mostRecent=null;outing();
+ const prev=cached(sel);
+ if(prev){out.replaceChildren(draw({...prev,saved:true},pref().name));forecastDetails(prev);}
+ else {out.replaceChildren();get('periods').replaceChildren();get('weekly').replaceChildren();}
+ status.textContent=prev?'保存済みの予報を表示しています。':'地域を選択できます。';
+ try{
+  const data=await load(sel);if(id!==mainSerial)return;
+  mostRecent=data;out.replaceChildren(draw(data,pref().name));forecastDetails(data);outing();
+  status.textContent=data.saved?'保存済みの予報です。':'気象庁の地域予報です。';
+ }catch(e){if(id===mainSerial)status.textContent=e.message;}
+}
+async function compare(){
+ if(!plus.checked)return;
+ const id=++compareSerial,sel=selection(),other=compareRegion.value,status=get('plus-status'),out=get('compare-results');
+ remember('compare',other);out.replaceChildren();
+ if(sel.pref===other){status.textContent='比較するには別の都道府県を選んでください。';return;}
+ status.textContent='2地域の予報を確認しています。';
+ const selections=[sel,{pref:other,office:other,area:config[other]?.children?.[0]?.code??''}];
+ const result=await Promise.allSettled(selections.map(load));if(id!==compareSerial||!plus.checked)return;
+ out.replaceChildren(...result.map((r,i)=>r.status==='fulfilled'?draw(r.value,findPref(selections[i].pref).name,true):el('p',findPref(selections[i].pref).name+'：予報を取得できません。','place')));
+ status.textContent='2つの発表区域の比較です。実際の移動経路の予報ではありません。';
+}
+get('weather-form').addEventListener('submit',e=>{e.preventDefault();void refresh();if(plus.checked)void compare();});
+region.addEventListener('change',()=>{fillRegions({pref:region.value});void refresh();if(plus.checked)void compare();});
+office.addEventListener('change',()=>{fillRegions({pref:region.value,office:office.value});void refresh();if(plus.checked)void compare();});
+area.addEventListener('change',()=>{void refresh();if(plus.checked)void compare();});
+get('star').addEventListener('click',()=>{
+ const list=validFaves(),current=selection(),exists=list.some(x=>keyOf(x)===keyOf(current));
+ remember('favorites',exists?list.filter(x=>keyOf(x)!==keyOf(current)):[...list.slice(-4),current]);favorites();
+});
 get('compare-form').addEventListener('submit',e=>{e.preventDefault();void compare();});
-plus.addEventListener('change',()=>{
-  remember('plus',plus.checked);get('plus-panel').hidden=!plus.checked;
-  if(plus.checked)void compare();
-  else {++compareRequest;get('compare-results').replaceChildren();}
+plus.addEventListener('change',()=>{remember('plus',plus.checked);get('plus-panel').hidden=!plus.checked;
+ if(plus.checked){void compare();outing();}
+ else {++compareSerial;get('compare-results').replaceChildren();get('outing').replaceChildren();}
+});
+theme.addEventListener('change',()=>{document.documentElement.dataset.theme=theme.value;remember('theme',theme.value);});
+const clearRadar=setupRadar(pref);
+get('reset').addEventListener('click',()=>{
+ try{Object.keys(localStorage).filter(k=>k.startsWith(prefix)).forEach(k=>localStorage.removeItem(k));}
+ catch{get('settings-status').textContent='保存設定へのアクセスがブラウザーで制限されています。';return;}
+ clearRadar();++mainSerial;++compareSerial;mostRecent=null;
+ fillRegions({pref:'200000'});compareRegion.value='150000';plus.checked=false;get('plus-panel').hidden=true;
+ theme.value='auto';document.documentElement.dataset.theme='auto';favorites();
+ for(const id of ['weather-results','periods','weekly','outing','compare-results'])get(id).replaceChildren();
+ get('weather-status').textContent='必要な場合は地域の天気を更新してください。';
+ get('settings-status').textContent='このPWAの選択・予報データを削除しました。他ページのデータは変更していません。';
 });
 let installPrompt;
-window.addEventListener('beforeinstallprompt',event=>{
-  event.preventDefault();installPrompt=event;get('install').hidden=false;
-});
-get('install').addEventListener('click',async ()=>{
-  const event=installPrompt;if(!event)return;
-  installPrompt=null;get('install').hidden=true;
-  try{await event.prompt();}catch{}
-});
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
-if (/iPhone|iPad/i.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-  get('install-guide').textContent='Safariの共有メニューから「ホーム画面に追加」を選べます。';
-if (matchMedia('(display-mode: standalone)').matches || navigator.standalone)
-  get('install-guide').hidden=true;
-void refreshMain();
-if (plus.checked) void compare();
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;get('install').hidden=false;});
+get('install').addEventListener('click',async()=>{const e=installPrompt;if(!e)return;installPrompt=null;get('install').hidden=true;try{await e.prompt();}catch{}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+if(/iPhone|iPad/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)get('install-guide').textContent='Safariの共有メニューから「ホーム画面に追加」を選べます。';
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)get('install-guide').hidden=true;
+(async()=>{try{const r=await fetch('./offices.json');if(!r.ok)throw Error();config=await r.json();}catch{}
+ fillRegions(getInitial());await refresh();if(plus.checked)void compare();
+})();

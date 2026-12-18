@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope);
 const prefix = 'wf-weather-only:' + scope.pathname + ':';
-const cacheName = prefix + 'v1';
-const source = ['./', './index.html', './app.css', './app.js', './forecast.js', './manifest.webmanifest',
+const cacheName = prefix + 'v2';
+const source = ['./', './index.html', './app.css', './app.js', './forecast.js', './regions.js', './radar.js', './offices.json', './manifest.webmanifest',
   './terms.html', './privacy.html', './icon-192.png', './icon-512.png'];
 const paths = new Map(source.map(item => {
   const u = new URL(item, scope);
