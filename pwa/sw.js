@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope);
 const prefix = 'wf-weather-only:' + scope.pathname + ':';
-const cacheName = prefix + 'static-c2c277c3565b';
-const source = ["./","./index.html","./map-view-v2.js","./sky-v1.js","./app-daylight-v1.js","./forecast-v3.js","./regions-v3.js","./radar-sky-v1.js","./offices-v3.json","./municipalities-v3.json","./manifest.webmanifest","./terms.html","./privacy.html","./icon-192.png","./icon-512.png","./wf-pwa-0f482d71c215.css","./wf-pwa-a9e2b965de72.css"];
+const cacheName = prefix + 'film-530bdefe6655';
+const source = ["./","./index.html","./map-view-v2.js","./sky-v1.js","./film-controls-v1.js","./app-film-v1.js","./forecast-v3.js","./regions-v3.js","./radar-film-v1.js","./offices-v3.json","./municipalities-v3.json","./manifest.webmanifest","./terms.html","./privacy.html","./icon-192.png","./icon-512.png","./wf-pwa-0f482d71c215.css","./wf-pwa-a9e2b965de72.css"];
 const paths = new Map(source.map(item => {
   const u = new URL(item, scope);
   return [u.pathname, u.href];
