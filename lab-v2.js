@@ -1,0 +1,196 @@
+const base = 'https://www.jma.go.jp/bosai/amedas/';
+const fields = [
+  ['temp', '気温', '℃', 1],
+  ['precipitation1h', '1時間雨量', 'mm', 1],
+  ['precipitation24h', '24時間雨量', 'mm', 1],
+  ['wind', '風速', 'm/s', 1],
+  ['humidity', '湿度', '%', 0],
+  ['snow', '積雪深', 'cm', 0]
+];
+const fmtTime = new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+const codeRx = /^\d{5}$/;
+const byName = new Intl.Collator('ja', {numeric:true});
+const hira = s => s.normalize('NFKC').trim().toLowerCase().replace(/[ぁ-ゖ]/g, c=>String.fromCharCode(c.charCodeAt(0)+96));
+export function sample(row, key) {
+  const v = row?.[key];
+  if (v === undefined || v === null) return {value:null, reason:'未観測・欠測'};
+  if (!Array.isArray(v) || !Number.isFinite(v[0]) || !Number.isInteger(v[1])) return {value:null, reason:'値を確認できません'};
+  if (v[1] !== 0) return {value:null, reason:'品質情報 '+v[1]};
+  return {value:v[0], reason:''};
+}
+export function parseTime(raw) {
+  const t = String(raw).trim();
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})\+09:00$/.exec(t);
+  const time = Date.parse(t);
+  if (!m || !Number.isFinite(time) || Number(m[4])>23 || Number(m[5])>59 || Number(m[6])>59) throw Error('invalid observation time');
+  const isExact = new Date(time + 9*3600000).toISOString().slice(0,19) === t.slice(0,19);
+  if (!isExact) throw Error('invalid observation date');
+  return {time, file:m.slice(1).join('')};
+}
+function formatNum(v, fraction) {
+  return Math.abs(v) < 1e-8 ? '0' : v.toLocaleString('ja-JP', {maximumFractionDigits:fraction, useGrouping:false});
+}
+export function difference(a,b,fraction,unit) {
+  if (a===null || b===null) return '—';
+  const factor=10**fraction, n=Math.round((a-b)*factor)/factor;
+  return (n>0?'+':'')+formatNum(n,fraction)+' '+unit;
+}
+async function get(path, plain=false) {
+  const abort = new AbortController();
+  const timer = setTimeout(()=>abort.abort(),11000);
+  try {
+    const r=await fetch(base+path,{signal:abort.signal, credentials:'omit', referrerPolicy:'no-referrer', cache:'no-cache'});
+    if(!r.ok) throw Error(String(r.status));
+    return plain ? await r.text() : await r.json();
+  } finally {clearTimeout(timer);}
+}
+function csvRecord(cells) {
+  return cells.map(value=>{
+    if (typeof value==='number') return String(value);
+    let s=String(value ?? '');
+    if (/^\s*[=+@-]/.test(s)) s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+  }).join(',');
+}
+function app() {
+  const $ = s=>document.getElementById('lab-'+s);
+  const state={stations:new Map(), data:null, time:null, picking:['48156','44132'], busy:false, copy:''};
+  const panes=['a','b'];
+  const presets=[...document.querySelectorAll('[data-pair]')];
+  const named=code=>state.stations.get(code)?.kjName || '未選択';
+  function drawSelect(s,index) {
+    const input=$('search-'+s), sel=$('station-'+s), meta=$('meta-'+s), q=hira(input.value);
+    const chosen=state.picking[index];
+    const matched=[...state.stations].filter(([code,station])=>hira([code,station.kjName,station.knName || '',station.enName || ''].join(' ')).includes(q));
+    const placeholder = new Option(matched.length ? '観測所を選んでください' : '該当する観測所はありません','');
+    const opts=[placeholder,...matched.map(([code,station])=>new Option(station.kjName+'（'+code+'）',code))];
+    sel.replaceChildren(...opts); sel.value=matched.some(([code])=>code===chosen) ? chosen : '';
+    sel.disabled=!matched.length || !state.stations.size;
+    const st=state.stations.get(chosen);
+    meta.textContent=(q ? matched.length+'件該当。' : state.stations.size+'地点。')+
+      (st && !sel.value ? '現在の比較地点：'+st.kjName+'（'+chosen+'）' : st ? (st.knName?' '+st.knName+' ／ ':' ')+'観測所番号 '+chosen : '');
+  }
+  function showFreshness() {
+    const warning=$('freshness');
+    const stale=state.time!==null && Date.now()-state.time>90*60000;
+    warning.hidden=!stale;
+    const message=stale?'表示中の観測は90分以上前です。観測時刻を確認してください。':'';
+    if(warning.textContent!==message) warning.textContent=message;
+  }
+  function render() {
+    showFreshness();
+    const result=$('results'), body=$('rows');
+    const [a,b]=state.picking;
+    result.hidden=!(state.data && a && b);
+    $('swap').disabled=!(a&&b) || a===b;
+    $('copy-status').hidden=true; $('copy-text').hidden=true;
+    if(result.hidden) return;
+    const time=fmtTime.format(new Date(state.time))+' JST';
+    $('time').textContent=time+' 観測';
+    const elevation=$('elevation');
+    const altitudes=[a,b].map(code=>state.stations.get(code)?.alt);
+    elevation.hidden=!altitudes.every(Number.isFinite);
+    elevation.textContent=elevation.hidden?'':'観測所の標高：'+named(a)+' '+altitudes[0]+' m ／ '+named(b)+' '+altitudes[1]+' m（差 '+Math.abs(altitudes[0]-altitudes[1])+' m）。気温差には天候や地形なども影響します。';
+    $('name-a').textContent='A '+named(a); $('name-b').textContent='B '+named(b);
+    const lines=['WeatherFlow 観測ラボ '+time+' 観測','A '+named(a)+'（'+a+'）／ B '+named(b)+'（'+b+'）'];
+    const csv=[csvRecord(['観測時刻（日本時間）','地点A','観測所番号A','地点B','観測所番号B','項目','単位','A値','A品質等','B値','B品質等','差（A−B）'])];
+    const iso=new Date(state.time+9*3600000).toISOString().slice(0,19)+'+09:00';
+    const resultRows=fields.map(([key,label,unit,fraction])=>{
+      const row=document.createElement('tr'), title=document.createElement('th');
+      title.scope='row'; title.textContent=label; row.append(title);
+      const entries=[sample(state.data[a],key),sample(state.data[b],key)];
+      const formatted=entries.map(({value,reason})=>{
+        const cell=document.createElement('td'), val=document.createElement('strong');
+        const out=value===null?'—':formatNum(value,fraction)+' '+unit;
+        val.textContent=out;cell.append(val);
+        if(reason){const note=document.createElement('small');note.textContent=reason;cell.append(note);}
+        row.append(cell);
+        return reason?out+'（'+reason+'）':out;
+      });
+      const delta=difference(entries[0].value,entries[1].value,fraction,unit);
+      const cell=document.createElement('td');cell.textContent=delta;row.append(cell);
+      lines.push(label+'：'+formatted.join(' ／ ')+' ／ 差 '+delta);
+      const [x,y]=entries;
+      const factor=10**fraction, n=(x.value===null || y.value===null) ? null : Math.round((x.value-y.value)*factor)/factor;
+      csv.push(csvRecord([iso,named(a),a,named(b),b,label,unit,x.value,x.reason||'0',y.value,y.reason||'0',n]));
+      return row;
+    });
+    body.replaceChildren(...resultRows);
+    if(a===b) lines.push('同じ観測所が選ばれています。');
+    state.copy=[...lines,'出典：気象庁 アメダス'].join('\n');
+    state.csv='\ufeff'+csv.join('\r\n')+'\r\n';
+    $('copy').disabled=false;
+  }
+  async function load() {
+    if(state.busy) return;
+    state.busy=true; $('refresh').disabled=true; $('status').classList.remove('lab-error');
+    $('status').textContent='気象庁から観測値を取得中…';
+    try {
+      const [stationRaw,timeRaw]=await Promise.all([
+        state.stations.size ? Promise.resolve(null) : get('const/amedastable.json'),
+        get('data/latest_time.txt',true)
+      ]);
+      if(stationRaw) {
+        const entries=Object.entries(stationRaw).filter(([code,x])=>codeRx.test(code)&&typeof x?.kjName==='string'&&x.kjName.trim());
+        if(!entries.length) throw Error('empty station table');
+        entries.sort((a,b)=>byName.compare(a[1].knName || a[1].kjName,b[1].knName || b[1].kjName)||a[0].localeCompare(b[0]));
+        state.stations=new Map(entries);
+        state.picking = state.picking.map((id,i)=>state.stations.has(id)? id : entries[Math.min(i,entries.length-1)][0]);
+        panes.forEach((s,i)=>{$('search-'+s).disabled=false; drawSelect(s,i);});
+        presets.forEach(b=>{b.disabled=!b.dataset.pair.split(',').every(id=>state.stations.has(id));});
+      }
+      const {time,file}=parseTime(timeRaw);
+      if(time>Date.now()+5*60000) throw Error('future data');
+      const data=await get('data/map/'+file+'.json');
+      if(!data || typeof data!=='object' || Array.isArray(data) || !Object.keys(data).some(k=>state.stations.has(k))) throw Error('invalid data');
+      if(!state.time || time>=state.time){state.data=data;state.time=time;}
+      $('status').textContent='表示中のデータを確認しました。'+(state.picking[0]===state.picking[1]?' 同じ地点が選ばれています。':'');
+      render();
+    } catch {
+      $('status').classList.add('lab-error');
+      $('status').textContent=state.data?'最新データを取得できません。前に取得した観測値を表示しています。':'観測値を取得できません。「観測を更新」から再試行してください。';
+    } finally {showFreshness();state.busy=false;$('refresh').disabled=false;}
+  }
+  panes.forEach((s,i)=>{
+    $('search-'+s).addEventListener('input',()=>drawSelect(s,i));
+    $('station-'+s).addEventListener('change', e=>{
+      if(!state.stations.has(e.target.value)) {drawSelect(s,i); return;}
+      state.picking[i]=e.target.value;drawSelect(s,i);render();
+      if(state.picking[0]===state.picking[1]&&!$('status').classList.contains('lab-error')) $('status').textContent='同じ地点が選ばれています。';
+      else if($('status').textContent==='同じ地点が選ばれています。') $('status').textContent='比較地点を変更しました。';
+    });
+  });
+  $('refresh').addEventListener('click',load);
+  $('swap').addEventListener('click',()=>{
+    state.picking.reverse();
+    panes.forEach((s,i)=>{$('search-'+s).value='';drawSelect(s,i);});
+    render();
+  });
+  presets.forEach(b=>b.addEventListener('click',()=>{
+    const pair=b.dataset.pair.split(',');
+    if(pair.length!==2 || !pair.every(id=>state.stations.has(id))) return;
+    state.picking=pair;
+    panes.forEach((s,i)=>{$('search-'+s).value='';drawSelect(s,i);});
+    if(!$('status').classList.contains('lab-error')&&!state.busy) $('status').textContent='比較地点を変更しました。';
+    render();
+  }));
+  $('csv').addEventListener('click',()=>{
+    if(!state.csv) return;
+    const url=URL.createObjectURL(new Blob([state.csv],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');
+    a.href=url;a.download='WeatherFlow-amedas.csv';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  });
+  $('copy').addEventListener('click',async()=>{
+    $('copy-status').hidden=false;
+    try {await navigator.clipboard.writeText(state.copy);$('copy-status').textContent='観測結果をコピーしました。';}
+    catch {
+      const t=$('copy-text');t.value=state.copy;t.hidden=false;t.focus();t.select();
+      $('copy-status').textContent='自動コピーが使えません。選択したテキストをコピーしてください。';
+    }
+  });
+  load();
+  setInterval(showFreshness,60000);
+  document.addEventListener('visibilitychange',showFreshness);
+}
+if(typeof document!=='undefined' && document.getElementById('lab-refresh')) app();

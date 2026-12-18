@@ -7,7 +7,7 @@
 <meta name="description" content="全国のアメダスから2地点を選び、気温・降水量・風速などの観測値を同じ時刻で比較。">
 <title>観測ラボ｜WeatherFlow Japan</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<script type="module" src="./lab.js"></script>
+<script type="module" src="./lab-v2.js"></script>
 <style>
 :root{color-scheme:light;font-family:system-ui,"Hiragino Sans",Meiryo,sans-serif;background:#eaf4fb;color:#18344c;line-height:1.65}
 *,*::before,*::after{box-sizing:border-box}body{margin:0}a{color:#0c4f78;text-underline-offset:.19em}button,input,select{font:inherit;color:#18344c}
@@ -22,7 +22,7 @@ header.lab-hero{margin:1.6rem 0 1.2rem}.lab-kicker{font-size:.85rem;margin:0;fon
 .lab-pickers label{display:block;font-size:.9rem;font-weight:700}.lab-pickers input,.lab-pickers select{width:100%;min-width:0;min-height:44px;border:1px solid #567890;background:#f7fbff;border-radius:.42rem;padding:.25rem .5rem;margin:.16rem 0 .52rem}
 .lab-meta{min-height:1.65em;margin:.1rem 0;font-size:.85rem;color:#35566f;overflow-wrap:anywhere}
 .lab-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.8rem}.lab-actions button{min-height:44px;border:1px solid #55778e;background:#edf6fa;padding:.35rem .74rem;border-radius:1rem;cursor:pointer}.lab-actions .lab-primary{background:#145282;color:#fff;border-color:#145282}.lab-actions button:disabled{cursor:default;background:#e5ebee;color:#4b5e69;border-color:#93a6af}
-#lab-status{min-height:1.65em;margin:.6rem 0 0}.lab-error{color:#8f2d12}
+#lab-freshness{color:#8f2d12;font-weight:650;margin:.55rem 0}#lab-status{min-height:1.65em;margin:.6rem 0 0}.lab-error{color:#8f2d12}
 .lab-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(.76rem,2.5vw,1rem)}
 .lab-table caption{text-align:left;font-weight:700;padding-bottom:.3rem}
 .lab-table th,.lab-table td{padding:.42rem clamp(.24rem,1.2vw,.63rem);border-bottom:1px solid #c4d6e4;text-align:start;line-height:1.45;overflow-wrap:anywhere;vertical-align:top}.lab-table th:first-child{width:29%}.lab-table thead th{background:#e7f2fb}.lab-table td strong{font-variant-numeric:tabular-nums}.lab-table small{display:block;color:#39566d;margin-top:.14rem;font-size:.85em}
@@ -39,7 +39,7 @@ header.lab-hero{margin:1.6rem 0 1.2rem}.lab-kicker{font-size:.85rem;margin:0;fon
 <main id="main" class="lab-shell">
 <header class="lab-hero"><p class="lab-kicker">アメダスの実測値</p><h1>観測ラボ</h1><p>気温や雨量を、ふたつの観測所で比べる。予報ではなく、実際に観測されたデータです。</p></header>
 <section class="lab-panel" aria-labelledby="lab-set"><h2 id="lab-set">観測所を選ぶ</h2>
-<div class="lab-actions" aria-label="比較の例" style="margin:0 0 .75rem"><button type="button" data-pair="48156,44132" disabled>長野と東京</button><button type="button" data-pair="14163,91197" disabled>札幌と那覇</button><button type="button" data-pair="62078,54232" disabled>大阪と新潟</button></div>
+<div class="lab-actions" aria-label="比較の例" style="margin:0 0 .75rem"><button type="button" data-pair="48156,44132" disabled>長野と東京</button><button type="button" data-pair="48156,48571" disabled>長野と野辺山</button><button type="button" data-pair="14163,91197" disabled>札幌と那覇</button><button type="button" data-pair="62078,54232" disabled>大阪と新潟</button></div>
 <div class="lab-pickers">
 <fieldset><legend>地点 A</legend><label for="lab-search-a">観測所を検索</label><input type="search" id="lab-search-a" placeholder="例：長野、ナガノ、48156" maxlength="36" autocomplete="off" disabled>
 <label for="lab-station-a">地点 A の観測所</label><select id="lab-station-a" disabled><option value="">読み込み待ち</option></select><p id="lab-meta-a" class="lab-meta"></p></fieldset>
@@ -47,10 +47,10 @@ header.lab-hero{margin:1.6rem 0 1.2rem}.lab-kicker{font-size:.85rem;margin:0;fon
 <label for="lab-station-b">地点 B の観測所</label><select id="lab-station-b" disabled><option value="">読み込み待ち</option></select><p id="lab-meta-b" class="lab-meta"></p></fieldset>
 </div>
 <div class="lab-actions"><button class="lab-primary" type="button" id="lab-refresh">観測を更新</button><button type="button" id="lab-swap" disabled>左右を入れ替え</button></div>
-<p id="lab-status" role="status" aria-live="polite">観測所一覧を取得しています。</p><noscript><p>この比較ツールにはJavaScriptが必要です。下の気象庁サイトから観測値を確認できます。</p></noscript>
+<p id="lab-status" role="status" aria-live="polite">観測所一覧を取得しています。</p><p id="lab-freshness" role="status" hidden></p><noscript><p>この比較ツールにはJavaScriptが必要です。下の気象庁サイトから観測値を確認できます。</p></noscript>
 </section>
 <section class="lab-panel" aria-labelledby="lab-result" id="lab-results" hidden><h2 id="lab-result">同じ時刻の観測値</h2>
-<table class="lab-table"><caption id="lab-time"></caption><thead><tr><th scope="col">項目</th><th scope="col" id="lab-name-a">地点 A</th><th scope="col" id="lab-name-b">地点 B</th><th scope="col">差（A−B）</th></tr></thead><tbody id="lab-rows"></tbody></table>
+<p id="lab-elevation" class="lab-small" hidden></p><table class="lab-table"><caption id="lab-time"></caption><thead><tr><th scope="col">項目</th><th scope="col" id="lab-name-a">地点 A</th><th scope="col" id="lab-name-b">地点 B</th><th scope="col">差（A−B）</th></tr></thead><tbody id="lab-rows"></tbody></table>
 <p class="lab-small">このページでは品質情報が「0」の値だけを使います。欠測・未観測は「—」で、0とは別です。差は両方に有効な値がある場合だけ表示します。</p>
 <div class="lab-actions"><button type="button" id="lab-copy">結果をコピー</button><button type="button" id="lab-csv">CSVを保存</button></div><p id="lab-copy-status" role="status" hidden></p><textarea id="lab-copy-text" aria-label="観測結果のコピー用テキスト" readonly hidden></textarea>
 </section>
