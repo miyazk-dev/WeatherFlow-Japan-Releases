@@ -65,7 +65,18 @@
 <p>ログインもAPKも不要。専用の天気アプリでは、地域予報を見て、よく使う地域を保存できます。</p>
 <div class="actions"><a class="button primary" href="./pwa/">Webベータを開く</a><a class="button outline" href="./weather-tools-beta.html">全国の天気・比較（試験版）</a><a class="button outline" href="weather.html#live-radar">雨雲レーダーを見る</a></div>
 <div class="facts"><p><b>ホーム画面</b><span>追加できるのは専用の天気アプリだけ</span></p><p><b>Plus試験</b><span>家と学校など2地域の比較・傘メモ</span></p><p><b>保存済み予報</b><span>通信できないときに前回分を確認</span></p><p><b>利用条件</b><span><a href="./pwa/terms.html">利用規約</a> ／ <a href="./pwa/privacy.html">プライバシーポリシー</a></span></p></div>
-</div></section><section class="wrap" id="download"><div class="install"><h2>Android版のお知らせ</h2><p>安全確認のため、このサイトでのAndroid版の配布案内を一時休止しています。確認が完了するまで、Webベータをご利用ください。</p><p><a href="./pwa/">Webベータを開く</a></p></div></section><section class="wrap faq" id="faq"><p class="label">よくある質問</p><h2>インストールの前に。</h2>
+</div></section><section class="wrap" id="download" aria-labelledby="android-dev-title"><div class="install">
+<p class="label">ANDROID · DEVELOPER BETA</p>
+<h2 id="android-dev-title">Android 開発用ベータ 1.1.2</h2>
+<p><strong>未署名です。そのままAndroidにインストールできません。</strong></p>
+<p>公開するのは、開発者向けのビルド資料（未署名APK・チェックサム・テスト結果）です。署名済みAndroid版の配布と強制更新は、安全確認のため引き続き休止しています。</p>
+<details style="margin-block:1rem">
+<summary style="cursor:pointer;min-height:44px;padding-block:.6rem;font-weight:700">開発用ファイルのダウンロードへ</summary>
+<p>ZIPファイルです。Androidの保護設定は変更しないでください。</p>
+<a class="button outline" href="./weatherflow-1.1.2-dev-unsigned.zip" download="weatherflow-1.1.2-dev-unsigned.zip">未署名の開発用ZIPをダウンロード</a>
+</details>
+<p>すぐに使うなら <a href="./pwa/">Webベータを開く</a></p>
+</div></section><section class="wrap faq" id="faq"><p class="label">よくある質問</p><h2>インストールの前に。</h2>
 <section class="plain-answer"><h3>iPhone や iPad で使えますか？</h3><p>Android アプリは iPhone・iPad に入れられませんが、<a href="weather.html#forecast">ブラウザー版</a>で今日・明日の天気と降水確率を確認できます。</p></section>
 <section class="plain-answer"><h3>位置情報はどこに保存されますか？</h3><p>現在地から予報エリアを選ぶ処理は端末で行います。開発者のサーバーに GPS 座標は保存しません。ブラウザー版で位置情報を使うのは、レーダーで「現在地にピン」を押して許可したときだけです。ブラウザーのピンは保存しません。アプリで前回取得したおおよその地点や予報は端末内に保存します。</p></section>
 <section class="plain-answer"><h3>初めて開くときは？</h3><p>「はじめに」で注意を確認し、端末の位置情報を利用するか「設定」で地域を選びます。<a href="guide.html">画面ごとの使い方</a>をご覧ください。</p></section>
@@ -75,7 +86,7 @@
 <header><p class="label">WEATHERFLOW JAPAN</p><h2 id="site-info-heading">運営情報</h2><p>お知らせ、更新内容、ご利用にあたっての規約と出典です。</p></header>
 <div class="site-info-grid">
 <nav class="site-info-card" aria-label="お知らせ・更新"><h3>お知らせ・更新</h3>
-<a id="info-notices" href="notices.html">運営からのお知らせ</a><a href="releases.html">リリース情報</a>
+<a id="info-notices" href="notices.html">運営からのお知らせ</a><a href="releases.html">リリース情報</a><a href="#download">Android 開発用ベータ</a>
 <a href="releases.html#roadmap">今後の開発予定</a><a id="changelog" href="history.html">変更履歴</a><a href="about.html">開発の思い</a></nav>
 <nav class="site-info-card" aria-label="規約と出典"><h3>規約と出典</h3>
 <a id="info-terms" href="terms.html">利用規約</a><a id="info-privacy" href="privacy.html">プライバシーポリシー</a><a id="info-licenses" href="sources.html">著作権・ライセンス</a></nav>
