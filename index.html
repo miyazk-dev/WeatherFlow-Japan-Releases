@@ -9,7 +9,21 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=sky1">
 <script defer src="app.js?v=stable111"></script>
-<link rel="stylesheet" href="weather-tools.css?v=1"><link rel="stylesheet" href="plus.css?v=1"><script defer src="home-sky.js?v=sky1"></script><meta name="wf-site-revision" content="2026121803"><link rel="stylesheet" href="site-version.css?v=1"><script defer src="site-version.js?v=1"></script></head>
+<link rel="stylesheet" href="weather-tools.css?v=1"><link rel="stylesheet" href="plus.css?v=1"><meta name="wf-site-revision" content="2026121803"><link rel="stylesheet" href="site-version.css?v=1"><script defer src="site-version.js?v=1"></script><style>
+.introduction-paths{padding-block:2rem}.intro-route-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem}
+.intro-route-grid a{display:block;padding:1rem;min-height:11rem;border-radius:1rem;border:1px solid #7391a8;background:#142b41;color:#f3f9ff;text-decoration:none}
+.intro-route-grid a:hover,.intro-route-grid a:focus-visible{border-color:#afdff9;background:#213d56}.intro-route-grid a:focus-visible{outline:3px solid #fac971;outline-offset:2px}
+.intro-route-grid span,.intro-route-grid strong{display:block;overflow-wrap:anywhere}.intro-route-grid span{color:#a5e7e0;font-size:.78rem;font-weight:700;letter-spacing:.08em}
+.intro-route-grid strong{font-size:1.23rem;margin:.5rem 0}.intro-route-grid p{margin:.45rem 0;color:#e0ecf6}
+.sky-illustration p{color:#e0ecf6}.intro-sky{position:relative;isolation:isolate;overflow:hidden;min-height:9.6rem;margin:.6rem 0;border-radius:.8rem;background:radial-gradient(ellipse at 65% 50%,#326484 0,#153049 62%,#102236)}
+.intro-orbit{position:absolute;left:17%;top:23%;width:70%;height:60%;border:1px solid #6da9bd;border-radius:50%;transform:rotate(-16deg);opacity:.75}
+.intro-sun{position:absolute;left:58%;top:18%;width:3.15rem;height:3.15rem;border-radius:50%;background:#ffd277;box-shadow:0 0 2rem #ffcf7a77}
+.intro-cloud{position:absolute;left:30%;top:45%;width:42%;height:2.3rem;border-radius:3rem;background:#eaf7fa;animation:introCloud 7s ease-in-out infinite alternate}
+.intro-cloud::before,.intro-cloud::after{content:"";position:absolute;background:inherit;border-radius:50%;width:2.5rem;height:2.5rem;left:14%;top:-1.15rem}.intro-cloud::after{left:49%;top:-.6rem;width:1.85rem;height:1.85rem}
+.intro-drop{position:absolute;left:42%;top:72%;width:.3rem;height:.8rem;border-radius:1rem;background:#a5ebff;box-shadow:1.6rem 0 #a5ebff,3.2rem 0 #a5ebff;transform:rotate(15deg);animation:introRain 2.4s ease-in-out infinite}
+@keyframes introCloud{to{translate:12% -.2rem}}@keyframes introRain{50%{translate:-.12rem .36rem;opacity:.65}}
+@media(prefers-reduced-motion:reduce){.intro-cloud,.intro-drop{animation:none}}
+</style></head>
 <body class="home sky-home">
 <a class="skip" href="#main">本文へ移動</a>
 <header class="header"><div class="wrap bar">
@@ -22,14 +36,18 @@
 <div class="sky-backdrop" aria-hidden="true"><svg viewbox="0 0 1100 520" preserveaspectratio="xMidYMid slice"><defs><radialgradient id="sky-glow"><stop stop-color="#43c6b7" stop-opacity=".45"></stop><stop offset="1" stop-color="#43c6b7" stop-opacity="0"></stop></radialgradient></defs><ellipse cx="795" cy="165" rx="360" ry="260" fill="url(#sky-glow)"></ellipse><g fill="none" stroke="#77c8cb" stroke-opacity=".23" stroke-width="1.4"><path d="M-80 360Q250 140 520 365T1180 145"></path><path d="M-80 390Q250 170 520 395T1180 175"></path><path d="M-80 420Q250 200 520 425T1180 205"></path><path d="M-80 450Q250 230 520 455T1180 235"></path></g></svg></div>
 <div class="wrap sky-inner">
 <div class="sky-copy"><p class="sky-tag">WEATHERFLOW JAPAN</p><h1 id="sky-title">次の空を、<br><em>ひと足先に。</em></h1><p>出かける前に、今日の天気とこれからの雨を。ブラウザーならインストールも位置情報の許可も不要です。</p>
-<div class="sky-actions"><a class="button sky-main" href="radar.html">雨雲レーダーを見る <span aria-hidden="true">→</span></a><a class="button sky-alt" href="weather.html#forecast">地域の天気</a></div></div>
-<section class="sky-live" aria-labelledby="sky-live-title">
-<div class="sky-live-head"><h2 id="sky-live-title">今日の天気</h2><span class="sky-chip">気象庁の予報</span></div>
-<form id="sky-city-form" hidden><label for="sky-city">地域</label><select id="sky-city"><option value="200000">長野県 北部</option><option value="130000">東京都 東京地方</option><option value="270000">大阪府</option><option value="016000">北海道 石狩地方</option><option value="400000">福岡県 福岡地方</option></select><button type="submit">更新</button></form>
-<div class="sky-result" id="sky-result" aria-live="polite"><p id="sky-weather">地域の詳しい天気は、予報ページで確認できます。</p><p id="sky-pops"></p><p id="sky-time"></p></div>
-<a class="sky-link" href="weather.html#forecast">週間予報・ほかの地域を見る <span aria-hidden="true">→</span></a>
+<div class="sky-actions"><a class="button sky-main" href="./weather-tools-beta.html">天気ツールを開く <span aria-hidden="true">→</span></a><a class="button sky-alt" href="./pwa/">ホーム画面用PWA</a></div></div>
+<section class="sky-live sky-illustration" aria-labelledby="sky-live-title">
+<div class="sky-live-head"><h2 id="sky-live-title">空の見取り図</h2><span class="sky-chip">紹介ページ</span></div>
+<div class="intro-sky" aria-hidden="true"><span class="intro-orbit"></span><span class="intro-sun"></span><span class="intro-cloud"></span><span class="intro-drop"></span></div>
+<p>予報を探す、雨雲を動かす、よく見る場所を置いておく。使い方に合わせて開くページを選べます。</p>
 </section></div></section>
-<section class="wrap sky-directory" aria-labelledby="sky-directory-title"><p class="label">WEATHER TOOLS</p><h2 id="sky-directory-title">知りたいことから開く</h2>
+<section class="wrap introduction-paths" aria-labelledby="choose-tool"><p class="label">CHOOSE HOW TO USE</p><h2 id="choose-tool">天気を使うページは、ここから。</h2>
+<div class="intro-route-grid">
+<a href="./weather-tools-beta.html"><span>01 ／ WEB TOOLS</span><strong>全国の天気を比べる</strong><p>47都道府県の予報、時間帯別の降水確率、2地域比較を開く。</p></a>
+<a href="./radar.html"><span>02 ／ LIVE RADAR</span><strong>雨雲の時間を動かす</strong><p>観測と予測の切り替え、現在地付近の雨雲レーダーを開く。</p></a>
+<a href="./pwa/"><span>03 ／ WEATHER APP</span><strong>いつもの天気を持ち歩く</strong><p>ホーム画面に追加できる専用ベータ。Plus試験では地区単位の表示を使えます。</p></a>
+</div></section><section class="wrap sky-directory" aria-labelledby="sky-directory-title"><p class="label">WEATHER TOOLS</p><h2 id="sky-directory-title">知りたいことから開く</h2>
 <nav class="sky-tools" aria-label="天気の機能"><a href="radar.html"><span>01 / RADAR</span><b>雨はいつ来る？</b>雨雲の観測・予測</a><a href="weather.html#commute"><span>02 / ROUTINE</span><b>通学・帰宅の雨</b>出発地と到着地をチェック</a><a href="weather.html#weather-observations"><span>03 / OBSERVE</span><b>いまの観測と警報</b>アメダス・気象警報</a><a href="weather.html#weather-compare"><span>04 / COMPARE</span><b>街の天気を比べる</b>よく行く街の予報</a><a href="weather.html#wx-outdoor"><span>05 / OUTDOOR</span><b>外での活動</b>雨・風・冬の天気</a><a href="plus.html#plans"><span>06 / PLANS</span><b>無料・Plus・Pro</b>利用できる機能と開発候補</a></nav>
 </section>
 <section class="wrap tools-section" id="features">
@@ -53,15 +71,7 @@
 <section class="plain-answer"><h3>初めて開くときは？</h3><p>「はじめに」で注意を確認し、端末の位置情報を利用するか「設定」で地域を選びます。<a href="guide.html">画面ごとの使い方</a>をご覧ください。</p></section>
 <section class="plain-answer"><h3>通知だけで、積雪や凍結の判断はできますか？</h3><p>通知は目安です。実機での移動時の切り替えと通知は未検証です。避難や道路の安全判断には、気象庁の警報や道路管理者の情報をご確認ください。</p></section>
 </section>
-<section class="wrap info-wrap forecast-wrap" aria-label="ブラウザー版"><div class="info-panel" id="info-weather" hidden><h2>ブラウザーで天気を見る</h2><div class="info-content"><section class="browser-weather" aria-label="地域の天気予報">
-<div class="wx-select"><label>都道府県・予報区<select id="office"><option value="200000">長野県</option></select></label><label>地域<select id="area" disabled><option>読込中</option></select></label><button class="button outline" id="wx-refresh" type="button">予報を更新</button></div>
-<p class="wx-source" id="wx-status" role="status">気象庁の予報を読み込んでいます。</p>
-<noscript><p>予報を表示するには JavaScript を有効にしてください。</p></noscript>
-<div class="wx-days" id="wx-days"></div>
-<div class="wx-rain" id="wx-rain" hidden><h2>時間帯別の降水確率</h2><ul id="wx-pops"></ul></div>
-<div id="wx-temps" class="wx-rain" hidden><h2>地点別の予想気温</h2><label for="wx-point">気温の発表地点</label> <select id="wx-point"></select><p class="wx-source">選んだ地域の全体ではなく、表示地点の予報です。</p><ul id="wx-temps-list"></ul></div>
-<p class="wx-notes">出典：<span id="wx-official">気象庁の天気予報</span>。時刻は日本時間。現在地の自動切り替え、通知、ウィジェットは Android 版で利用できます。</p>
-</section></div></div></section><section class="wrap site-info" id="site-info" aria-labelledby="site-info-heading">
+<section class="wrap site-info" id="site-info" aria-labelledby="site-info-heading">
 <header><p class="label">WEATHERFLOW JAPAN</p><h2 id="site-info-heading">運営情報</h2><p>お知らせ、更新内容、ご利用にあたっての規約と出典です。</p></header>
 <div class="site-info-grid">
 <nav class="site-info-card" aria-label="お知らせ・更新"><h3>お知らせ・更新</h3>
