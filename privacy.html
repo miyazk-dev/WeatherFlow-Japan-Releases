@@ -9,11 +9,11 @@
 
 <section id="android-data"><h2>1. Android版で扱う情報</h2>
 <dl><dt><strong>現在地</strong></dt><dd>「現在地を使う」を選び端末の位置情報権限を許可した場合に、アプリが画面に表示されている間に、Androidの位置情報機能から取得します。端末の設定・許可内容に応じて、おおよその位置やGPS等を利用します。取得は、現在地に合う予報地域・観測点の選択、地図上の表示、通知・ウィジェット用の地点設定に使います。権限は任意で、許可しない場合も設定から地域を固定できます。</dd>
-<dt><strong>端末に残す情報</strong></dt><dd>取得地点はふだんの表示に用い、端末内には直近の地点を緯度・経度それぞれ0.01度単位に丸めて取得時刻とともに保存します。位置の移動履歴は作りません。固定地域、「家・学校」等で選んだ予報地域、表示設定、通知条件・通知の重複防止用情報、ウィジェットの設定、直近の予報などのキャッシュも端末内に保存します。1.1.7の更新確認だけでアプリ内にAPKは保存されません。公式サイトからダウンロードしたAPKはブラウザーのダウンロード領域に残る場合があります。</dd>
+<dt><strong>端末に残す情報</strong></dt><dd>取得地点はふだんの表示に用い、端末内には直近の地点を緯度・経度それぞれ0.01度単位に丸めて取得時刻とともに保存します。位置の移動履歴は作りません。固定地域、「家・学校」等で選んだ予報地域、表示設定、通知条件・通知の重複防止用情報、ウィジェットの設定、直近の予報などのキャッシュも端末内に保存します。更新確認だけでアプリ内にAPKは保存されません。公式サイトからダウンロードしたAPKはブラウザーのダウンロード領域に残る場合があります。</dd>
 <dt><strong>バックグラウンドでの処理</strong></dt><dd>アプリの画面を離れた後は、新しい現在地の取得を行いません。通知やウィジェットのために、端末内にある直近の地点、固定地域または選択した予報地域を使って、バックグラウンドで気象データを更新する場合があります。通知は取得したデータから端末内で判定して表示し、プッシュ通知のためのアカウント登録はありません。</dd></dl>
 <p>緯度・経度を予報地域、観測点、地図の区画番号に変換する処理は端末内で行います。緯度・経度そのものを運営者や配信先に送信せず、運営者のサーバーに位置情報・設定・予報履歴を保存しません。ただし、配信先に伝わる区画番号等から、閲覧している地域を推測できる場合があります。</p></section>
 <section id="update-data"><h2>2. アプリの更新確認・お知らせ</h2>
-<p>正式版は起動中・画面表示中に、GitHub Pagesで配信している更新情報を読み込みます。入手した最新版・最低対応版の番号と、インストール済みの版番号との比較はアプリ内で行います。自動確認だけではAPKのダウンロードやインストールは行いません。1.1.7の更新案内は利用者が選択すると公式サイトへ移動します。版番号は端末内で比較し、ダウンロードとAndroidのインストール確認は利用者が操作します。以前の版では、同意後の取得手順が異なる場合があります。</p>
+<p>正式版は起動中・画面表示中に、GitHub Pagesで配信している更新情報を読み込みます。入手した最新版・最低対応版の番号と、インストール済みの版番号との比較はアプリ内で行います。自動確認だけではAPKのダウンロードやインストールは行いません。現在の正式版の更新案内は利用者が選択すると公式サイトへ移動します。版番号は端末内で比較し、ダウンロードとAndroidのインストール確認は利用者が操作します。以前の版では、同意後の取得手順が異なる場合があります。</p>
 <p>アプリのお知らせの表示にも、同じ配信先の公開データを利用します。更新とお知らせのリクエストには、GPS座標、固定地域、自宅・学校の設定や通知条件を付けません。IPアドレス、要求したファイルなどの通常の通信情報は配信先に伝わります。</p></section>
 <section id="web-data"><h2>3. 紹介サイト・ブラウザー版で扱う情報</h2>
 <ul><li><strong>端末の対応判定：</strong>端末に合わせて案内を表示するページでは、ブラウザーが提供するOSなどの情報を端末側で使う場合があります。判定結果をプロフィールとして運営者に送信・保存する処理はありません。サイトへの通常のアクセスでは利用環境に関するHTTP情報が配信先に伝わり得ます。</li>
@@ -40,5 +40,5 @@
 <div class="wx-rain" id="wx-rain" hidden><h2>時間帯別の降水確率</h2><ul id="wx-pops"></ul></div>
 <div id="wx-temps" class="wx-rain" hidden><h2>地点別の予想気温</h2><label for="wx-point">気温の発表地点</label> <select id="wx-point"></select><p class="wx-source">選んだ地域の全体ではなく、表示地点の予報です。</p><ul id="wx-temps-list"></ul></div>
 <p class="wx-notes">出典：<span id="wx-official">気象庁の天気予報</span>。時刻は日本時間。雨雲レーダーはブラウザー版でも利用できます。通知やウィジェットはAndroid版の機能です。</p>
-</section></div></div></section></main><footer><p class="wrap wf-release-status">Webベータ公開中 · Android正式版 1.1.7</p><div class="wrap foot"><div><a class="brand" href="./#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="sources.html">気象庁</a> ／ アプリ地図：<a href="sources.html">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="guide.html">使い方</a><a href="releases.html">リリース情報</a><a href="about.html">開発の思い</a><a href="notices.html">運営からのお知らせ</a><a href="history.html">変更履歴</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="sources.html">著作権・ライセンス</a></nav></div></footer>
+</section></div></div></section></main><footer><p class="wrap wf-release-status">Webベータ公開中 · Android正式版 1.1.9</p><div class="wrap foot"><div><a class="brand" href="./#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="sources.html">気象庁</a> ／ アプリ地図：<a href="sources.html">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="guide.html">使い方</a><a href="releases.html">リリース情報</a><a href="about.html">開発の思い</a><a href="notices.html">運営からのお知らせ</a><a href="history.html">変更履歴</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="sources.html">著作権・ライセンス</a></nav></div></footer>
 </body></html>
