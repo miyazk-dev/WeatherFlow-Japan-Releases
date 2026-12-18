@@ -1,0 +1,46 @@
+/* Scope the instrument finish to the radar so article and site navigation colors stay intact. */
+.wf-observatory {
+ --obs-paper:#fff7e3;--obs-inner:#f5ebd2;--obs-ink:#30241c;--obs-muted:#644535;
+ --obs-rim:#a7815c;--obs-board:#eae0c8;--obs-teal:#174d45;--obs-lamp:#fbc568;
+ color:var(--obs-ink);
+}
+.wf-observatory.r-dashboard,.wf-observatory.card {
+ background:var(--obs-paper);color:var(--obs-ink);border:1px solid var(--obs-rim);
+ border-radius:clamp(20px,4vw,38px);box-shadow:0 3px 0 #60442c32,0 14px 28px #3c291f19;
+}
+.wf-tuner {background:var(--obs-inner);color:var(--obs-ink);border:1px solid var(--obs-rim);border-radius:21px;padding:clamp(10px,2.4vw,16px);margin:0 0 12px;min-width:0}
+.wf-tuner .wf-tuner-heading {display:flex;align-items:center;gap:9px;font-size:1rem;line-height:1.45;margin:0 0 4px;color:var(--obs-ink);font-weight:800}
+.wf-tuner-heading::before{content:"";width:14px;height:14px;flex:none;border-radius:50%;border:2px solid var(--obs-ink);background:var(--obs-lamp);box-shadow:inset 0 0 0 2px #fff5cb}
+.wf-tuner .wf-tuner-copy {margin:0 0 8px;color:var(--obs-muted);font-size:.875rem}
+.wf-tuner-list {display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:0}
+.wf-tuner-list:empty {display:none}
+.wf-tuner-list:not(:empty)+.wf-tuner-empty {display:none}
+.wf-tuner .wf-tuner-empty {color:var(--obs-muted);font-size:.875rem;margin:4px 0}
+.wf-tuner .wf-tuner-button {display:inline-flex;flex:0 1 auto;max-width:100%;align-items:center;gap:.45em;background:var(--obs-paper);color:var(--obs-ink);border:1px solid var(--obs-rim);border-radius:999px;padding:6px 12px;min-height:44px;min-width:44px;text-align:start;white-space:normal;overflow-wrap:anywhere;line-height:1.4;font:inherit;font-weight:750;cursor:pointer}
+.wf-tuner .wf-tuner-button::before {content:"";width:9px;height:9px;flex:none;border-radius:50%;border:1px solid currentColor}
+.wf-tuner .wf-tuner-button[aria-pressed=true] {background:var(--obs-teal);color:#fffaf0;border-color:var(--obs-teal)}
+.wf-tuner .wf-tuner-button[aria-pressed=true]::before {background:var(--obs-lamp)}
+.wf-tuner .wf-tuner-button:hover:not([aria-pressed=true]) {background:var(--obs-board);color:var(--obs-ink)}
+.wf-tuner :focus-visible,.wf-observatory .wf-map-actions button:focus-visible {outline:3px solid #ad4d17;outline-offset:2px}
+.wf-observatory .r-map-frame {border:1px solid var(--obs-rim);border-radius:clamp(14px,3vw,28px);overflow:hidden}
+.wf-observatory .wf-map-actions,.wf-observatory #r-stamp {background:#293d35;color:#fff7e3}
+.wf-observatory .wf-map-actions > button {color:#2e261c;background:#fff5da;border-color:#b89465}
+.wf-observatory .wf-map-actions > button[aria-disabled=true] {color:#564534;background:#eadfc6}
+.wf-observatory .r-legend,.wf-observatory .r-geo-status,.wf-observatory .r-rain-state,.wf-observatory .wx-source,.wf-observatory label,.wf-observatory summary,.wf-observatory .note,.wf-observatory #r-status,.wf-observatory h2 {color:var(--obs-ink)}
+.wf-observatory .r-rain-state {background:var(--obs-inner)}
+.wf-observatory :is(.r-position,.r-timeline,.r-time-travel,.r-extra) .button,.wf-observatory .controls>button {border-radius:999px;color:var(--obs-ink);background:var(--obs-inner);border:1px solid var(--obs-rim);min-height:44px;white-space:normal}
+.wf-observatory :is(.r-position,.r-timeline,.r-time-travel,.r-extra) .button:hover,.wf-observatory .controls>button:hover {background:var(--obs-board);color:var(--obs-ink)}
+.wf-observatory select {max-width:100%}
+.wf-observatory input[type=range]{accent-color:var(--obs-teal)}
+@media(prefers-color-scheme:dark) {
+ :root:not([data-theme=light]) .wf-observatory {
+ --obs-paper:#29231d;--obs-inner:#392d22;--obs-ink:#fff2d9;--obs-muted:#ead4b2;--obs-rim:#b89972;--obs-board:#4b3929;--obs-teal:#205148;
+ }
+}
+:root[data-theme=dark] .wf-observatory {--obs-paper:#29231d;--obs-inner:#392d22;--obs-ink:#fff2d9;--obs-muted:#ead4b2;--obs-rim:#b89972;--obs-board:#4b3929;--obs-teal:#205148}
+.wf-tuner .wf-tuner-save {margin:9px 0 4px;align-items:end}
+.wf-tuner .wf-tuner-save select {min-height:44px}
+.wf-tuner .wf-tuner-save .button {min-height:44px;border-radius:999px;color:#fffaf0;background:#174d45;border:1px solid #174d45;white-space:normal}
+.wf-tuner .wf-tuner-save .button:hover:not(:disabled) {background:#0d3d36;color:#fffaf0}
+.wf-tuner .wf-tuner-save .button:disabled {opacity:1;color:var(--obs-muted);background:var(--obs-board);border-color:var(--obs-rim)}
+.wf-tuner .wf-tuner-save + .wf-tuner-copy {margin-bottom:0}
