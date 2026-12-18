@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102737">
+<title>WeatherFlow Japan | 天気アプリ</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./app.css"><script type="module" src="./app.js"></script></head>
+<body><a class="skip" href="#main">本文へ</a>
+<header><div class="wrap header"><a class="brand" href="./">WeatherFlow Japan</a><span>ウェブアプリ</span></div></header>
+<main id="main" class="wrap">
+  <section class="hero"><p class="eyebrow">WEATHERFLOW / WEB APP</p><h1>出かける前に、天気を。</h1><p>気象庁の地域予報を表示します。位置情報の許可は不要です。</p><p id="install-guide" class="note">ホーム画面に追加すると、次からこの天気画面を開けます。</p><button type="button" id="install" hidden>ホーム画面に追加</button></section>
+  <section class="card" aria-labelledby="weather-title"><h2 id="weather-title">地域の天気</h2>
+  <form id="weather-form" class="controls"><label for="region">予報区</label><select id="region" name="region"></select><button type="submit">天気を更新</button></form>
+  <p id="weather-status" class="note" role="status">最初の天気を確認します。</p><div id="weather-results"></div><noscript><p>天気の取得にはJavaScriptが必要です。規約・プライバシーポリシーはそのまま読めます。</p></noscript></section>
+  <section class="card" aria-labelledby="plus-title"><p class="eyebrow">PLUS PREVIEW / 無料試験中</p><h2 id="plus-title">Plus 試験機能</h2><p>「家と学校など2つの地域を比較」と「傘メモ」を試せます。登録・課金はなく、いつでも解除できます。</p>
+    <label class="switch"><input type="checkbox" id="plus"> Plus試験機能に参加する</label>
+    <div id="plus-panel" hidden><form id="compare-form" class="controls"><label for="compare-region">比べる予報区</label><select id="compare-region" name="compare"></select><button type="submit">2地点を見る</button></form><p class="note" id="plus-status" role="status"></p><div id="compare-results" class="comparison"></div></div>
+  </section>
+</main>
+<footer class="wrap"><p>気象庁データを利用する非公式の天気ツールです。避難・安全判断には自治体や気象庁の情報を確認してください。</p><nav aria-label="天気アプリの情報"><a href="./terms.html">利用規約</a><a href="./privacy.html">プライバシーポリシー</a><a href="../">紹介サイト</a></nav></footer>
+</body></html>
