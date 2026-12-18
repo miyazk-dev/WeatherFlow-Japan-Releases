@@ -1,0 +1,5 @@
+/* The release list is light; the comparison panel is intentionally dark. */
+.wf-breeze .release-older a,
+.wf-breeze .release-older a:visited {color:#184c5b;text-decoration:underline;text-underline-offset:.2em}
+.wf-breeze .release-older a:hover {color:#073b48}
+.wf-breeze .wf-compare .label {color:#c8f2e7}
