@@ -1,0 +1,11 @@
+body.pwa-atlas>header .header{min-height:44px}
+body.pwa-atlas main section.hero{padding:clamp(12px,2.3vw,20px);border-inline-start:5px solid #669b94}
+body.pwa-atlas main .hero h1{font-size:clamp(1.65rem,5vw,2.6rem);margin:.08em 0 .27em}
+body.pwa-atlas main .hero .quick{margin-bottom:0}
+body.pwa-atlas main .hero .quick a{min-height:44px}
+body.pwa-atlas main>section.card>h2{border-inline-start:3px solid #669b94;padding-inline-start:9px}
+body.pwa-atlas-doc .pwa-doc-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+body.pwa-atlas-doc .pwa-doc-nav a{display:inline-flex;min-height:44px;align-items:center}
+body.pwa-atlas-doc .card{max-width:48rem;width:100%;margin:auto}
+body.pwa-atlas-doc .card h2{margin-top:1em;border-bottom:1px solid var(--line);padding-bottom:.35em}
+body.pwa-atlas-doc .card p{line-height:1.78}
