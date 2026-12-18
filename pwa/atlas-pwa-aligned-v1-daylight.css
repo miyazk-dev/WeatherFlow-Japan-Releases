@@ -1,0 +1,36 @@
+body.pwa-atlas>header .header{min-height:44px}
+body.pwa-atlas main section.hero{padding:clamp(12px,2.3vw,20px);border-inline-start:5px solid #669b94}
+body.pwa-atlas main .hero h1{font-size:clamp(1.65rem,5vw,2.6rem);margin:.08em 0 .27em}
+body.pwa-atlas main .hero .quick{margin-bottom:0}
+body.pwa-atlas main .hero .quick a{min-height:44px}
+body.pwa-atlas main>section.card>h2{border-inline-start:3px solid #669b94;padding-inline-start:9px}
+body.pwa-atlas-doc .pwa-doc-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+body.pwa-atlas-doc .pwa-doc-nav a{display:inline-flex;min-height:44px;align-items:center}
+body.pwa-atlas-doc .card{max-width:48rem;width:100%;margin:auto}
+body.pwa-atlas-doc .card h2{margin-top:1em;border-bottom:1px solid var(--line);padding-bottom:.35em}
+body.pwa-atlas-doc .card p{line-height:1.78}
+
+body.pwa-atlas>header{background:#10294c;color:#f5f8ff;padding-block:6px}
+body.pwa-atlas>header .brand{color:#f5f8ff;text-decoration:none}
+.atlas-app-badge{border:1px solid #92aaca;border-radius:999px;padding:2px 7px}
+body.pwa-atlas .quick.pwa-atlas-nav{
+ width:min(60rem,calc(100% - 24px));margin:8px auto 0;padding:3px;
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;
+ background:#ecf3ff;border:1px solid #a3bad9;border-radius:18px
+}
+body.pwa-atlas .pwa-atlas-nav a{
+ min-width:0;min-height:44px;padding:5px 2px;justify-content:center;
+ font-size:clamp(.76rem,3.1vw,.94rem);font-weight:720;text-decoration:none;white-space:nowrap;
+ color:#163f7e;background:#f8fbff;border:1px solid #9fb8d9;border-radius:14px
+}
+body.pwa-atlas .pwa-atlas-nav a:is(:hover,:focus-visible){color:#10336d;background:#ddeaff}
+body.pwa-atlas main .hero{border-radius:23px}
+body.pwa-atlas main>section.card{border-radius:22px}
+body.pwa-atlas-doc{background:#edf3ff;color:#142d52}
+body.pwa-atlas-doc .card{background:#f8fbff;color:#142d52;border:1px solid #a9bfdd;border-radius:22px}
+body.pwa-atlas-doc a{color:#184994}
+body.pwa-atlas-doc .pwa-doc-nav a{padding-inline:1px}
+body.pwa-atlas-doc main article h1{font-size:clamp(1.5rem,5vw,2.45rem);line-height:1.23;overflow-wrap:anywhere}
+
+:root[data-theme=dark] body.pwa-atlas .quick.pwa-atlas-nav{background:#152c4d;border-color:#7798c4}
+:root[data-theme=dark] body.pwa-atlas .pwa-atlas-nav a{background:#243e64;color:#f1f7ff;border-color:#7798c4}
