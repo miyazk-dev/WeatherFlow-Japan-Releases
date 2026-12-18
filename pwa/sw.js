@@ -1,14 +1,15 @@
 const scope = new URL(self.registration.scope);
 const prefix = 'wf-weather-only:' + scope.pathname + ':';
-const cacheName = prefix + 'v2';
-const source = ['./', './index.html', './app.css', './app.js', './forecast.js', './regions.js', './radar.js', './offices.json', './manifest.webmanifest',
+const cacheName = prefix + 'v3';
+const source = ['./', './index.html', './app-v3.css', './app-v3.js', './forecast-v3.js', './regions-v3.js',
+  './radar-v3.js', './offices-v3.json', './municipalities-v3.json', './manifest.webmanifest',
   './terms.html', './privacy.html', './icon-192.png', './icon-512.png'];
 const paths = new Map(source.map(item => {
   const u = new URL(item, scope);
   return [u.pathname, u.href];
 }));
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(source)));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(source)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(names => Promise.all(
