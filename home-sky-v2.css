@@ -1,0 +1,15 @@
+body.home.wx-bulletin{color:#132c50;background:#edf3fc}
+body.home.wx-bulletin>.header{background:#10294c;color:#f5f8ff}
+body.home.wx-bulletin .wx-sheet{--ink:#132c50;--muted:#3a5373;--line:#98afce;--paper:#f7faff;--sky:#dae9ff;--link:#194fa8;--solid:#1749ad;--on:#fff}
+body.home.wx-bulletin .wx-mast{border-color:#9eb8da;border-radius:clamp(18px,4vw,32px);overflow:hidden}
+body.home.wx-bulletin .wx-figure{background:linear-gradient(155deg,#193d78,#2561a6 58%,#73addb)}
+body.home.wx-bulletin .wx-figure svg{filter:hue-rotate(18deg)}
+body.home.wx-bulletin .wx-chart-label{color:#f3f8ff;background:#142d52;border-radius:999px}
+body.home.wx-bulletin .wx-package{border-left-color:#407ed0;border-radius:22px}
+body.home.wx-bulletin .wx-sheet .wx-primary{border-radius:999px;min-width:0;font-weight:760}
+body.home.wx-bulletin .wx-sheet .wx-primary:hover{background:#103b91;color:#fff}
+@media(prefers-color-scheme:dark){
+ body.home.wx-bulletin{color:#f2f7ff;background:#0c182c}
+ body.home.wx-bulletin .wx-sheet{--ink:#f2f7ff;--muted:#c4d6ef;--line:#7893ba;--paper:#152840;--sky:#162f53;--link:#b4cbff;--solid:#b4cbff;--on:#112744}
+ body.home.wx-bulletin .wx-sheet .wx-primary:hover{background:#d2e1ff;color:#112744}
+}
