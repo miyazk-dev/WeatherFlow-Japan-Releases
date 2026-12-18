@@ -1,0 +1,56 @@
+/* Daylight surfaces stay light even when the operating system is in dark mode. */
+:root{color-scheme:only light}
+body.wf-atlas[data-atlas],body.home.wx-bulletin,body[data-atlas=radar],body.pwa-atlas,body.pwa-atlas-doc{
+ --paper-day:#f3f8ff;--card-day:#fff;--wash-day:#e8f2ff;--ink-day:#142e52;
+ --muted-day:#3b5676;--blue-day:#154a9e;--edge-day:#9bb8db;
+ background:var(--paper-day);color:var(--ink-day);
+ --wf-page:var(--paper-day);--wf-paper:var(--card-day);--wf-deep:var(--wash-day);
+ --atlas-ink:var(--ink-day);--atlas-sub:var(--muted-day);--atlas-link:var(--blue-day);
+ --atlas-paper:var(--card-day);--atlas-tint:var(--wash-day);--atlas-line:var(--edge-day);
+}
+body.wf-atlas.wx-tools{--bg:var(--paper-day);--card:var(--card-day);--ink:var(--ink-day);--muted:var(--muted-day);--line:var(--edge-day);--hint:var(--wash-day);--btn:var(--blue-day);--on:#fff}
+body.wf-atlas[data-atlas]>header.header,body.wf-atlas .atlas-board-bar,body.pwa-atlas>header{
+ background:var(--wash-day);color:var(--ink-day);border-bottom:1px solid var(--edge-day)
+}
+body.wf-atlas .header .brand,body.wf-atlas .header .brand strong,body.pwa-atlas>header .brand{
+ color:var(--ink-day)
+}
+body.wf-atlas .header .menu summary{background:#fff;color:var(--blue-day);border:1px solid var(--edge-day)}
+body.wf-atlas .header .hamb i{background:var(--blue-day)}
+.wf-atlas > footer,body.pwa-atlas>footer{background:var(--wash-day);color:var(--ink-day);border-color:var(--edge-day)}
+.wf-atlas > footer a,body.pwa-atlas>footer a{color:var(--blue-day)}
+body.home.wx-bulletin .wx-figure{background:linear-gradient(150deg,#eef7ff 0%,#cee6ff 100%)}
+body.home.wx-bulletin .wx-figure svg{filter:none}
+body.home.wx-bulletin .wx-chart-label{background:#fff;color:var(--ink-day);border:1px solid var(--edge-day)}
+body.home.wx-bulletin .wx-figure .wx-isobars{stroke:#467ab9}
+body.home.wx-bulletin .wx-figure .wx-rainmark{stroke:#2467b1}
+body.home.wx-bulletin .wx-figure path[fill="#e2f3f1"]{fill:#fff;stroke:#7a9fca;stroke-width:2}
+.wf-atlas :is(.release-panel,.plus-card,.plus-answers,.wf-compare){
+ background:#fff;color:var(--ink-day);border-color:var(--edge-day)
+}
+.wf-atlas :is(.release-panel,.plus-card,.plus-answers,.wf-compare) :is(h2,h3,p,li,summary,label){color:var(--ink-day)}
+.wf-atlas :is(.release-panel,.plus-answers,.wf-compare) a{color:var(--blue-day)}
+.wf-atlas :is(.plus-card-highlight,.plus-card-pro){background:#edf5ff;border-color:var(--edge-day)}
+.wf-atlas .plus-card .plus-kicker{color:var(--blue-day)}
+.wf-atlas :is(.wf-compare-results article,.wf-compare-controls select){background:#edf5ff;color:var(--ink-day);border-color:var(--edge-day)}
+.wf-atlas .wf-compare-results :is(time,small){color:var(--muted-day)}
+.wf-atlas .wf-compare :is(select,button,a):focus-visible{outline-color:var(--blue-day)}
+.wf-atlas .release-panel details{border-color:#bdcde3}
+#live-radar .wf-sky .r-map-frame,.wf-sky .sky-stage>[data-map-view]{background:#e8f2ff;border:1px solid #a9c4e4}
+#live-radar .wf-sky #r-map:empty{background:linear-gradient(135deg,#daeafd,#edf5ff)}
+#live-radar .wf-sky #r-stamp,body.pwa-atlas .wf-sky .sky-stage #radar-status:not(:empty){
+ background:#e8f2ff;color:var(--ink-day);border:0
+}
+body .wf-sky .wf-map-actions{background:#e8f2ff;color:var(--ink-day);border-top:1px solid #a9c4e4}
+body .wf-sky .wf-map-actions :is(small,output){color:var(--ink-day)}
+body .wf-sky .wf-map-actions>button{background:#fff;color:var(--blue-day)}
+body .wf-sky .wf-map-actions>button[aria-disabled=true]{background:#edf5ff;color:#476484}
+body .wf-sky .wf-map-actions>button[aria-pressed=true]{background:#1749a6;color:#fff}
+#live-radar .wf-sky .r-step .button:disabled{background:#edf5ff;color:#476484}
+body.pwa-atlas{--page:var(--paper-day);--card:var(--card-day);--ink:var(--ink-day);--sub:var(--muted-day);--line:var(--edge-day);--link:var(--blue-day);--cta:#1a4caa;--on-cta:#fff}
+:root[data-theme=contrast] body.pwa-atlas{
+ --ink-day:#091e38;--muted-day:#162e50;--blue-day:#103d91;--edge-day:#5276a4;
+}
+:root[data-theme=contrast] body.pwa-atlas .wf-sky{--sky-ink:#091e38;--sky-muted:#162e50;--sky-line:#5276a4;--sky-brand:#113d90}
+@media(forced-colors:active){.wf-atlas .wx-figure svg{forced-color-adjust:auto}}
+.wf-atlas .wf-compare .label{color:#184b91}
