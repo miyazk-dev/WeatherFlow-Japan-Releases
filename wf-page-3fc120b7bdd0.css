@@ -1,0 +1,114 @@
+/* site-version.css */
+.wf-release-status{display:flex;flex-wrap:wrap;gap:.4rem .65rem;color:inherit;font-size:.875rem;padding-block:.9rem;margin-block:0}.wf-release-status a{color:inherit;text-decoration:underline}.wf-site-update{background:#eef4fc;color:#192943;border:1px solid #8799b3;border-radius:.55rem;padding:.75rem 1rem;margin-block:.65rem}.wf-site-update[hidden]{display:none}.wf-site-update button{font:inherit;font-weight:bold;padding:.3rem .75rem;background:#163765;color:#fff;border:1px solid currentColor;border-radius:.4rem;margin-inline-start:.5rem;cursor:pointer}.wf-site-update button:focus-visible{outline:2px solid #163765;outline-offset:3px}
+
+/* Shared reading layout for guides, updates, sources and policies. */
+main .document { font-size:1rem; line-height:1.75; overflow-wrap:anywhere; }
+main .document h2, main .document h3 { line-height:1.35; text-wrap:pretty; }
+main .document li + li { margin-block-start:.38em; }
+main .document a:not(.button) { text-underline-offset:.16em; }
+main .document nav { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .5rem; }
+main .document nav a { display:inline-flex; align-items:center; min-height:40px; }
+@media(max-width:560px) {
+  main .document :is(ol,ul) { padding-inline-start:1.42em; }
+  .wf-release-status { gap:.35rem .5rem; }
+  .wf-site-update button { margin:.45rem 0 0; display:block; }
+}
+
+/* site-breeze-v2-daylight.css */
+/* WeatherFlow: publication pages and the standalone web tools. */
+body.wf-breeze{
+  --wf-deep:#173b43;--wf-ink:#183a42;--wf-sub:#425e65;--wf-paper:#fbfdfb;--wf-page:#f0f7f5;
+  --wf-line:#c4d8d5;--wf-mint:#e7f4f0;--wf-link:#07584e;--wf-radius:17px;
+  --wf-focus:#9b561f;--wf-shadow:0 5px 19px #284c4d0c;
+  font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;
+}
+body.wf-breeze:not(.wx-tools){background:var(--wf-page);color:var(--wf-ink);--ink:var(--wf-ink);--muted:var(--wf-sub);--line:var(--wf-line);--accent:var(--wf-link)}
+.wf-breeze .header{background:var(--wf-deep);border-color:#729397}
+.wf-breeze .header .bar{min-height:62px}
+.wf-breeze .header .brand,.wf-breeze .header .brand strong{color:#f5fcfa}
+.wf-breeze .header .brand img{border-radius:11px}
+.wf-breeze .header .menu summary{color:#f7fcfa;background:#254b53;border:1px solid #7ba19f;border-radius:13px}
+.wf-breeze .hamb i{background:#e1f4ee}
+.wf-breeze .menu nav{border-radius:17px;background:var(--wf-paper);color:var(--wf-ink);border-color:var(--wf-line);box-shadow:0 10px 26px #16333524}
+.wf-breeze .menu nav a{color:var(--wf-ink);border-radius:10px}
+.wf-breeze .menu nav a:is(:hover,:focus-visible,[aria-current=page]){background:#e1f2ed;color:#123d37}
+.wf-breeze :is(a,button,summary,select,input):focus-visible{outline:3px solid var(--wf-focus);outline-offset:3px}
+.wf-breeze .inner-hero{background:radial-gradient(ellipse at 85% 35%,#cbe9e5 0%,transparent 63%),#e3f3ee;color:#193e45;border-bottom:1px solid #c1dbd6;padding:clamp(17px,2.8vw,30px) 0}
+.wf-breeze .inner-hero :is(.label,.lead){color:#355e64}
+.wf-breeze .inner-hero h1{font-size:clamp(1.65rem,4.9vw,3.05rem);margin:.12em 0 .2em;font-weight:780;letter-spacing:-.033em;line-height:1.2}
+.wf-breeze .document{padding:20px 0 30px}
+.wf-breeze .document section{padding:12px 0;border-bottom-color:var(--wf-line)}
+.wf-breeze .document h2{font-weight:750;line-height:1.42}
+.wf-breeze .document p{line-height:1.8}
+.wf-breeze > footer{background:#e5f1ed;color:var(--wf-ink);border-color:var(--wf-line);padding-block:16px}
+.wf-breeze > footer a{color:var(--wf-link)}
+.wf-breeze .install{border-radius:var(--wf-radius);border-color:var(--wf-line);background:#edf6f2;margin-top:20px;padding:clamp(14px,2.4vw,26px);gap:12px}
+.wf-breeze .info-wrap,.wf-breeze .document-links{padding-block:15px 20px}
+.wf-breeze :is(.release-card,.release-panel,.site-info-card,.plus-card,.plain-answer,.wf-data-card,.faq details,.wf-week){border-radius:var(--wf-radius)}
+.wf-breeze :is(.release-card,.release-panel,.site-info-card,.wf-data-card){box-shadow:var(--wf-shadow)}
+.wf-breeze button,.wf-breeze .button{border-radius:12px}
+.wf-breeze .primary{background:#0c594f;color:#fff}
+.wf-breeze .primary:hover{background:#174743;color:#fff}
+.wf-breeze .outline{background:#fafffc;border-color:#9fbbb7;color:#1b4545}
+.wf-breeze .outline:hover{background:#e6f4ef;color:#1b4545}
+.wf-breeze :is(.browser-weather,.r-controls) select{border-radius:12px}
+.wf-breeze #live-radar{padding-block:17px 24px}
+.wf-breeze #r-map{border-radius:18px}
+.wf-breeze .r-legend-colors{border-radius:4px}
+.wf-breeze .wx-mast{border-radius:20px;overflow:hidden;box-shadow:var(--wf-shadow)}
+.wf-breeze .wx-package{border-radius:17px}
+.wf-breeze .wx-rows{border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.wf-breeze .wx-rows a:focus-visible{outline-offset:-4px}
+.wf-breeze .wx-sheet .wx-primary{border-radius:12px}
+.wf-breeze.wx-tools{--bg:#edf6f2;--card:#fcfffc;--ink:#183a42;--muted:#425e65;--line:#bdd4cf;--btn:#0b5d52;--on:#fff;--hint:#e2f2ed;--ring:#9b561f}
+.wx-tools>header{margin-block:12px 0;background:var(--hint);border:1px solid var(--line);border-radius:18px;padding:15px clamp(12px,3vw,24px)}
+.wx-tools>main{padding-top:10px}
+.wx-tools :is(.card,button,select,input){border-radius:13px}
+.wx-tools h1{letter-spacing:-.03em;line-height:1.25}
+@media(max-width:760px){.wf-breeze .wrap{width:calc(100% - 28px)}.wf-breeze .header .bar{gap:6px;min-height:55px}.wf-breeze .brand{gap:7px;font-size:.99rem}.wf-breeze .brand img{width:34px;height:34px}.wf-breeze .menu summary{gap:6px;min-height:44px;padding-inline:9px}.wf-breeze .wx-sheet{padding-top:10px}.wf-breeze.wx-tools>header{margin:9px 10px 0}.wf-breeze .inner-hero .wrap{padding-block:0}}
+
+@media(forced-colors:active){.wf-breeze .wx-figure{forced-color-adjust:none}.wf-breeze .menu nav a[aria-current=page]{outline:1px solid}}
+
+/* Reflow controls before a Japanese label gets compressed to one character. */
+.wf-breeze :is(h1,h2,h3,h4,summary,button,select,label,a){writing-mode:horizontal-tb;word-break:normal;overflow-wrap:break-word}
+.wf-breeze :is(.bar,.brand,main,section,article,.actions,.menu,.wx-more,.wx-download,.r-controls,.r-map-frame){min-inline-size:0}
+.wf-breeze :is(.button,button,summary,select){max-inline-size:100%}
+.wf-breeze a[download]{white-space:normal;text-wrap:balance}
+.wf-breeze :is(pre,.wide-table,.table-scroll){max-inline-size:100%;overflow-x:auto}
+@media(max-width:570px){
+ .wf-breeze .header .bar{width:calc(100% - 22px)}
+ .wf-breeze .header .brand{flex:1 1 auto;font-size:clamp(.9rem,3.9vw,1.05rem);gap:6px}
+ .wf-breeze .header .brand span{overflow-wrap:normal}
+ .wf-breeze .header .menu{flex:0 0 auto}
+ .wf-breeze .header .menu nav{max-width:calc(100vw - 22px)}
+ .wf-breeze .header .menu summary{white-space:nowrap;min-width:76px}
+ .wf-breeze :is(.document,.policy-flow) :is(ol,ul){padding-inline-start:1.35em}
+ .wf-breeze :is(.document,.policy-flow) :is(h2,h3,p,li){max-width:100%;overflow-wrap:anywhere}
+ .wf-breeze :is(.actions,.r-controls,.wx-shortcuts,.release-panel .actions){display:flex;flex-wrap:wrap;gap:7px}
+ .wf-breeze .actions > :is(a,button){flex:1 1 min(100%,10rem);min-width:min(100%,8rem);width:auto}
+ .wf-breeze .r-controls > :is(label,button,a){flex:1 1 min(100%,9rem);min-width:min(100%,8rem);max-width:100%}
+ .wf-breeze :is(.wx-select,.release-overview,.release-hub,.facts,.comparison,.plus-plans,.site-info-grid,.wf-data-grid,.weather-compare-grid,.weather-tool-grid,.browser-weather-grid){grid-template-columns:minmax(0,1fr)}
+ .wf-breeze .wx-download .wx-primary{min-width:min(100%,12rem);max-width:100%}
+ .wf-breeze .wx-rows a{grid-template-columns:1.55rem minmax(0,1fr) 1rem}
+ .wf-breeze.wx-tools :is(.filters,.comparison,.forecast-grid){grid-template-columns:1fr}
+ .wf-breeze.wx-tools :is(.filters,.comparison,.forecast-grid)>*{min-width:0}
+ .wf-breeze.wx-tools .actions :is(a,button){white-space:normal}
+}
+@media(max-width:360px){
+ .wf-breeze .header .brand img{width:29px;height:29px}
+ .wf-breeze .wx-mast{grid-template-columns:minmax(0,1fr)}
+ .wf-breeze .wx-mast .wx-figure{min-height:76px;border-inline-start:0;border-top:1px solid var(--line)}
+ .wf-breeze .wx-mast .wx-figure svg{left:0;width:100%}
+ .wf-breeze .wx-copy{padding:11px 13px}
+ .wf-breeze .wx-copy .wx-break{display:none}
+ .wf-breeze .wx-sheet .wx-copy h1{font-size:1.55rem}
+ .wf-breeze .r-controls > :is(label,button,a){flex-basis:100%}
+}
+
+/* readable-links-v1.css */
+/* The release list is light; the comparison panel is intentionally dark. */
+.wf-breeze .release-older a,
+.wf-breeze .release-older a:visited {color:#184c5b;text-decoration:underline;text-underline-offset:.2em}
+.wf-breeze .release-older a:hover {color:#073b48}
+.wf-breeze .wf-compare .label {color:#c8f2e7}
+
