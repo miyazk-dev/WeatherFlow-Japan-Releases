@@ -7,6 +7,7 @@ const remember=(key,value)=>{try{localStorage.setItem(prefix+key,JSON.stringify(
 const region=get('region'),office=get('office'),area=get('area'),compareRegion=get('compare-region'),plus=get('plus'),theme=get('theme');
 const pref=()=>prefectures.find(p=>p.code===region.value)??prefectures[19];
 let config={}, mainSerial=0,compareSerial=0,mostRecent=null;
+let locationSelection=false, manualRevision=0, fixRevision=0, radarFromGps=false, startForecast=true;
 let municipalities=null, municipalLoading=null, detailCenter=null, radarFavorite=null;
 const iso=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const dateFmt=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',weekday:'short'});
@@ -45,12 +46,12 @@ function favorites(){
    const b=el('button',p.name,'wf-tuner-button');
    b.type='button';b.dataset.pref=p.code;b.setAttribute('aria-pressed',String(radarFavorite===p.code));
    b.setAttribute('aria-label',p.name+'の雨雲を見る');
-   b.addEventListener('click',()=>{detailCenter={...p,radarTitle:p.name+'庁付近'};radarFavorite=p.code;syncTuner();get('radar-region').click();});
+   b.addEventListener('click',()=>{cancelFix();radarFromGps=false;detailCenter={...p,radarTitle:p.name+'庁付近'};radarFavorite=p.code;syncTuner();get('radar-region').click();});
    return b;
  }).filter((b,i,arr)=>arr.findIndex(other=>other.dataset.pref===b.dataset.pref)===i));
  get('favorites').replaceChildren(...list.map(f=>{
    const title=findPref(f.pref).name+(config[f.office]?.children?.find(a=>a.code===f.area)?.name?'・'+config[f.office].children.find(a=>a.code===f.area).name:'');
-   const b=el('button',title,'mini');b.type='button';b.addEventListener('click',()=>{fillRegions(f);void refresh();if(plus.checked)void compare();});return b;
+   const b=el('button',title,'mini');b.type='button';b.addEventListener('click',()=>{manualSelection();fillRegions(f);void refresh();if(plus.checked)void compare();});return b;
  }));
 }
 for(const p of prefectures){region.add(new Option(p.name,p.code));compareRegion.add(new Option(p.name,p.code));}
@@ -65,7 +66,7 @@ function cached(sel){
  const data=read('weather:'+sel.office+':'+sel.area,null);
  return data && Array.isArray(data.days)&&Number.isFinite(data.issued)&&Date.now()-data.issued<7*864e5?data:null;
 }
-async function load(sel){
+async function load(sel,persist=true){
  if(!officeCodes(sel.pref).includes(sel.office))throw Error('予報区が不正です。');
  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),6500);
  try{
@@ -73,7 +74,7 @@ async function load(sel){
    if(!r.ok)throw Error();
    const data=readForecast(await r.json(),sel.area);
    if(sel.area && data.areaCode!==sel.area)throw Error();
-   remember('weather:'+sel.office+':'+sel.area,data);return {...data,saved:false};
+   if(persist)remember('weather:'+sel.office+':'+sel.area,data);return {...data,saved:false};
  }catch{
    const old=cached(sel);if(old)return {...old,saved:true};
    throw Error('予報を取得できません。通信を確認して、もう一度天気を更新してください。');
@@ -119,14 +120,14 @@ function outing(){
 }
 async function refresh(){
  const id=++mainSerial,sel=selection(),out=get('weather-results'),status=get('weather-status');
- remember('selection',sel);favorites();
+ if(!locationSelection)remember('selection',sel);favorites();
  mostRecent=null;outing();
  const prev=cached(sel);
  if(prev){out.replaceChildren(draw({...prev,saved:true},pref().name));forecastDetails(prev);}
  else {out.replaceChildren();get('periods').replaceChildren();get('weekly').replaceChildren();}
  status.textContent=prev?'保存済みの予報を表示しています。':'地域を選択できます。';
  try{
-  const data=await load(sel);if(id!==mainSerial)return;
+  const data=await load(sel,!locationSelection);if(id!==mainSerial)return;
   mostRecent=data;out.replaceChildren(draw(data,pref().name));forecastDetails(data);outing();
   status.textContent=data.saved?'保存済みの予報です。':'気象庁の地域予報です。';
  }catch(e){if(id===mainSerial)status.textContent=e.message;}
@@ -138,14 +139,14 @@ async function compare(){
  if(sel.pref===other){status.textContent='比較するには別の都道府県を選んでください。';return;}
  status.textContent='2地域の予報を確認しています。';
  const selections=[sel,{pref:other,office:other,area:config[other]?.children?.[0]?.code??''}];
- const result=await Promise.allSettled(selections.map(load));if(id!==compareSerial||!plus.checked)return;
+ const result=await Promise.allSettled(selections.map((selected,index)=>load(selected,index!==0||!locationSelection)));if(id!==compareSerial||!plus.checked)return;
  out.replaceChildren(...result.map((r,i)=>r.status==='fulfilled'?draw(r.value,findPref(selections[i].pref).name,true):el('p',findPref(selections[i].pref).name+'：予報を取得できません。','place')));
  status.textContent='2つの発表区域の比較です。実際の移動経路の予報ではありません。';
 }
-get('weather-form').addEventListener('submit',e=>{e.preventDefault();void refresh();if(plus.checked)void compare();});
-region.addEventListener('change',()=>{detailCenter=null;fillRegions({pref:region.value});void refresh();if(plus.checked){void compare();void loadMunicipalities();}});
-office.addEventListener('change',()=>{fillRegions({pref:region.value,office:office.value});void refresh();if(plus.checked)void compare();});
-area.addEventListener('change',()=>{void refresh();if(plus.checked)void compare();});
+get('weather-form').addEventListener('submit',e=>{e.preventDefault();cancelFix();startForecast=false;void refresh();if(plus.checked)void compare();});
+region.addEventListener('change',()=>{manualSelection();detailCenter=null;fillRegions({pref:region.value});void refresh();if(plus.checked){void compare();void loadMunicipalities();}});
+office.addEventListener('change',()=>{manualSelection();fillRegions({pref:region.value,office:office.value});void refresh();if(plus.checked)void compare();});
+area.addEventListener('change',()=>{manualSelection();void refresh();if(plus.checked)void compare();});
 get('star').addEventListener('click',()=>{
  const list=validFaves(),current=selection(),exists=list.some(x=>keyOf(x)===keyOf(current));
  remember('favorites',exists?list.filter(x=>keyOf(x)!==keyOf(current)):[...list.slice(-4),current]);favorites();
@@ -154,7 +155,7 @@ get('radar-save-region').addEventListener('click',()=>get('star').click());
 get('compare-form').addEventListener('submit',e=>{e.preventDefault();void compare();});
 plus.addEventListener('change',()=>{remember('plus',plus.checked);get('plus-panel').hidden=!plus.checked;
  if(plus.checked){void compare();outing();void loadMunicipalities();}
- else {++compareSerial;get('compare-results').replaceChildren();get('outing').replaceChildren();if(detailCenter&&!radarFavorite){detailCenter=null;clearRadar();}renderMunicipalities();}
+ else {++compareSerial;get('compare-results').replaceChildren();get('outing').replaceChildren();if(detailCenter&&!radarFavorite&&!radarFromGps){detailCenter=null;clearRadar();}renderMunicipalities();}
 });
 theme.addEventListener('change',()=>{document.documentElement.dataset.theme=theme.value;remember('theme',theme.value);});
 
@@ -205,18 +206,17 @@ sector.addEventListener('change',()=>renderMunicipalities());
 query.addEventListener('input',()=>renderMunicipalities());
 place.addEventListener('change',updateLocalButtons);
 const clearRadar=setupRadar(()=>detailCenter??pref());
-get('radar-region').addEventListener('click',e=>{if(e.isTrusted){detailCenter=null;radarFavorite=null;syncTuner();}},{capture:true});
+get('radar-region').addEventListener('click',e=>{if(e.isTrusted){cancelFix();radarFromGps=false;detailCenter=null;radarFavorite=null;syncTuner();}},{capture:true});
 localForecast.addEventListener('click',()=>{
  if(localForecast.disabled)return;
- const cell=municipalities[place.value], name=cell[0];
+ manualSelection();const cell=municipalities[place.value], name=cell[0];
  fillRegions({pref:pref().code,office:cell[2],area:cell[3]});void refresh();
  localStatus.textContent=name+'に対応する気象庁の予報区を表示しました。市町村独自の予報ではありません。';
  get('forecast').scrollIntoView();
 });
-get('radar-gps').addEventListener('click',()=>{radarFavorite=null;syncTuner();});
 localRadar.addEventListener('click',()=>{
  if(localRadar.disabled)return;
- const cell=municipalities[place.value];
+ cancelFix();radarFromGps=false;const cell=municipalities[place.value];
  radarFavorite=null;syncTuner();
  detailCenter={lat:cell[5],lon:cell[6],name:cell[0],radarTitle:cell[0]+'周辺（地区の代表点）'};
  get('radar-region').click();
@@ -225,7 +225,7 @@ localRadar.addEventListener('click',()=>{
 get('reset').addEventListener('click',()=>{
  try{Object.keys(localStorage).filter(k=>k.startsWith(prefix)).forEach(k=>localStorage.removeItem(k));}
  catch{get('settings-status').textContent='保存設定へのアクセスがブラウザーで制限されています。';return;}
- clearRadar();++mainSerial;++compareSerial;mostRecent=null;detailCenter=null;radarFavorite=null;
+ manualSelection();clearRadar();++mainSerial;++compareSerial;mostRecent=null;detailCenter=null;radarFavorite=null;
  fillRegions({pref:'200000'});compareRegion.value='150000';plus.checked=false;get('plus-panel').hidden=true;query.value='';renderMunicipalities(true);
  theme.value='light';document.documentElement.dataset.theme='light';favorites();
  for(const id of ['weather-results','periods','weekly','outing','compare-results'])get(id).replaceChildren();
@@ -238,11 +238,54 @@ get('install').addEventListener('click',async()=>{const e=installPrompt;if(!e)re
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
 if(/iPhone|iPad/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)get('install-guide').textContent='Safariの共有メニューから「ホーム画面に追加」を選べます。';
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)get('install-guide').hidden=true;
-(async()=>{try{const r=await fetch('./offices-v3.json');if(!r.ok)throw Error();config=await r.json();}catch{}
- fillRegions(getInitial());await refresh();if(plus.checked){void compare();void loadMunicipalities();}
-})();
+const officeReady=(async()=>{try{const r=await fetch('./offices-v3.json');if(!r.ok)throw Error();config=await r.json();}catch{}})();
+void officeReady.then(()=>{
+ if(!startForecast||locationSelection)return;
+ fillRegions(getInitial());void refresh();if(plus.checked){void compare();void loadMunicipalities();}
+});
 
-// Opening the radar directly loads the selected region, never GPS.
+let cancelForecastFix=()=>{},cancelRadarFix=()=>{};
+function cancelFix(){
+ ++manualRevision;++fixRevision;
+ cancelForecastFix();cancelRadarFix();
+ for(const id of ['forecast-location-status','radar-location-status']){const n=get(id);if(n)n.textContent='';}
+}
+function manualSelection(){
+ cancelFix();startForecast=false;locationSelection=false;
+}
+async function applyLocation({lat,lon}, {isCurrent=()=>true,automatic=false}={}){
+ if(automatic&&manualRevision)return;
+ const revision=++fixRevision, manual=manualRevision;
+ const current=()=>revision===fixRevision&&manual===manualRevision&&isCurrent();
+ const resolved=await window.WFLocation.area(lat,lon);
+ await officeReady;
+ if(!current())return;
+ const match=prefectures.find(p=>officeCodes(p.code).includes(resolved.office));
+ if(!match||!config[resolved.office]?.children?.some(child=>child.code===resolved.area)){
+  throw new Error('現在地の予報区域を設定できません。都道府県を選んでください。');
+ }
+ locationSelection=true;
+ fillRegions({pref:match.code,office:resolved.office,area:resolved.area});
+ radarFromGps=true;radarFavorite=null;syncTuner();
+ detailCenter={lat,lon,radarTitle:'現在地付近'};
+ get('radar-region').click();
+ void refresh();if(plus.checked){void compare();void loadMunicipalities();}
+ return '現在地に対応する予報区域と雨雲を表示しています。';
+}
+
+// Automatic lookup is used only when browser permission is already granted.
+if(get('forecast-location')&&get('radar-location')&&window.WFLocation){
+ for(const id of ['forecast-location','radar-location'])get(id).addEventListener('click',cancelFix,{capture:true});
+ cancelForecastFix=window.WFLocation.wire(get('forecast-location'),get('forecast-location-status'),applyLocation,{auto:true})??(()=>{});
+ cancelRadarFix=window.WFLocation.wire(get('radar-location'),get('radar-location-status'),applyLocation,{auto:false})??(()=>{});
+}else{
+ for(const id of ['forecast','radar']){
+  const button=get(id+'-location'),status=get(id+'-location-status');if(!button||!status)continue;
+  button.disabled=true;
+  status.textContent='現在地の機能を読み込めませんでした。地域を選んで確認できます。';
+ }
+}
+
 let autoRadar=false;
 function showRadarLink(){
  if(location.hash!=='#radar'||autoRadar||get('radar-status').textContent!=='表示する場所を選んでください。')return;
