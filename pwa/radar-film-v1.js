@@ -20,6 +20,7 @@ export const positionTiles=(lat,lon,z)=>{
  return {x:(lon+180)/360*n,y:(1-Math.asinh(Math.tan(a))/Math.PI)/2*n,n};
 };
 const download=async file=>{
+ if(window.WFLocation?.fetchJson)return WFLocation.fetchJson(endpoint+file);
  const abort=new AbortController(), timer=setTimeout(()=>abort.abort(),7000);
  try{const r=await fetch(endpoint+file,{signal:abort.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error();return await r.json();}
  finally{clearTimeout(timer);}
