@@ -28,11 +28,15 @@
     play.textContent = '再生';play.setAttribute('aria-pressed', 'false');
   }
   async function forecast(id) {
-    const controller = new AbortController(),t = setTimeout(() => controller.abort(), 8500);
+    const url=root + 'targetTimes_' + id + '.json';
+    const controller = new AbortController(),t = setTimeout(() => controller.abort(), 20000);
     try {
-      const r = await fetch(root + 'targetTimes_' + id + '.json', { signal: controller.signal });
-      if (!r.ok) throw Error(r.status);
-      return (await r.json()).filter((f) => {var _f$elements;return /^\d{14}$/.test(f === null || f === void 0 ? void 0 : f.basetime) && /^\d{14}$/.test(f === null || f === void 0 ? void 0 : f.validtime) && ((_f$elements = f.elements) === null || _f$elements === void 0 ? void 0 : _f$elements.includes('hrpns'));});
+      const data=window.WFLocation?.fetchJson?await WFLocation.fetchJson(url):await (async()=>{
+        const r=await fetch(url,{signal:controller.signal});
+        if(!r.ok)throw Error(r.status);
+        return r.json();
+      })();
+      return data.filter((f) => {var _f$elements;return /^\d{14}$/.test(f === null || f === void 0 ? void 0 : f.basetime) && /^\d{14}$/.test(f === null || f === void 0 ? void 0 : f.validtime) && ((_f$elements = f.elements) === null || _f$elements === void 0 ? void 0 : _f$elements.includes('hrpns'));});
     } finally {clearTimeout(t);}
   }
   const cache = new Map();

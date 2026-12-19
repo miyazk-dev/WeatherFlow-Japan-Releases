@@ -11,6 +11,7 @@
   function readChoice() {try {return JSON.parse(localStorage.getItem(preference)) || {};} catch {return {};}}
   function save() {try {localStorage.setItem(preference, JSON.stringify({ office: office.value, area: area.value }));} catch {}}
   async function json(url) {
+    if(window.WFLocation?.fetchJson)return WFLocation.fetchJson(url);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     try {

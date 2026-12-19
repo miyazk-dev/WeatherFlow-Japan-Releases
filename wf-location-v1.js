@@ -6,6 +6,7 @@
   const messages={
     denied:'位置情報の許可がありません。ブラウザーの設定で許可するか、地点を選んでください。',
     unavailable:'現在地を確認できません。もう一度試すか、地点を選んでください。',
+    timeout:'現在地を確認するのに時間がかかっています。空が見える場所で押し直すか、地域を選んでください。',
     unsupported:'この環境では現在地を使えません。地点を選んでください。',
     range:'気象庁の対応区域を確認できません。地点を選んでください。',
     accuracy:'現在地が大まかすぎるため、地点を選んでください。',
@@ -13,28 +14,46 @@
   };
   const fail=code=>Object.assign(new Error(messages[code]),{locationCode:code});
   const inBounds=(lat,lon)=>Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=20&&lat<=47&&lon>=122&&lon<=155;
+  function locate(options){
+    return new Promise((resolve,reject)=>{
+      navigator.geolocation.getCurrentPosition(({coords})=>{
+        const {latitude:lat,longitude:lon,accuracy}=coords;
+        if(!inBounds(lat,lon))return reject(fail('range'));
+        if(!Number.isFinite(accuracy)||accuracy>30000)return reject(fail('accuracy'));
+        resolve({lat,lon,accuracy});
+      },e=>reject(fail(e.code===1?'denied':e.code===3?'timeout':'unavailable')),options);
+    });
+  }
   function fix(){
     if(!window.isSecureContext||!navigator.geolocation)return Promise.reject(fail('unsupported'));
     if(!pending){
-      pending=new Promise((resolve,reject)=>{
-        navigator.geolocation.getCurrentPosition(({coords})=>{
-          const {latitude:lat,longitude:lon,accuracy}=coords;
-          if(!inBounds(lat,lon))return reject(fail('range'));
-          if(!Number.isFinite(accuracy)||accuracy>30000)return reject(fail('accuracy'));
-          resolve({lat,lon,accuracy});
-        },e=>reject(fail(e.code===1?'denied':'unavailable')),{enableHighAccuracy:false,timeout:9500,maximumAge:30000});
-      }).finally(()=>{pending=null;});
+      pending=locate({enableHighAccuracy:false,timeout:15000,maximumAge:120000})
+        .catch(e=>{
+          if(!['timeout','accuracy','unavailable'].includes(e.locationCode))throw e;
+          return locate({enableHighAccuracy:true,timeout:30000,maximumAge:0});
+        }).finally(()=>{pending=null;});
     }
     return pending;
   }
-  async function json(path){
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
-    try {
-      const response=await fetch(base+path,{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
-      if(!response.ok)throw fail('data');
-      return await response.json();
-    } catch {throw fail('data');} finally {clearTimeout(timer);}
+  // A bounded retry for transient failures, including a stalled response body.
+  async function fetchJson(url,{timeout=20000,cache='default'}={}){
+    for(let attempt=0;attempt<2;attempt++){
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+      let permanent=false;
+      try {
+        const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,cache});
+        if(!r.ok){
+          permanent=r.status>=400&&r.status<500&&![408,429].includes(r.status);
+          throw fail('data');
+        }
+        return await r.json();
+      } catch{
+        if(attempt||permanent)throw fail('data');
+      } finally {clearTimeout(timer);}
+      await new Promise(resolve=>setTimeout(resolve,900));
+    }
   }
+  const json=path=>fetchJson(base+path);
   function ringContains(ring,x,y){
     let hit=false;
     for(let i=0,j=ring.length-1;i<ring.length;j=i++){
@@ -81,19 +100,22 @@
     return nearest(pos,Object.entries(await stations));
   }
   function wire(button,status,apply,{auto=true}={}){
-    let seq=0;
-    const cancel=()=>{++seq;button.disabled=false;status.textContent='';};
+    let seq=0,hint;
+    const cancel=()=>{++seq;clearTimeout(hint);button.removeAttribute('aria-busy');button.disabled=false;status.textContent='';};
     const run=async automatic=>{
       const id=++seq,isCurrent=()=>id===seq;
-      button.disabled=true;status.textContent='';
+      clearTimeout(hint);button.disabled=true;button.setAttribute('aria-busy','true');
+      status.textContent=automatic?'':'現在地を確認中…';
+      hint=setTimeout(()=>{if(isCurrent())status.textContent='確認に時間がかかっています。地域を手動で選ぶこともできます。';},8000);
       try{
         const position=await fix();
         if(!isCurrent())return;
+        if(!automatic)status.textContent='現在地を確認しました。周辺のデータを準備中…';
         const label=await apply(position,{isCurrent,automatic});
         if(isCurrent())status.textContent=label||'現在地周辺を表示しています。';
       } catch(e) {
         if(isCurrent())status.textContent=messages[e?.locationCode]||messages.data;
-      } finally {if(isCurrent())button.disabled=false;}
+      } finally {if(isCurrent()){clearTimeout(hint);button.removeAttribute('aria-busy');button.disabled=false;}}
     };
     button.addEventListener('click',()=>void run(false));
     if(auto&&navigator.permissions?.query){
@@ -104,5 +126,5 @@
     }
     return cancel;
   }
-  window.WFLocation=Object.freeze({fix,area,wire,nearest,station});
+  window.WFLocation=Object.freeze({fix,area,wire,nearest,station,fetchJson});
 })();
