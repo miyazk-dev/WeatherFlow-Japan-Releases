@@ -7,7 +7,7 @@
   const backed = new Map(),known = new Set(['200000']);
   const preference = 'wfWebForecast';
   const dateJapan = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' });
-  let config,data,officeLoaded,requestId = 0;
+  let config,data,officeLoaded,requestId = 0, gpsArea=null, cancelGps=()=>{};
   function readChoice() {try {return JSON.parse(localStorage.getItem(preference)) || {};} catch {return {};}}
   function save() {try {localStorage.setItem(preference, JSON.stringify({ office: office.value, area: area.value }));} catch {}}
   async function json(url) {
@@ -155,7 +155,7 @@
     point.replaceChildren(...stations.map((x) => new Option(x.area.name, x.area.code)));
     if (Array.from(point.options).some((o) => o.value === stationBefore)) point.value = stationBefore;
     status.textContent = message(next[0], cached);
-    render();save();
+    render();if(!gpsArea)save();else area.dispatchEvent(new Event("wf-forecast-position",{bubbles:true}));
   }
   const savedReports = 'wfWebLastForecast';
   function storedReport(code) {
@@ -168,7 +168,7 @@
     const code = office.value,id = ++requestId;
     if (!known.has(code)) return;
     const saved = readChoice();
-    const old = officeLoaded === code ? area.value : saved.office === code ? saved.area : undefined;
+    const old = gpsArea?.office===code ? gpsArea.area : officeLoaded === code ? area.value : saved.office === code ? saved.area : undefined;
     area.disabled = true;
     point.disabled = true;
     if (officeLoaded !== code || !data) {
@@ -192,8 +192,8 @@
       if (id === requestId) point.disabled = false;
     }
   }
-  office.addEventListener('change', load);
-  area.addEventListener('change', () => {render();save();});
+  office.addEventListener('change', ()=>{cancelGps(); gpsArea=null;load();});
+  area.addEventListener('change', () => {cancelGps();gpsArea=null;render();save();});
   point.addEventListener('change', render);
   const outdoor = $('wx-outdoor-mode');
   if (outdoor) {
@@ -227,6 +227,16 @@
     }
     load();
   }
-  start();
+  const initial=start();
+  if(window.WFLocation&&$('wx-gps')) cancelGps=WFLocation.wire($('wx-gps'),$('wx-gps-status'),async (pos,{isCurrent})=>{
+    const resolved=await WFLocation.area(pos.lat,pos.lon); await initial;
+    if(!isCurrent())return;
+    if(!known.has(resolved.office)){known.add(resolved.office);office.append(new Option(resolved.officeName,resolved.office));}
+    gpsArea=resolved;office.value=resolved.office;
+    await load();
+    if(!isCurrent())return;
+    if(officeLoaded!==resolved.office||area.value!==resolved.area)return '地域の予報を確認できません。「予報を更新」か地域選択をお試しください。';
+    return '現在地の予報区：'+resolved.officeName+'・'+resolved.name;
+  });
 })();
 

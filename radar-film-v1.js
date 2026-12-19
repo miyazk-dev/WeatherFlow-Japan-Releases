@@ -118,7 +118,7 @@
   const loc=$('locate'), unpin=$('unpin'), geoStatus=$('geo-status');
   const opacity=$('opacity'), opacityLabel=$('opacity-label');
   const localKey='__position';
-  let fix=null, placeOption=null, locateAttempt=0, lastCity='長野';
+  let fix=null, placeOption=null, cancelLocate=()=>{}, lastCity='長野';
   function forgetPin() {
     const wasCurrent=city.value===localKey;
     fix=null;
@@ -134,33 +134,22 @@
       else update();
     }
   }
-  loc.onclick=()=>{
-    if(!navigator.geolocation||!window.isSecureContext){
-      geoStatus.textContent='このブラウザーでは現在地を使えません。地点を選んでご利用ください。';return;
-    }
-    const ask=++locateAttempt;
-    loc.disabled=true;geoStatus.textContent='現在地を確認しています。';
-    function finish(){if(ask!==locateAttempt)return false;loc.disabled=false;return true;}
-    navigator.geolocation.getCurrentPosition((result)=>{
-      if(!finish()) return;
-      const lat=result.coords.latitude,lon=result.coords.longitude;
-      if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<20||lat>47||lon<122||lon>155){
-        geoStatus.textContent='日本周辺の位置を確認できませんでした。地点を選んでご利用ください。';return;
-      }
-      if(Object.hasOwn(cities,city.value)) lastCity=city.value;
+  if(window.WFLocation){
+    const query=new URLSearchParams(location.search);
+    const dedicated=Boolean(document.querySelector('[data-radar-page]'));
+    cancelLocate=WFLocation.wire(loc,geoStatus,async ({lat,lon,accuracy},{isCurrent})=>{
+      if(!isCurrent())return;
+      if(Object.hasOwn(cities,city.value))lastCity=city.value;
       fix=[lat,lon];
       if(!placeOption){placeOption=new Option('現在地',localKey);city.add(placeOption,0);}
       city.value=localKey;syncFavorites();map.closest('[data-map-view]').dispatchEvent(new Event('wf-map-reset'));unpin.hidden=false;$('save').disabled=true;
-      $('save-status').textContent='';
-      geoStatus.textContent=result.coords.accuracy>1500?'おおよその現在地を表示しています。':'現在地を表示しています。';
-      redraw();
-    },(error)=>{
-      if(!finish())return;
-      geoStatus.textContent=error.code===1?'位置情報が許可されていません。ブラウザーの設定で許可するか、地点を選んでください。':'現在地を確認できません。少し待って再試行するか、地点を選んでください。';
-    },{enableHighAccuracy:false,timeout:8500,maximumAge:30000});
-  };
+      $('save-status').textContent='';redraw();
+      return accuracy>1500?'おおよその現在地周辺を表示しています。':'現在地周辺の雨雲を表示しています。';
+    },{auto:(dedicated||location.hash==='#live-radar')&&!query.has('place')&&!query.has('gps')});
+    if(dedicated&&query.get('gps')==='1')loc.focus({preventScroll:true});
+  } else loc.hidden=true;
   unpin.onclick=()=>{
-    ++locateAttempt;loc.disabled=false;forgetPin();
+    cancelLocate();forgetPin();
     geoStatus.textContent='現在地ピンを解除しました。';
     redraw();
   };
@@ -264,7 +253,7 @@
   try {textSize(localStorage.getItem(largeKey) === '1');} catch {}
   favorites();
   city.onchange = () => {
-    ++locateAttempt;loc.disabled=false;
+    cancelLocate();
     if(city.value!==localKey){lastCity=city.value;forgetPin();geoStatus.textContent='';}
     syncFavorites();redraw();
   };
@@ -308,6 +297,20 @@
   const from = $('trip-from'),to = $('trip-to'),when = $('trip-time'),duration = $('trip-duration');
   for (const person of Object.keys(cities)) {from.add(new Option(person, person));to.add(new Option(person, person));}
   from.value = to.value = '長野';
+  let tripFix=null,tripSeq=0;
+  const tripPoint=k=>k==='__gps'?tripFix:cities[k];
+  const tripName=k=>k==='__gps'?'現在地':k;
+  function clearTrip(){++tripSeq;$('trip-list').replaceChildren();$('trip-check').disabled=!when.value;}
+  for(const field of [from,to,when,duration])field.addEventListener('change',clearTrip);
+  if(window.WFLocation&&$('trip-gps')){
+    const cancelTrip=WFLocation.wire($('trip-gps'),$('trip-gps-status'),async ({lat,lon},{isCurrent})=>{
+      if(!isCurrent())return;
+      tripFix=[lat,lon];
+      for(const field of [from,to]) if(!Array.from(field.options).some(o=>o.value==='__gps')) field.add(new Option('現在地','__gps'));
+      from.value='__gps';clearTrip();return '出発地を現在地にしました。';
+    },{auto:location.hash==='#commute'});
+    for(const field of [from,to])field.addEventListener('change',cancelTrip);
+  }
   function whenChoices() {
     const times = entries.filter((f) => f.future && utc(f.validtime) > Date.now());
     when.replaceChildren(...times.map((f) => new Option(clock.format(utc(f.validtime)) + ' JST', f.validtime)));
@@ -315,7 +318,8 @@
   }
   refresh.addEventListener('click', () => {$('trip-list').replaceChildren();});
   async function spot(f, cityName) {
-    const z = 10,_position3 = position(...cities[cityName], z),_position4 = _slicedToArray(_position3, 2),x = _position4[0],y = _position4[1],a = Math.floor(x),b = Math.floor(y);
+    const origin=tripPoint(cityName);if(!origin)return '地点を確認できません';
+    const z = 10,_position3 = position(...origin, z),_position4 = _slicedToArray(_position3, 2),x = _position4[0],y = _position4[1],a = Math.floor(x),b = Math.floor(y);
     const image = await readableEcho(f, z + '/' + a + '/' + b + '.png', false);
     const px = Math.floor((x - a) * 256),py = Math.floor((y - b) * 256);
     const left = Math.max(0, px - 2),top = Math.max(0, py - 2);
@@ -329,15 +333,16 @@
     if (!departure || utc(departure.validtime) <= Date.now()) {message.textContent = '予測時刻を更新してから、もう一度お試しください。';return;}
     const a = from.value,b = to.value,arriving = utc(departure.validtime) + Number(duration.value) * 60000;
     const end = entries.find((f) => f.future && utc(f.validtime) === arriving);
-    button.disabled = true;list.replaceChildren();message.textContent = '出発地と到着地の予測を確認中…';
+    const run=++tripSeq;button.disabled = true;list.replaceChildren();message.textContent = '出発地と到着地の予測を確認中…';
     try {
       const rows = await Promise.all([
-      spot(departure, a).then((x) => '出発 ' + clock.format(utc(departure.validtime)) + ' ' + a + '：' + x),
-      end ? spot(end, b).then((x) => '到着 ' + clock.format(arriving) + ' ' + b + '：' + x) : '到着 ' + clock.format(arriving) + ' ' + b + '：現在の予測範囲外']
+      spot(departure, a).then((x) => '出発 ' + clock.format(utc(departure.validtime)) + ' ' + tripName(a) + '：' + x),
+      end ? spot(end, b).then((x) => '到着 ' + clock.format(arriving) + ' ' + tripName(b) + '：' + x) : '到着 ' + clock.format(arriving) + ' ' + tripName(b) + '：現在の予測範囲外']
       );
+      if(run!==tripSeq)return;
       for (const row of rows) {const li = document.createElement('li');li.textContent = row;list.append(li);}
-      message.textContent = '出発地と到着地の都市中心付近のみの目安です。移動経路の予測ではありません。';
-    } finally {button.disabled = false;}
+      message.textContent = '出発地と到着地の指定地点周辺の目安です。移動経路の予測ではありません。';
+    } finally {if(run===tripSeq)button.disabled = false;}
   };
   document.addEventListener('visibilitychange', () => {if (document.hidden) stop();});
   const autoLoad = () => {if (!entries.length && !refresh.disabled) update();};

@@ -62,11 +62,23 @@
     return box;
   }
   let revision = 0;
+  if(window.WFLocation){
+    const button=root.querySelector('#wf-compare-gps'), geoStatus=root.querySelector('#wf-compare-gps-status');
+    if(button&&geoStatus){
+      const cancel=WFLocation.wire(button,geoStatus,async (pos,{isCurrent})=>{
+        const p=await WFLocation.area(pos.lat,pos.lon);if(!isCurrent())return;
+        places.__gps=['現在地',p.officeName+'・'+p.name,p.office,p.area];
+        if(!Array.from(selections[0].options).some(o=>o.value==='__gps'))selections[0].add(new Option('現在地','__gps'));
+        selections[0].value='__gps';form.requestSubmit();return '現在地を街1に設定しました。';
+      },{auto:location.hash==='#weather-compare'});
+      for(const s of selections)s.addEventListener('change',cancel);
+    }
+  }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const list = selections.map((s) => s.value).filter(allowed);
     if (list.length < 2 || new Set(list).size !== list.length) {status.textContent = '異なる街を2つ以上選んでください。';return;}
-    try {localStorage.setItem(KEY, JSON.stringify(selections.map((s) => s.value)));} catch {}
+    try {localStorage.setItem(KEY, JSON.stringify(selections.map((s,i) => s.value==="__gps"?(saved?.[i]||defaults[i]):s.value)));} catch {}
     const run = ++revision;
     btn.disabled = true;result.setAttribute('aria-busy', 'true');status.textContent = '選んだ街の予報を確認しています。';
     const days = [day.format(new Date()), day.format(new Date(Date.now() + 86400000))];

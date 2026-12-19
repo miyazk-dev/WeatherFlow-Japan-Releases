@@ -7,7 +7,7 @@
 <meta name="description" content="全国のアメダスから2地点を選び、気温・降水量・風速などの観測値を同じ時刻で比較。">
 <title>観測ラボ｜WeatherFlow Japan</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<script type="module" src="./lab-v5.js"></script>
+<script type="module" src="./lab-v5.js?v=location1"></script>
 <style>
 :root{color-scheme:light;font-family:system-ui,"Hiragino Sans",Meiryo,sans-serif;background:#eaf4fb;color:#18344c;line-height:1.65}
 *,*::before,*::after{box-sizing:border-box}body{margin:0}a{color:#0c4f78;text-underline-offset:.19em}button,input,select{font:inherit;color:#18344c}
@@ -41,7 +41,7 @@ header.lab-hero{margin:1.6rem 0 1.2rem}.lab-kicker{font-size:.85rem;margin:0;fon
 .lab-dev-tools{border-top:1px solid #c4d6e4;margin-top:.8rem;padding-top:.25rem}.lab-dev-tools summary{min-height:44px;display:flex;align-items:center;font-weight:750;cursor:pointer;color:#184e72}.lab-dev-tools summary::before{content:'▸';margin-right:.4em}.lab-dev-tools[open] summary::before{content:'▾'}
 .lab-dev-tools a{display:inline-flex;align-items:center;min-height:44px}.lab-dev-tools p,#lab-dev-status{margin:.3rem 0}#lab-dev-status:empty{display:none}#lab-dev-link{width:100%;min-width:0;padding:.4rem}
 </style>
-</head>
+<script src="./wf-location-v1.js"></script></head>
 <body>
 <a href="#main" class="lab-skip">本文へ移動</a>
 <div class="lab-bar"><div class="lab-shell"><a class="lab-brand" href="./"><img src="./icon.svg" width="30" height="30" alt="">WeatherFlow Japan</a><nav aria-label="関連ページ"><a href="./weather.html#forecast">予報を見る</a><a href="./radar/">雨雲レーダー</a></nav></div></div>
@@ -53,8 +53,8 @@ header.lab-hero{margin:1.6rem 0 1.2rem}.lab-kicker{font-size:.85rem;margin:0;fon
 <fieldset><legend>基準地点</legend><p class="lab-picked"><strong id="lab-picked-a">—</strong><span class="lab-meta" id="lab-meta-a"></span></p><label for="lab-search-a">観測所を変更</label><input type="search" id="lab-search-a" placeholder="地名・かな・ローマ字・番号" maxlength="36" autocomplete="off" aria-controls="lab-matches-a" aria-describedby="lab-hint-a" disabled><p id="lab-hint-a" class="lab-meta" role="status"></p><ul id="lab-matches-a" class="lab-matches" aria-label="基準地点 の検索候補" hidden></ul></fieldset>
 <fieldset><legend>比較地点</legend><p class="lab-picked"><strong id="lab-picked-b">—</strong><span class="lab-meta" id="lab-meta-b"></span></p><label for="lab-search-b">観測所を変更</label><input type="search" id="lab-search-b" placeholder="地名・かな・ローマ字・番号" maxlength="36" autocomplete="off" aria-controls="lab-matches-b" aria-describedby="lab-hint-b" disabled><p id="lab-hint-b" class="lab-meta" role="status"></p><ul id="lab-matches-b" class="lab-matches" aria-label="比較地点 の検索候補" hidden></ul></fieldset>
 </div>
-<div class="lab-actions"><button class="lab-primary" type="button" id="lab-refresh">観測を更新</button><button type="button" id="lab-swap" disabled>2地点を入れ替え</button></div>
-<p id="lab-status" role="status" aria-live="polite">観測所一覧を取得しています。</p><p id="lab-freshness" role="status" hidden></p><noscript><p>この比較ツールにはJavaScriptが必要です。下の気象庁サイトから観測値を確認できます。</p></noscript>
+<div class="lab-actions"><button class="lab-primary" type="button" id="lab-refresh">観測を更新</button><button type="button" id="lab-gps" class="">近くのアメダスを使う</button><button type="button" id="lab-swap" disabled>2地点を入れ替え</button></div>
+<p id="lab-gps-status" role="status"></p><p id="lab-status" role="status" aria-live="polite">観測所一覧を取得しています。</p><p id="lab-freshness" role="status" hidden></p><noscript><p>この比較ツールにはJavaScriptが必要です。下の気象庁サイトから観測値を確認できます。</p></noscript>
 </section>
 <section class="lab-panel" aria-labelledby="lab-result" id="lab-results" hidden><h2 id="lab-result">同じ時刻の観測値</h2>
 <p class="lab-comparison-label"><span><b>基準</b> <span id="lab-result-a"></span></span><span><b>比較</b> <span id="lab-result-b"></span></span></p><p id="lab-time" class="lab-caption"></p><table class="lab-table" role="table" aria-labelledby="lab-result" aria-describedby="lab-time"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">項目</th><th role="columnheader" scope="col" id="lab-name-a">基準地点</th><th role="columnheader" scope="col" id="lab-name-b">比較地点</th><th role="columnheader" scope="col">差（基準−比較）</th></tr></thead><tbody id="lab-rows" role="rowgroup"></tbody></table><p id="lab-elevation" class="lab-small" hidden></p>
@@ -62,7 +62,7 @@ header.lab-hero{margin:1.6rem 0 1.2rem}.lab-kicker{font-size:.85rem;margin:0;fon
 <div class="lab-actions"><button type="button" id="lab-copy">結果をコピー</button><button type="button" id="lab-csv">CSVを保存</button><button type="button" id="lab-share">比較リンクをコピー</button></div><p id="lab-copy-status" role="status" hidden></p><p id="lab-dev-status" role="status"></p><input id="lab-dev-link" type="url" aria-label="比較リンク" readonly hidden><textarea id="lab-copy-text" aria-label="観測結果のコピー用テキスト" readonly hidden></textarea>
 <details id="lab-dev-tools" class="lab-dev-tools"><summary>開発者向け</summary><p>観測所コードと同じ時刻のデータをJSONで保存できます。</p><div class="lab-actions"><button type="button" id="lab-json">JSONを保存</button><a href="./addon-studio.html">アドオンを編集する</a><a href="./developer.html#amedas-api">比較APIの使い方</a></div></details>
 </section>
-<footer class="lab-foot"><p>出典：<a href="https://www.jma.go.jp/bosai/amedas/">気象庁 アメダス</a>。時刻は日本時間。現在地の取得は行いません。かな変換：<a href="./lab-wanakana-license.txt">WanaKana（MIT）</a>。<a href="./sources.html">出典・ライセンス</a></p></footer>
+<footer class="lab-foot"><p>出典：<a href="https://www.jma.go.jp/bosai/amedas/">気象庁 アメダス</a>。時刻は日本時間。現在地を使うと、付近の観測所を基準地点に選びます。かな変換：<a href="./lab-wanakana-license.txt">WanaKana（MIT）</a>。<a href="./sources.html">出典・ライセンス</a></p></footer>
 </main>
 </body>
 </html>

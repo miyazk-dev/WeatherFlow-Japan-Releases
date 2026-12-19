@@ -163,6 +163,7 @@
   new MutationObserver(schedule).observe(area, { childList: true, attributes: true, attributeFilter: ['disabled'] });
   office.addEventListener('change', schedule);
   area.addEventListener('change', schedule);
+  area.addEventListener('wf-forecast-position', schedule);
   aSelect.addEventListener('change', drawStation);
   $('wf-observations-refresh').addEventListener('click', () => load(true));
   schedule();

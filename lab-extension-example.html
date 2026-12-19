@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:light;--ink:#173b59;--secondary:#315871;--accent:#184e72;--bg:#edf5ff;--line:#9ab5cb;font-family:system-ui,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}*{box-sizing:border-box}body{margin:0}a{color:#154e76;text-underline-offset:.18em}button,input,select{font:inherit;color:inherit}button,input,select,a{touch-action:manipulation}:focus-visible{outline:3px solid #90540b;outline-offset:3px}.shell{width:min(58rem,calc(100% - 1.25rem));margin:auto;min-width:0}.bar{background:#fbfdff;border-bottom:1px solid var(--line)}.bar .shell{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.15rem 1rem}.bar a{display:inline-flex;align-items:center;min-height:44px;font-weight:740}.hero{margin:1.3rem 0}.hero p{margin:.35rem 0}.tag{font-size:.83rem;font-weight:780;letter-spacing:.06em;color:var(--secondary)}h1,h2{line-height:1.35;margin:.15rem 0 .55rem}h1{font-size:clamp(1.7rem,6vw,3rem)}h2{font-size:1.25rem}.panel{background:#fff;border:1px solid var(--line);border-radius:1.2rem;padding:clamp(.85rem,3vw,1.45rem);margin:0 0 .85rem;min-width:0}.inputs,.values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.field{min-width:0}.field label,.metric label{display:block;font-weight:750;font-size:.91rem}.field input,.metric select{width:100%;margin-top:.15rem;min-height:44px;padding:.32rem .55rem;border:1px solid #6c8da7;border-radius:.65rem;background:#f9fcff}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:.7rem 0 .3rem}.actions button{min-height:44px;padding:.38rem .8rem;border:1px solid #6688a3;border-radius:1rem;background:#edf5ff;cursor:pointer;font-weight:700}.actions button.primary{color:#fff;background:var(--accent);border-color:var(--accent)}.actions button:disabled{opacity:.55;cursor:wait}.hint{font-size:.89rem;color:var(--secondary);margin:.4rem 0}.metric{max-width:20rem;margin:.6rem 0 0}.status{margin:.48rem 0 0;font-size:.91rem;color:var(--secondary);min-height:1.4em}.status.error{color:#8c2d17}.value{border:1px solid var(--line);border-radius:.9rem;background:#f1f8ff;padding:.5rem .65rem;min-width:0}.value p{margin:0}.value .place{font-size:1rem;font-weight:740;overflow-wrap:anywhere}.value .reading{display:block;font-size:clamp(1.25rem,5vw,1.9rem);line-height:1.4;margin-top:.15rem;font-variant-numeric:tabular-nums}.value .hint{display:block;overflow-wrap:anywhere}.difference{margin:.75rem 0 .25rem;font-size:1.01rem}.difference strong{font-size:1.24rem;font-variant-numeric:tabular-nums}.meter{position:relative;height:1rem;background:#e3eff8;border:1px solid #8daac1;border-radius:1rem;overflow:hidden}.meter .center{position:absolute;left:50%;width:2px;height:100%;background:#416782;z-index:1}.meter .fill{position:absolute;top:0;bottom:0;background:#a45b1c}.meter .fill.negative{background:#216a98}.meter-labels{display:flex;justify-content:space-between;gap:.35rem;font-size:.8rem;color:var(--secondary);font-variant-numeric:tabular-nums}.steps{padding-left:1.35rem;margin:.3rem 0}.steps li{margin:.35rem 0}.steps code{overflow-wrap:anywhere}.foot{font-size:.87rem;color:var(--secondary);padding:.2rem 0 1.15rem}[hidden]{display:none!important}@media(max-width:340px){.panel{padding:.65rem}.inputs,.values{gap:.4rem}.value{padding:.45rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
-</head>
+<script src="https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/wf-location-v1.js" defer></script></head>
 <body>
 <header class="bar"><nav class="shell" aria-label="WeatherFlow"><a href="https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/">WeatherFlow Japan</a><a href="https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/developer.html">開発者向け</a></nav></header>
 <main class="shell">
@@ -22,7 +22,7 @@
 </div>
 <p id="code-hint" class="hint">観測所コードは5桁。例：長野 48156、野辺山 48571。<a href="https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/lab.html">観測ラボで探す</a></p>
 <div class="metric"><label for="metric">表示する項目</label><select id="metric"><option value="temp">気温差</option><option value="precipitation1h">1時間雨量差</option><option value="wind">風速差</option></select></div>
-<div class="actions"><button class="primary" type="submit" id="load">観測値を取得</button></div>
+<div class="actions"><button class="primary" type="submit" id="load">観測値を取得</button><button type="button" id="gps" class="">近くのアメダスを使う</button></div><p id="gps-status" role="status"></p>
 <p class="status" id="status" role="status">2地点のコードを入れて「観測値を取得」を押してください。</p>
 </form>
 <noscript><p>このサンプルには JavaScript が必要です。</p></noscript>
@@ -119,6 +119,14 @@ async function load(e){
   }finally{button.disabled=false;}
 }
 $('compare-form').addEventListener('submit',load);
+if(window.WFLocation){
+ const cancel=WFLocation.wire($('gps'),$('gps-status'),async (pos,{isCurrent})=>{
+  const station=await WFLocation.station(pos);if(!isCurrent())return;
+  $('from-code').value=station.code;await load({preventDefault(){}});
+  return station.name+'を基準地点にしました。';
+ },{auto:false});
+ $('compare-form').addEventListener('input',cancel);
+} else $('gps').hidden=true;
 $('metric').addEventListener('change',()=>{if(!$('load').disabled)render();});
 </script>
 </body>

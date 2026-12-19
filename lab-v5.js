@@ -234,7 +234,20 @@ function app() {
       $('copy-status').textContent='自動コピーが使えません。選択したテキストをコピーしてください。';
     }
   });
-  load();
+  const initial=load();
+  if(window.WFLocation&&$('gps')){
+    const cancel=WFLocation.wire($('gps'),$('gps-status'),async (pos,{isCurrent})=>{
+      await initial;if(!isCurrent())return;
+      if(!state.stations.size||!state.data)throw Error('stations');
+      let station;
+      try {station=WFLocation.nearest(pos,state.stations,code=>fields.some(f=>sample(state.data[code],f[0]).value!==null));}
+      catch {station=WFLocation.nearest(pos,state.stations);}
+      choose('a',0,station.code,false);
+      return station.name+'（現在地から約'+station.km.toFixed(1)+' km）を基準地点にしました。';
+    },{auto:!shared.every(code=>codeRx.test(code||''))});
+    for(const node of [$('swap'),...presets])node.addEventListener('click',cancel);
+    for(const pane of panes){$('search-'+pane).addEventListener('input',cancel);$('search-'+pane).addEventListener('keydown',cancel);$('matches-'+pane).addEventListener('click',cancel);}
+  }
   setInterval(showFreshness,60000);
   document.addEventListener('visibilitychange',showFreshness);
 }

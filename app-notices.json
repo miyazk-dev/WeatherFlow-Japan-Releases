@@ -2,6 +2,14 @@
   "schema": 1,
   "notices": [
     {
+      "id": "web-location-20261219",
+      "date": "2026-12-19",
+      "category": "運営",
+      "title": "Web版・ホーム画面用Webアプリで現在地から探せるようになりました",
+      "body": "Web版とホーム画面用Webアプリで、現在地に対応する予報地域や近い観測点を探せます。位置情報を許可しなくても手動で地域を選べます。この変更はWeb向けで、Androidアプリの更新は不要です。",
+      "important": false
+    },
+    {
       "id": "site-refresh-20261219",
       "date": "2026-12-19",
       "category": "運営",
