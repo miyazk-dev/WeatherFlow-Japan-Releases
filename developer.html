@@ -47,7 +47,7 @@ console.log(data.observedAt, data.measurements.temp);
     <ul class="wf-dev-list"><li>観測所コードは観測ラボで確認できます。入力は5桁。</li><li>結果には観測時刻、地点名、気温・雨量・風速などが入ります。差は「基準 − 比較」。欠測・品質条件外は <code>null</code> です。</li><li>無効な番号や通信失敗では例外が返ります。呼び出し側で再試行を案内してください。</li></ul>
     <p><a href="./lab.html?baseline=48156&amp;comparison=48571#lab-dev-tools">観測ラボでJSONを試す</a> ／ <a href="./lab-api-v1.js">APIモジュールを見る</a></p>
   </article>
-  <article id="extensions" aria-labelledby="extensions-heading"><h2 id="extensions-heading">拡張機能を作る</h2><ol class="wf-dev-list"><li><a href="./lab-extension-example.html" download>サンプルHTMLを保存</a>します。</li><li>観測所コードと表示したい項目を変え、自分のWebサイトに置きます。</li><li>雨量や風速にも切り替えられます。表示やレイアウトを変えて、自分の機能にできます。</li></ol><p><a href="./lab-extension-example.html">観測差メーターを開く</a>。公式サイトに追加するのではなく、自分のページで動かすサンプルです。</p></article>
+  <article id="extensions" aria-labelledby="extensions-heading"><h2 id="extensions-heading">拡張機能を作る</h2><div class="wf-dev-grid"><a class="wf-dev-shortcut" href="./addon-studio.html"><strong>アドオン工房で編集する</strong><small>ひな形6種・その場でプレビュー・HTMLとJSONをダウンロード</small></a></div><ol class="wf-dev-list"><li><a href="./lab-extension-example.html" download>サンプルHTMLを保存</a>します。</li><li>観測所コードと表示したい項目を変え、自分のWebサイトに置きます。</li><li>雨量や風速にも切り替えられます。表示やレイアウトを変えて、自分の機能にできます。</li></ol><p><a href="./lab-extension-example.html">観測差メーターを開く</a>。公式サイトに追加するのではなく、自分のページで動かすサンプルです。</p></article>
   <article aria-labelledby="dev-data"><h2 id="dev-data">公開データと利用条件</h2>
     <ul class="wf-dev-list">
       <li><a href="./android-direct-policy.json">Android更新情報（JSON）</a>：配布版、必須更新の最低ビルド番号、APKの照合値。</li>

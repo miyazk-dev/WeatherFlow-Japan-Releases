@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eaf4fb"><meta name="description" content="WeatherFlowの観測アドオンをブラウザーで編集、プレビュー、保存。"><title>アドオン工房｜WeatherFlow Japan</title><link rel="icon" href="./icon.svg"><style>*{box-sizing:border-box}[hidden]{display:none!important}:root{color-scheme:light;background:#eaf4fb;color:#18344c;font:16px/1.6 system-ui,"Hiragino Sans",Meiryo,sans-serif}body{margin:0}a{color:#0d5278;text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #99521a;outline-offset:3px}.wrap{width:min(62rem,100% - 1.5rem);margin:auto}.bar{background:#fff;border-bottom:1px solid #afc8da}.top,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}.top{justify-content:space-between;gap:.1rem 1rem}.top a{min-height:44px;display:inline-flex;align-items:center}.brand{font-weight:800;text-decoration:none;gap:.5rem}.hero{margin:1.4rem 0 1.1rem}.kicker{color:#325b75;font-weight:800;margin:0}.hero h1{font-size:clamp(1.65rem,5vw,2.7rem);line-height:1.2;margin:.1rem 0 .25rem}.hero p{margin:.3rem 0}.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}.paper{min-width:0;background:#fff;border:1px solid #acc7db;border-radius:1.2rem;padding:clamp(.8rem,3vw,1.35rem);margin:0 0 1rem}h2{font-size:1.2rem;margin:0 0 .45rem}.note,small{color:#38596f}.note{font-size:.9rem;margin:.5rem 0}.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.2rem),1fr));gap:.5rem}.row button,.catalog button{white-space:normal}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .75rem;margin-bottom:.65rem}.wide{grid-column:1/-1}label{display:block;font-weight:700;min-width:0}input,select,button{font:inherit;color:inherit;max-width:100%;min-height:44px;border-radius:.7rem;border:1px solid #607f93;padding:.4rem .65rem}input,select{width:100%;min-width:0;background:#f8fcff}button{background:#eef6fb;font-weight:700;cursor:pointer}button.primary{background:#124c74;color:white;border-color:#124c74}button:disabled{background:#e4ecf2;color:#4c6071;cursor:default}.row{margin:.65rem 0}.message{min-height:1.65em;font-size:.9rem;margin:.35rem 0}.issue{color:#872b14}.tile{--wash:#e7f3fc;--tone:#124c74;background:var(--wash);color:#18344c;border-radius:1rem;padding:1rem;overflow-wrap:anywhere}.tile[data-theme=mint]{--wash:#e0f4ec;--tone:#145b47}.tile[data-theme=sunset]{--wash:#ffeddc;--tone:#813e1d}.tile h3{font-size:1.2rem;margin:0}.tile dl{margin:.65rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.tile dl div{background:#fff;padding:.55rem;border-radius:.6rem}.tile dd{margin:0;font-size:1.18rem;font-weight:800;color:var(--tone)}.delta{font-size:clamp(1.25rem,5vw,2.2rem);line-height:1.3;color:var(--tone);margin:.4rem 0 .1rem;font-weight:800}.tile p:not(.delta){margin:.25rem 0}.tile[data-layout=list] dl{grid-template-columns:1fr}.tile[data-layout=list] dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem .6rem}.tile[data-layout=meter] .delta{padding:.4rem .6rem;background:#fff;border-radius:.55rem;border-inline-start:.4rem solid var(--tone)}footer{padding:0 0 1rem} @media(max-width:690px){.stage{grid-template-columns:1fr}.hero{margin-top:1rem}} @media(max-width:350px){.inputs{grid-template-columns:1fr}.wide{grid-column:auto}}</style></head>
+<body><header class="bar"><div class="wrap top"><a class="brand" href="./"><img src="./icon.svg" alt="" width="28" height="28">WeatherFlow Japan</a><nav class="top" aria-label="関連ページ"><a href="./lab.html">観測ラボ</a><a href="./developer.html#extensions">開発者向け</a></nav></div></header>
+<main class="wrap"><header class="hero"><p class="kicker">観測ラボ / 開発者向け</p><h1>アドオン工房</h1><p>ひな形を選んで、その場で作って持ち帰る。</p></header>
+<section class="paper" aria-labelledby="presets"><h2 id="presets">1. ひな形を選ぶ</h2><div class="catalog" id="catalog"></div><p id="preset-note" class="note">ひな形から始めなくても、下の設定を編集できます。</p></section>
+<div class="stage"><section class="paper" aria-labelledby="edit"><h2 id="edit">2. 画面で編集</h2>
+<form id="editor"><div class="inputs">
+<label class="wide">アドオン名<input id="name" maxlength="60" required></label>
+<label>基準の観測所コード<input id="baseline" inputmode="numeric" maxlength="5" required></label>
+<label>比較する観測所コード<input id="comparison" inputmode="numeric" maxlength="5" required></label>
+<label>観測項目<select id="metric"></select></label><label>見た目<select id="layout"><option value="cards">2地点のカード</option><option value="meter">差を強調</option><option value="list">縦並び</option></select></label>
+<label>配色<select id="theme"><option value="sky">青空</option><option value="mint">若葉</option><option value="sunset">夕焼け</option></select></label>
+</div><p class="note">コードは <a href="./lab.html">観測ラボ</a> で確認できます。全角の数字も使えます。</p></form>
+<div class="row"><button id="real" class="primary" type="button">実データを表示</button><button id="demo" type="button">見本に戻す</button></div>
+<p class="message" id="preview-status" role="status"></p>
+</section><section class="paper" aria-labelledby="pre"><h2 id="pre">プレビュー</h2><div id="preview" class="tile"></div><p class="note">差は「基準 − 比較」。欠測と 0 は別に表示します。</p></section></div>
+<section class="paper" aria-labelledby="export"><h2 id="export">3. ダウンロード</h2><div class="row"><button class="primary" id="html" type="button">アドオン（HTML）</button><button id="json" type="button">設定（JSON）</button><button id="open" type="button">設定を読み込む</button><input id="file" aria-label="設定ファイルを選ぶ" type="file" accept=".json,application/json" hidden></div><p class="note">HTMLはブラウザーで開けます。実測の表示には通信が必要です。設定はこのブラウザーに保存され、公式サイトや他の利用者には反映されません。</p><p role="status" id="save-status" class="message"></p><noscript>編集・ダウンロードにはJavaScriptが必要です。</noscript></section>
+</main><footer class="wrap note">観測データ：<a href="./sources.html">気象庁 アメダス</a>。気象庁公式サービスではありません。</footer>
+<script type="module">const api = new URL('./lab-api-v1.js', location.href).href;
+const metrics={temp:['気温','℃',8.2,3.1],precipitation1h:['1時間雨量','mm',0,2.5],precipitation24h:['24時間雨量','mm',1.5,12],wind:['風速','m/s',2,5.1],humidity:['湿度','%',54,61],snow:['積雪深','cm',0,8]};
+const presets=[
+ ['気温差メーター','temp','meter','sky'],['1時間雨量くらべ','precipitation1h','cards','mint'],['24時間雨量くらべ','precipitation24h','list','sky'],
+ ['風速くらべ','wind','meter','sunset'],['湿度くらべ','humidity','cards','mint'],['積雪深くらべ','snow','list','sky']
+];
+const keys=['name','baseline','comparison','metric','layout','theme'];
+const $=id=>document.getElementById(id);
+const make=(name,txt)=>{const el=document.createElement(name);el.textContent=txt;return el};
+const key='wf-lab-addon-draft-v1';
+const normalizeCode=x=>String(x).normalize('NFKC').trim();
+const fromPreset=([name,metric,layout,theme])=>({version:1,name,metric,layout,theme,baseline:'48156',comparison:'48571'});
+function verify(raw){
+ if(!raw||raw.version!==1||!keys.every(k=>typeof raw[k]==='string'))throw Error('形式が違います。工房から保存した設定JSONを選んでください。');
+ const out={version:1};
+ keys.forEach(k=>out[k]=raw[k].trim());
+ if(!out.name||out.name.length>60)throw Error('アドオン名を1〜60文字で入力してください。');
+ for (const k of ['baseline','comparison']) {out[k]=normalizeCode(out[k]);if(!/^\d{5}$/.test(out[k]))throw Error('2地点のコードは5桁で入力してください。');}
+ if(!Object.hasOwn(metrics,out.metric)||!['cards','meter','list'].includes(out.layout)||!['sky','mint','sunset'].includes(out.theme))throw Error('項目、見た目、配色の設定が無効です。');
+ return out;
+}
+function render(tile,c,data){
+ const metric=data.measurements[c.metric];
+ const el=(tag,txt)=>{const n=document.createElement(tag);n.textContent=txt;return n;};
+ const num=(n,signed=false)=>n===null?'欠測':(signed&&n>0?'+':'')+String(n)+' '+metric.unit;
+ tile.dataset.theme=c.theme;tile.dataset.layout=c.layout;
+ const delta=el('p',metric.difference===null?'差を計算できません':num(metric.difference,true));delta.className='delta';
+ const list=el('dl','');
+ for(const loc of ['baseline','comparison']){
+  const d=el('div','');
+  const title=el('dt',(loc==='baseline'?'基準：':'比較：')+data[loc].name);
+  const reading=el('dd',num(metric[loc].value));
+  if(metric[loc].value===null&&metric[loc].reason)reading.title=metric[loc].reason;
+  d.append(title,reading);list.append(d);
+ }
+ const asOf=data.observedAt?'観測 '+data.observedAt.slice(0,10)+' '+data.observedAt.slice(11,16)+' JST':'サンプル値（実測ではありません）';
+ tile.replaceChildren(el('h3',c.name||'無題のアドオン'),el('p',metric.label+'の差（基準 − 比較）'),delta,list,el('small',asOf));
+}
+function sample(c){
+ const [label,unit,a,b]=metrics[c.metric];
+ return {baseline:{name:c.baseline==='48156'?'長野':(c.baseline||'未入力')},comparison:{name:c.comparison==='48571'?'野辺山':(c.comparison||'未入力')},
+ measurements:{[c.metric]:{label,unit,baseline:{value:a},comparison:{value:b},difference:Math.round((a-b)*10)/10}}};
+}
+function formValue(){return {version:1,...Object.fromEntries(keys.map(k=>[k,$(k).value]))}}
+const apply=c=>keys.forEach(k=>$(k).value=c[k]);
+const status=(text,err=false)=>{const p=$('preview-status');p.textContent=text;p.classList.toggle('issue',err)};
+const saveMsg=(text,err=false)=>{const p=$('save-status');p.textContent=text;p.classList.toggle('issue',err)};
+Object.entries(metrics).forEach(([k,m])=>{const opt=make('option',m[0]);opt.value=k;$('metric').append(opt)});
+let c=fromPreset(presets[0]), latest=null, pair='', request=0;
+try{const old=localStorage.getItem(key);if(old)c=verify(JSON.parse(old));}catch{}
+apply(c);
+function draw(){const now=formValue();const same=pair===normalizeCode(now.baseline)+'/'+normalizeCode(now.comparison);
+ render($('preview'),now,same&&latest?latest:sample(now));}
+function changed(){
+ const raw=formValue();
+ request++;$('real').disabled=false;
+ try{localStorage.setItem(key,JSON.stringify(verify(raw)));saveMsg('このブラウザーに下書きを保存しました。');}
+ catch(e){saveMsg(e.name==='QuotaExceededError'||e.name==='SecurityError'?'下書きの保存は利用できません。JSONで保存してください。':e.message,true);}
+ draw();status(latest&&pair===normalizeCode(raw.baseline)+'/'+normalizeCode(raw.comparison)?'実測データを表示中。':'見本を表示中。実データはボタンで取得できます。');
+}
+function replace(c){latest=null;pair='';apply(c);changed();}
+presets.forEach(p=>{
+ const b=make('button',p[0]);b.type='button';
+ b.addEventListener('click',()=>{const a=formValue();const current=[a.baseline,a.comparison].map(normalizeCode);const next=fromPreset(p);
+ if(current.every(code=>/^\d{5}$/.test(code))) [next.baseline,next.comparison]=current;
+ replace(next);$('preset-note').textContent=p[0]+'を読み込みました。観測所コードは変更していません（未入力・無効な場合を除く）。';
+ });$('catalog').append(b);
+});
+$('editor').addEventListener('input',changed);
+$('editor').addEventListener('submit',e=>e.preventDefault());
+$('demo').addEventListener('click',()=>{latest=null;pair='';changed()});
+$('real').addEventListener('click',async()=>{
+ let c;try{c=verify(formValue());}catch(e){status(e.message,true);return}
+ const seq=++request;$('real').disabled=true;status('観測データを確認中…');
+ try{
+  const {fetchComparison}=await import(api);
+  const result=await fetchComparison(c.baseline,c.comparison);
+  if(seq!==request)return;
+  latest=result;pair=c.baseline+'/'+c.comparison;draw();status('実測データを表示中。');
+ }catch(e){if(seq===request)status(e instanceof RangeError?'観測所が見つかりません。5桁のコードを確認してください。':'取得できませんでした。通信を確認して、もう一度お試しください。',true);}
+ finally{if(seq===request)$('real').disabled=false;}
+});
+function exportHtml(c){
+ const css=document.querySelector('style').textContent;
+ const config=JSON.stringify(c).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
+ const code='const c='+config+';\n'+render.toString()+'\n'+
+  'const b=document.querySelector("button"), p=document.querySelector("[role=status]"); document.title=c.name+"｜WeatherFlow"; document.querySelector("h1").textContent=c.name; async function run(){b.disabled=true;p.textContent="観測データを確認中…";try{const {fetchComparison}=await import('+JSON.stringify(api)+');render(document.querySelector(".tile"),c,await fetchComparison(c.baseline,c.comparison));p.textContent="";}catch(e){p.textContent=e instanceof RangeError?"観測所コードを確認してください。":"取得できませんでした。通信を確認して再試行してください。";}finally{b.disabled=false;}} b.addEventListener("click",run);run();';
+ return '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeatherFlow アドオン</title><style>'+css+'</style><body><main class="wrap"><header class="hero"><p class="kicker">WeatherFlow Japan / アドオン</p><h1></h1></header><div class="tile"></div><div class="row"><button class="primary" type="button">実測を更新</button></div><p role="status"></p><p class="note">観測データ：気象庁 アメダス。気象庁公式サービスではありません。</p></main><script type="module">'+code+'</scr'+'ipt></body></html>';
+}
+function download(kind){
+ try{
+  const c=verify(formValue()), html=kind==='html';
+  const url=URL.createObjectURL(new Blob([html?exportHtml(c):JSON.stringify(c,null,2)+'\n'],{type:html?'text/html;charset=utf-8':'application/json;charset=utf-8'}));
+  const a=make('a','');a.href=url;a.download='weatherflow-addon-'+c.metric+'.'+kind;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  saveMsg(html?'HTMLのダウンロードを開始しました。':'設定JSONのダウンロードを開始しました。');
+ }catch(e){saveMsg(e.message,true);}
+}
+$('html').addEventListener('click',()=>download('html'));$('json').addEventListener('click',()=>download('json'));
+$('open').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{if(f.size>16*1024)throw Error('設定JSONが大きすぎます。16 KB以内の設定ファイルを選んでください。');
+ const imported=verify(JSON.parse(await f.text()));replace(imported);saveMsg('設定を読み込みました。');}
+ catch(err){saveMsg(err instanceof SyntaxError?'JSONとして読めません。設定は変更していません。':err.message,true);}
+ finally{e.target.value='';}
+});
+draw();status('見本を表示中。実データはボタンで取得できます。');</script></body></html>
