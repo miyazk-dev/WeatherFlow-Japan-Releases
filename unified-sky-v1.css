@@ -1,0 +1,40 @@
+/* Shared app and guide surfaces. Preserve the existing weather map palette. */
+.wf-pages,.wx-sheet{--wf-ink:#173b59;--wf-soft:#315871;--wf-bg:#edf5ff;--wf-paper:#fff;--wf-stroke:#8daec7;--wf-accent:#184e72;--wf-focus:#88540a}
+.wf-pages{width:min(68rem,calc(100% - 1.5rem));margin-inline:auto;padding:1rem 0 2rem;display:grid;gap:1rem;min-width:0}
+.wf-intro,.wf-panel{color:var(--wf-ink,#173b59);background:var(--wf-paper,#fff);border:1px solid var(--wf-stroke,#8daec7);border-radius:1.35rem;padding:clamp(.95rem,3vw,1.7rem);min-width:0;box-shadow:0 6px 20px #25486d0d}
+.wf-intro{background:linear-gradient(120deg,#f8fcff,#e6f4ff)}
+.wf-pages h1,.wf-pages h2,.wf-pages h3,.wx-sheet .wf-panel h2{color:var(--wf-ink);line-height:1.35;margin:0 0 .65rem}
+.wf-pages h1{font-size:clamp(1.85rem,5.8vw,3.15rem);letter-spacing:.018em}
+.wf-pages h2,.wx-sheet .wf-panel h2{font-size:clamp(1.24rem,3.5vw,1.6rem)}
+.wf-pages h3{font-size:1.05rem;margin:.95rem 0 .3rem}
+.wf-pages p,.wx-sheet .wf-panel p{color:var(--wf-soft);margin:.4rem 0;line-height:1.65}
+.wf-kicker{font-size:.78rem;font-weight:800;letter-spacing:.12em}
+.wf-section-head,.wf-actions,.wf-related{display:flex;flex-wrap:wrap;align-items:center;gap:.36rem .8rem}
+.wf-section-head{justify-content:space-between;margin-bottom:.55rem}
+.wf-section-head a,.wf-related a{color:#184e72!important;text-underline-offset:.18em;display:inline-flex;align-items:center;min-height:44px;font-weight:670}
+.wf-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.wf-route{display:grid;grid-template-columns:2.5rem minmax(0,1fr) max-content;align-items:center;gap:.65rem;min-width:0;min-height:65px;padding:.65rem;border-radius:1rem;border:1px solid #a8c3d8;background:#f4f9ff;color:#173b59!important;text-decoration:none!important}
+.wf-route:hover{background:#dbeeff;color:#173b59!important;border-color:#587990}
+.wf-route strong,.wf-steps strong{display:block;color:#173b59;font-size:1rem;line-height:1.45}
+.wf-route small,.wf-steps small{display:block;color:#315871;font-size:.88rem;line-height:1.5;margin-top:.1rem}
+.wf-mark{display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:#dbeeff;color:#174e72}
+.wf-mark svg{width:1.35rem;height:1.35rem}
+.wf-arrow{font-weight:800;color:#174e72}
+.wf-actions{margin-top:.75rem}
+.wf-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .85rem;border:1px solid #5e8aaa;border-radius:2rem;background:#f5faff;color:#184867!important;font-weight:740;text-decoration:none!important}
+.wf-action-primary,.wf-action-primary:hover{background:#184e72;color:#fff!important;border-color:#184e72}
+.wf-action:not(.wf-action-primary):hover{background:#dbeeff;color:#173b59!important}
+.wf-route:focus-visible,.wf-action:focus-visible,.wf-related a:focus-visible{outline:3px solid #88540a;outline-offset:2px}
+.wf-steps{list-style:none;padding:0;margin:.7rem 0 1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.wf-steps li{position:relative;display:grid;align-content:start;gap:.45rem;min-width:0;margin:0;padding:.8rem;background:#eef7ff;color:#173b59;border:1px solid #9dbbd1;border-radius:1rem}
+.wf-steps li:not(:last-child)::after{content:'›';position:absolute;right:-.8rem;top:38%;color:#184e72;font-weight:900;font-size:1.05rem}
+.wf-step-count{display:block;color:#315871;font-size:.74rem;letter-spacing:.1em;font-weight:800}
+.wf-specs{margin:.65rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.wf-specs div{background:#fff;border:1px solid #a8c3d8;border-radius:.85rem;padding:.54rem .65rem;min-width:0}
+.wf-specs dt{font-size:.82rem;color:#315871}
+.wf-specs dd{color:#173b59;margin:0;font-size:1rem;font-weight:760}
+.wf-tip{background:#edf5ff;border-left:3px solid #6a9bbd;padding:.55rem .72rem;border-radius:.3rem}
+.wf-setting-list{padding-left:1.25rem;line-height:1.7;color:#173b59}
+.wf-pages :is(section,h3,li)[id],.wx-sheet .wf-panel[id]{scroll-margin-top:9rem}
+@media(max-width:620px){.wf-routes,.wf-steps{grid-template-columns:minmax(0,1fr)}.wf-steps li{grid-template-columns:2.5rem minmax(0,1fr);align-items:center}.wf-steps li:not(:last-child)::after{content:'↓';top:auto;right:auto;bottom:-1.12rem;left:1.47rem}}
+@media(max-width:400px){.wf-specs{grid-template-columns:1fr}.wf-specs div{display:grid;grid-template-columns:3rem minmax(0,1fr);align-items:baseline;gap:.3rem}}
