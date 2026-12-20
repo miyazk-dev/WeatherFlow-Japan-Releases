@@ -265,12 +265,14 @@ let cancelForecastFix=()=>{},cancelRadarFix=()=>{};
 function cancelFix(){
  ++manualRevision;++fixRevision;
  cancelForecastFix();cancelRadarFix();
+ get('forecast-location-obs').hidden=true;
  for(const id of ['forecast-location-status','radar-location-status']){const n=get(id);if(n)n.textContent='';}
 }
 function manualSelection(){
  cancelFix();startForecast=false;locationSelection=false;
 }
-async function applyLocation({lat,lon}, {isCurrent=()=>true,automatic=false}={},radarOnly=false){
+async function applyLocation(position, {isCurrent=()=>true,automatic=false}={},radarOnly=false){
+ const {lat,lon}=position;
  if(automatic&&manualRevision)return;
  const revision=++fixRevision, manual=manualRevision;
  const current=()=>revision===fixRevision&&manual===manualRevision&&isCurrent();
@@ -281,7 +283,8 @@ async function applyLocation({lat,lon}, {isCurrent=()=>true,automatic=false}={},
   get('radar-region').click();
   return '雨雲レーダーを現在地周辺に切り替えました。';
  }
- const resolved=await window.WFLocation.area(lat,lon);
+ get('forecast-location-obs').hidden=true;
+ const resolved=await window.WFLocation.forecastPlace(position);
  await officeReady;
  if(!current())return;
  const match=prefectures.find(p=>officeCodes(p.code).includes(resolved.office));
@@ -292,6 +295,7 @@ async function applyLocation({lat,lon}, {isCurrent=()=>true,automatic=false}={},
    children:[...(entry?.children??[]),{code:resolved.area,name:resolved.name}]};
  }
  locationSelection=true;
+ void window.WFLocation.showNearbyObservation(position,get('forecast-location-obs'),current);
  fillRegions({pref:match.code,office:resolved.office,area:resolved.area});
  radarFromGps=true;radarFavorite=null;syncTuner();
  detailCenter={lat,lon,radarTitle:'現在地付近'};
@@ -299,7 +303,7 @@ async function applyLocation({lat,lon}, {isCurrent=()=>true,automatic=false}={},
  const shown=await refresh();
  if(!current())return;
  if(plus.checked){void compare();void loadMunicipalities();}
- return shown?'現在地の予報区：'+resolved.officeName+'・'+resolved.name:'現在地は確認できました。予報を表示できない場合は「天気を更新」をお試しください。';
+ return window.WFLocation.forecastLabel(resolved)+(shown?'':' 予報データが取得できません。「天気を更新」をお試しください。');
 }
 
 // Automatic lookup is used only when browser permission is already granted.

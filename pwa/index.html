@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#edf5ff"><title>WeatherFlow Japan | 天気アプリ</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./wf-pwa-a9e2b965de72.css" data-wf-css="./app-v3-daylight.css|./breeze-v2-daylight.css|./map-view-v2.css|./readable-quick-v1-daylight.css|./atlas-pwa-aligned-v1-daylight.css|./sky-v1-daylight.css|./daylight-v1.css"><script defer src="../wf-location-v1.js?v=localgeo1"></script><script defer src="../wf-weather-detail-v1.js"></script><script type="module" src="./app-film-v1.js?v=allwx1"></script><script defer src="./map-view-v2.js"></script><script defer src="./sky-v1.js"></script><!-- Common shell remains scoped to the PWA. --><style id="rain-film-style">.wf-sky .rain-film{--film-ink:#142d52;--film-line:#a4bfdf;--film-blue:#174aa4;background:#edf5ff;color:var(--film-ink);border:1px solid var(--film-line);border-radius:22px;padding:clamp(9px,2vw,17px);margin-block:9px 12px;min-width:0}
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#edf5ff"><title>WeatherFlow Japan | 天気アプリ</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./wf-pwa-a9e2b965de72.css" data-wf-css="./app-v3-daylight.css|./breeze-v2-daylight.css|./map-view-v2.css|./readable-quick-v1-daylight.css|./atlas-pwa-aligned-v1-daylight.css|./sky-v1-daylight.css|./daylight-v1.css"><script defer src="../wf-location-v1.js?v=municipal1"></script><script defer src="../wf-weather-detail-v1.js"></script><script type="module" src="./app-film-v1.js?v=municipal1"></script><script defer src="./map-view-v2.js"></script><script defer src="./sky-v1.js"></script><!-- Common shell remains scoped to the PWA. --><style id="rain-film-style">.wf-sky .rain-film{--film-ink:#142d52;--film-line:#a4bfdf;--film-blue:#174aa4;background:#edf5ff;color:var(--film-ink);border:1px solid var(--film-line);border-radius:22px;padding:clamp(9px,2vw,17px);margin-block:9px 12px;min-width:0}
 .wf-sky .rain-film-header,.wf-sky .rain-film-nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;margin-bottom:8px}
 .wf-sky .rain-film-kicker{margin:0;color:#365983;font-size:.69rem;font-weight:850;letter-spacing:.13em}
 .wf-sky .rain-film h3{color:var(--film-ink);font-size:clamp(1.05rem,3.8vw,1.45rem);margin:0;line-height:1.35;letter-spacing:-.02em}
@@ -17,12 +17,32 @@
 .wf-sky .rain-film-frame small{font-size:.73rem;color:inherit}
 .wf-sky .rain-film-empty{margin:2px 0;color:#2c4c71;font-size:.85rem}
 .wf-sky .rain-film[hidden],.wf-sky .rain-film-empty[hidden]{display:none!important}
-</style><script defer src="./film-controls-v1.js"></script><link rel="stylesheet" href="../wf-weather-detail-v1.css"><script defer src="../wf-hazard-maps-v1.js"></script></head>
+</style><script defer src="./film-controls-v1.js"></script><link rel="stylesheet" href="../wf-weather-detail-v1.css"><script defer src="../wf-hazard-maps-v1.js"></script><style id="wf-radar-key-v1">
+.wf-radar-key{box-sizing:border-box;min-width:0;margin:.55rem 0;padding:.48rem .62rem;background:#f4f9fd;color:#162e40;border:1px solid #95afc2;border-radius:.6rem;text-align:left}
+.wf-radar-key p,.wf-radar-key ol{margin:0}.wf-radar-key .wf-radar-key-title{font-weight:800;font-size:.92rem;line-height:1.5;color:#162e40}
+.wf-radar-key-title span{font-weight:650;font-size:.79rem}
+.wf-radar-key .wf-radar-key-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.28rem;padding:0;list-style:none;margin-top:.28rem}
+.wf-radar-key-list li{min-width:0;text-align:center;color:#162e40;font-weight:700;font-size:.77rem;line-height:1.4;padding:0;white-space:nowrap}
+.wf-radar-swatch{display:block;height:.52rem;border:1px solid #506572;border-radius:.13rem;background:var(--wf-key-color);margin-bottom:.12rem}
+.wf-radar-key details{margin:.25rem 0 0;padding:0;border:0;background:none;color:#162e40}
+.wf-radar-key summary{display:flex;align-items:center;gap:.3rem;min-height:44px;cursor:pointer;color:#164d76;font-weight:750;font-size:.84rem;list-style:none}
+.wf-radar-key summary::-webkit-details-marker{display:none}
+.wf-radar-key summary::after{content:"";width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.12rem) rotate(45deg)}
+.wf-radar-key details[open]>summary::after{transform:translateY(.08rem) rotate(225deg)}
+.wf-radar-key summary:focus-visible{outline:3px solid #9b461e;outline-offset:2px}
+.wf-radar-key .wf-radar-key-help{border-top:1px solid #9bb5c8;padding:.36rem 0 .1rem;color:#264659;font-size:.83rem;line-height:1.55}
+.wf-radar-key-help p+p{margin-top:.22rem}
+@media(max-width:640px){.wf-radar-key .wf-radar-key-list{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:.27rem}}
+@media(prefers-reduced-motion:no-preference){.wf-radar-key details[open]>.wf-radar-key-help{animation:wf-key-open .17s ease-out both}}
+@keyframes wf-key-open{from{opacity:.42;transform:translateY(-.22rem)}to{opacity:1;transform:translateY(0)}}
+@media(forced-colors:active){.wf-radar-swatch{forced-color-adjust:none}}
+</style>
+</head>
 <body class="pwa-atlas"><a class="skip" href="#main">本文へ</a><header><div class="wrap header"><a class="brand" href="./">WeatherFlow Japan</a><span class="atlas-app-badge">Webアプリ</span></div></header><nav class="quick pwa-atlas-nav" aria-label="アプリの主な機能"><a href="#forecast">予報</a><a href="#radar">雨雲</a><a href="#plus-view">Plus</a><a href="#settings">設定</a></nav>
 <main id="main" class="wrap">
 <section class="hero"><p class="eyebrow">WEATHERFLOW / WEB APP</p><h1>今日の天気</h1><p>3時間・週間の予報と、雨雲・雪・雷の地図。</p><p id="install-guide" class="note">ホーム画面に追加すると、次からこの天気画面を開けます。</p><button type="button" id="install" hidden>ホーム画面に追加</button></section>
 <section class="card" id="forecast"><h2>地域の天気</h2>
-<div class="controls"><button type="button" id="forecast-location">現在地の天気を見る（無料）</button></div><p id="forecast-location-status" class="note" role="status"></p>
+<div class="controls"><button type="button" id="forecast-location">現在地の天気を見る（無料）</button></div><p id="forecast-location-status" class="note" role="status"></p><p id="forecast-location-obs" class="note" role="status" hidden></p>
 <form id="weather-form" class="controls"><label>都道府県<select id="region"></select></label><label id="office-wrap" hidden>気象庁の予報区<select id="office"></select></label><label>細分区域<select id="area"></select></label><button type="submit">天気を更新</button></form>
 <div class="controls"><button id="star" type="button">この地域を保存</button><div id="favorites" class="favorites" aria-label="よく見る地域"></div></div>
 <p id="weather-status" class="note" role="status"></p><div id="weather-results"></div>
@@ -35,6 +55,24 @@
 <p id="radar-location-status" class="note" role="status"></p>
 <div class="sky-stage"><p id="radar-status" role="status" class="note">表示する場所を選んでください。</p>
 <div data-map-view data-map-reset-on="region radar-zoom"><div class="wf-map-actions" role="group" aria-label="地図の拡大と縮小" hidden><button type="button" data-map-minus aria-label="地図を縮小">−</button><output data-map-level aria-live="polite">1倍</output><button type="button" data-map-plus aria-label="地図を拡大">＋</button><button type="button" data-map-reset>元の大きさ</button><small>2本指でも拡大できます。</small><button type="button" data-sky-layer aria-pressed="false">地図のみ</button><button type="button" data-sky-expand hidden>大きく見る</button></div><div class="wf-map-viewport" role="group" aria-label="拡大した地図は矢印キーで移動できます"><div id="map" class="map" hidden aria-label="雨雲の地図"><div id="map-base"></div><div id="map-rain"></div><b class="pin" aria-hidden="true"></b></div></div></div>
+<aside class="wf-radar-key" aria-label="降水の凡例">
+<p class="wf-radar-key-title">降水の強さ <span>（mm/h）</span></p>
+<ol class="wf-radar-key-list" role="list" aria-label="降水の強さの範囲、1時間あたりミリメートル">
+<li><span class="wf-radar-swatch" style="--wf-key-color:#f2f2ff" aria-hidden="true"></span>1未満</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#a0d2ff" aria-hidden="true"></span>1〜5</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#218cff" aria-hidden="true"></span>5〜10</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#0041ff" aria-hidden="true"></span>10〜20</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#faf500" aria-hidden="true"></span>20〜30</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#ff9900" aria-hidden="true"></span>30〜50</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#ff2800" aria-hidden="true"></span>50〜80</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#b40068" aria-hidden="true"></span>80以上</li>
+</ol>
+<details><summary>色と数字の見方</summary><div class="wf-radar-key-help">
+<p>今の強さが1時間続いた場合に相当する量です。その時間帯に実際に降った合計ではありません。例えば20は「20〜30」の色です。</p>
+<p>この色は降水の強さで、雨か雪かは区別できません。「雪・雷などの地図」は別の凡例を使います。</p>
+<p>データを取得できない場合や、降水の重ね表示を切った場合も色は出ません。色がないだけでは「降水なし」とは判断できません。</p>
+</div></details>
+</aside>
 <section class="rain-film" aria-labelledby="rain-film-title" hidden>
  <div class="rain-film-header"><div><p class="rain-film-kicker">RAIN FILM / JST</p><h3 id="rain-film-title">雨雲フィルム</h3></div><p class="rain-film-now">時刻を選べます</p></div>
  <div class="rain-film-nav"><div class="rain-film-kinds" role="group" aria-label="コマの種類"><button type="button" data-film-kind="observation" aria-pressed="true">観測</button><button type="button" data-film-kind="forecast" aria-pressed="false">予測</button></div><div class="rain-film-step" role="group" aria-label="コマ送り"><button type="button" data-film-step="-1" aria-label="前のコマ">‹</button><button type="button" data-film-step="1" aria-label="次のコマ">›</button></div></div>
@@ -42,7 +80,7 @@
  <p class="rain-film-empty" hidden>表示できる予測のコマはありません。観測を選ぶか、少し待って更新してください。</p>
 </section>
 <div class="controls" id="timeline" hidden><label>表示時刻<select id="frame"></select></label><button id="play" type="button">再生</button><button id="radar-refresh" type="button">最新データを確認</button></div>
-<div class="sky-shifts" hidden role="group" aria-label="予測へのショートカット"><button type="button" data-sky-time="0">最新の観測</button><button type="button" data-sky-time="15">＋15分</button><button type="button" data-sky-time="30">＋30分</button></div><p class="note">降水強度の目安（mm/h） <b class="legend"><span>1</span><span>10</span><span>30</span><span>50以上</span></b> ／ 雨雲：気象庁、地図：国土地理院。地図上の点は表示の中心です。</p></div><dialog class="sky-dialog" aria-label="雨雲レーダーの拡大表示"><div class="sky-dialog-top"><strong>雨雲レーダー</strong><button type="button" data-sky-close>閉じる</button></div></dialog><p class="note sky-fine">位置情報は「現在地」を押したときにだけ使用します。</p></section>
+<div class="sky-shifts" hidden role="group" aria-label="予測へのショートカット"><button type="button" data-sky-time="0">最新の観測</button><button type="button" data-sky-time="15">＋15分</button><button type="button" data-sky-time="30">＋30分</button></div><p class="note">降水：気象庁、地図：国土地理院。地図上の点は表示の中心です。</p></div><dialog class="sky-dialog" aria-label="雨雲レーダーの拡大表示"><div class="sky-dialog-top"><strong>雨雲レーダー</strong><button type="button" data-sky-close>閉じる</button></div></dialog><p class="note sky-fine">位置情報は「現在地」を押したときにだけ使用します。</p></section>
 <section class="card" id="plus-view"><p class="eyebrow">PLUS PREVIEW / 無料試験中</p><h2>Plus 試験機能</h2><p>2地点の予報比較・傘メモ・外出前の降水目安を試せます。登録・課金なし。</p>
 <label class="switch"><input type="checkbox" id="plus"> Plus試験機能に参加する</label><div id="plus-panel" hidden>
 <form id="compare-form" class="controls"><label>比較する都道府県<select id="compare-region"></select></label><button type="submit">2地点を見る</button></form>
