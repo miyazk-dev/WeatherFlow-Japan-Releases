@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const base='https://www.jma.go.jp/bosai/';
+  // Use the script's own origin/path so /radar/, /pwa/ and the add-on sample share one dataset.
+  const bundle=new URL('wf-location-areas-v1.json',document.currentScript?.src||location.href).href;
   let pending=null, zones=null, stations=null;
   const messages={
     denied:'位置情報の許可がありません。ブラウザーの設定で許可するか、地点を選んでください。',
@@ -16,12 +18,18 @@
   const inBounds=(lat,lon)=>Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=20&&lat<=47&&lon>=122&&lon<=155;
   function locate(options){
     return new Promise((resolve,reject)=>{
+      // Some providers do not call back if the OS permission prompt is left open.
+      const guard=setTimeout(()=>reject(fail('timeout')), options.timeout+1000);
       navigator.geolocation.getCurrentPosition(({coords})=>{
+        clearTimeout(guard);
         const {latitude:lat,longitude:lon,accuracy}=coords;
         if(!inBounds(lat,lon))return reject(fail('range'));
         if(!Number.isFinite(accuracy)||accuracy>30000)return reject(fail('accuracy'));
         resolve({lat,lon,accuracy});
-      },e=>reject(fail(e.code===1?'denied':e.code===3?'timeout':'unavailable')),options);
+      },e=>{
+        clearTimeout(guard);
+        reject(fail(e.code===1?'denied':e.code===3?'timeout':'unavailable'));
+      },options);
     });
   }
   function fix(){
@@ -36,8 +44,8 @@
     return pending;
   }
   // A bounded retry for transient failures, including a stalled response body.
-  async function fetchJson(url,{timeout=20000,cache='default'}={}){
-    for(let attempt=0;attempt<2;attempt++){
+  async function fetchJson(url,{timeout=20000,cache='default',retries=1}={}){
+    for(let attempt=0;attempt<=retries;attempt++){
       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
       let permanent=false;
       try {
@@ -48,7 +56,7 @@
         }
         return await r.json();
       } catch{
-        if(attempt||permanent)throw fail('data');
+        if(attempt===retries||permanent)throw fail('data');
       } finally {clearTimeout(timer);}
       await new Promise(resolve=>setTimeout(resolve,900));
     }
@@ -64,7 +72,13 @@
   }
   async function area(lat,lon){
     if(!inBounds(lat,lon))throw fail('range');
-    if(!zones)zones=Promise.all([json('common/const/geojson/class10s.json'),json('common/const/area.json')]).then(([g,a])=>{
+    if(!zones)zones=fetchJson(bundle,{timeout:6500,retries:0}).then(data=>{
+      if(!Array.isArray(data.entries) || data.entries.length<100)throw fail('data');
+      return data.entries.map(([office,area,name,officeName,polygons])=>({location:{office,area,name,officeName},polygons}));
+    }).catch(()=>Promise.all([
+      fetchJson(base+'common/const/geojson/class10s.json',{timeout:8500,retries:0}),
+      fetchJson(base+'common/const/area.json',{timeout:8500,retries:0})
+    ]).then(([g,a])=>{
       if(!Array.isArray(g.features)||!a.offices||!a.class10s)throw fail('data');
       const list=[];
       for(const f of g.features){
@@ -75,7 +89,7 @@
         list.push({location:{office,area:code,name:info.name,officeName:a.offices[office].name},polygons});
       }
       return list;
-    }).catch(e=>{zones=null;throw e;});
+    })).catch(e=>{zones=null;throw e;});
     for(const {location,polygons} of await zones){
       if(polygons.some(p=>p.length&&ringContains(p[0],lon,lat)&&!p.slice(1).some(hole=>ringContains(hole,lon,lat))))return location;
     }

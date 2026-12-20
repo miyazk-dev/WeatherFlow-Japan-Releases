@@ -1,0 +1,19 @@
+.wf-public-header{background:#fff;color:#142d43;border-bottom:1px solid #adc7da;position:relative;z-index:8;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",Meiryo,system-ui,sans-serif}
+.wf-public-header *, .wf-public-header *::before, .wf-public-header *::after{box-sizing:border-box}
+.wf-public-wrap{width:min(calc(100% - 2rem),62rem);min-height:62px;margin-inline:auto;position:relative;display:flex;align-items:center;justify-content:space-between;gap:.48rem}
+.wf-public-brand{display:flex;gap:.43rem;align-items:center;color:#142d43;text-decoration:none;font-size:clamp(.92rem,2.8vw,1.1rem);line-height:1.2;font-weight:700;min-width:0}
+.wf-public-brand img{flex:none;display:block}.wf-public-brand strong{font-weight:850}
+.wf-public-menu{margin:0;padding:0;border:0;background:none;border-radius:0;flex:none}
+.wf-public-menu>summary{margin:0;display:flex;gap:.3rem;align-items:center;min-height:44px;padding:.29rem .62rem;border:1px solid #85a3ba;border-radius:.47rem;background:#edf6fc;color:#142d43;cursor:pointer;list-style:none;font-size:.86rem;font-weight:750}
+.wf-public-menu>summary::-webkit-details-marker{display:none}
+.wf-public-menu>summary:hover,.wf-public-menu[open]>summary{background:#dceaf4}
+.wf-public-panel{position:absolute;top:calc(100% + .27rem);right:0;width:min(100%,39rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem .85rem;padding:.62rem .78rem;background:#fff;color:#142d43;border:1px solid #85a3ba;border-radius:.55rem;box-shadow:0 .35rem 1.1rem #142d4330;max-height:min(80vh,32rem);overflow:auto}
+.wf-public-menu:not([open])>.wf-public-panel{display:none}.wf-public-group{min-width:0}
+.wf-public-group p{margin:0;border-bottom:1px solid #c4d5e2;padding:0 0 .24rem;font-size:.79rem;line-height:1.45;font-weight:800;color:#435a6b}
+.wf-public-group a{display:flex;align-items:center;min-height:44px;color:#184e73;font-size:.88rem;font-weight:700;line-height:1.4;text-decoration:underline;text-underline-offset:.19em;overflow-wrap:anywhere}
+.wf-public-group a[aria-current=page]{color:#142d43;text-decoration:none}
+.wf-public-header :focus-visible,.wf-public-skip:focus-visible{outline:3px solid #a3421d;outline-offset:2px}
+.wf-public-header a:focus-visible{outline-offset:-2px}
+.wf-public-skip{position:fixed;z-index:10;left:.5rem;top:.5rem;background:#fff;color:#184e73;padding:.45rem .7rem;transform:translateY(-180%)}
+.wf-public-skip:focus{transform:none}
+@media(max-width:420px){.wf-public-wrap{min-height:57px}.wf-public-brand img{width:32px;height:32px}.wf-public-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:.38rem;padding:.48rem}.wf-public-group a{font-size:.81rem}}

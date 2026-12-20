@@ -41,10 +41,14 @@ header.lab-hero{margin:1.6rem 0 1.2rem}.lab-kicker{font-size:.85rem;margin:0;fon
 .lab-dev-tools{border-top:1px solid #c4d6e4;margin-top:.8rem;padding-top:.25rem}.lab-dev-tools summary{min-height:44px;display:flex;align-items:center;font-weight:750;cursor:pointer;color:#184e72}.lab-dev-tools summary::before{content:'▸';margin-right:.4em}.lab-dev-tools[open] summary::before{content:'▾'}
 .lab-dev-tools a{display:inline-flex;align-items:center;min-height:44px}.lab-dev-tools p,#lab-dev-status{margin:.3rem 0}#lab-dev-status:empty{display:none}#lab-dev-link{width:100%;min-width:0;padding:.4rem}
 </style>
-<script src="./wf-location-v1.js?v=slow1"></script></head>
+<script src="./wf-location-v1.js?v=localgeo1"></script><link rel="stylesheet" href="./wf-public-header-v1.css"><script defer src="./wf-public-header-v1.js"></script></head>
 <body>
 <a href="#main" class="lab-skip">本文へ移動</a>
-<div class="lab-bar"><div class="lab-shell"><a class="lab-brand" href="./"><img src="./icon.svg" width="30" height="30" alt="">WeatherFlow Japan</a><nav aria-label="関連ページ"><a href="./weather.html#forecast">予報を見る</a><a href="./radar/">雨雲レーダー</a></nav></div></div>
+<header class="wf-public-header" data-wf-public-header><div class="wf-public-wrap">
+<a class="wf-public-brand" href="./" aria-label="WeatherFlow Japan ホーム"><img src="./icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a>
+<details class="wf-public-menu"><summary><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>メニュー</span></summary>
+<nav aria-label="ページメニュー" class="wf-public-panel"><div class="wf-public-group"><p>天気を見る</p><a href="./weather-tools-beta.html">全国の天気</a><a href="./radar/">雨雲レーダー</a><a href="./lab.html" aria-current="page">観測ラボ</a></div><div class="wf-public-group"><p>アプリを使う</p><a href="./android.html">アプリについて</a><a href="./guide.html">使い方</a><a href="./pwa/">ホーム画面用Webアプリ</a><a href="./releases.html">更新情報</a></div><div class="wf-public-group"><p>運営・開発</p><a href="./notices.html">お知らせ</a><a href="./developer.html">開発者向け</a><a href="./index.html#site-info">規約・運営情報</a></div></nav>
+</details></div></header>
 <main id="main" class="lab-shell">
 <header class="lab-hero"><p class="lab-kicker">アメダスの実測値</p><h1>観測ラボ</h1><p>気温や雨量を、ふたつの観測所で比べる。予報ではなく、実際に観測されたデータです。</p></header>
 <section class="lab-panel" aria-labelledby="lab-set"><h2 id="lab-set">観測所を選ぶ</h2>

@@ -149,8 +149,11 @@
       city.value=localKey;syncFavorites();map.closest('[data-map-view]').dispatchEvent(new Event('wf-map-reset'));unpin.hidden=false;$('save').disabled=true;
       $('save-status').textContent='';redraw();
       return accuracy>1500?'おおよその現在地周辺を表示しています。':'現在地周辺の雨雲を表示しています。';
-    },{auto:(dedicated||location.hash==='#live-radar')&&!query.has('place')&&!query.has('gps')});
-    if(dedicated&&query.get('gps')==='1')loc.focus({preventScroll:true});
+    },{auto:(dedicated||location.hash==='#live-radar')&&!query.has('place')});
+    if(dedicated&&query.get('gps')==='1'){
+      loc.focus({preventScroll:true});
+      geoStatus.textContent='「現在地」を押すと周辺の雨雲を表示します。';
+    }
   } else loc.hidden=true;
   unpin.onclick=()=>{
     cancelLocate();forgetPin();
