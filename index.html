@@ -1,55 +1,64 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="WeatherFlow Japan は、今日の天気、雨雲の動き、週間予報を見やすくまとめた無料の Android 天気アプリです。">
-<meta name="theme-color" content="#edf5ff">
-<title>WeatherFlow Japan｜今日の空を、ひと目で。</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=sky1">
-<script defer src="app.js?v=stable111"></script>
-<meta name="wf-site-revision" content="2026121803"><link rel="stylesheet" href="./wf-page-79dded8db759.css" data-wf-css="site-version.css?v=1|./home-bulletin-v1-daylight.css|./site-breeze-v2-daylight.css|./home-sky-v2-daylight.css"><script defer src="site-version.js?v=1"></script><link rel="stylesheet" href="./wf-shell-6f2820a944f1.css" data-wf-css="./atlas-aligned-v1-daylight.css|./daylight-v1.css"><script type="speculationrules" id="wf-prefetch-rules">{"prefetch":[{"where":{"selector_matches":"a[data-wf-prefetch]"},"eagerness":"moderate"}]}</script><link rel="stylesheet" href="./unified-sky-v1.css"></head>
-<body class="wf-atlas wf-breeze home wx-bulletin" data-atlas="home">
+<meta name="description" content="WeatherFlow Japanで全国の天気と雨雲をすぐ確認。Android版のダウンロードと、ブラウザーで使える機能も案内します。">
+<meta name="theme-color" content="#edf6fc">
+<title>WeatherFlow Japan｜全国の天気と雨雲</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./home-clear-v1.css">
+<script defer src="./home-menu-v1.js"></script>
+</head>
+<body id="top">
 <a class="skip" href="#main">本文へ移動</a>
-<header class="header"><div class="wrap bar">
-<a class="brand" href="#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
-<details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
-<nav class="atlas-menu" aria-label="ページメニュー"><div class="atlas-menu-group"><p>天気を見る</p><a href="./weather-tools-beta.html">全国の天気</a><a href="./radar/">雨雲レーダー</a><a href="./lab.html">観測ラボ</a></div><div class="atlas-menu-group"><p>アプリを使う</p><a href="./android.html">アプリについて</a><a href="./guide.html">使い方</a><a href="./pwa/">ホーム画面用Webアプリ</a><a href="./releases.html">更新情報</a></div><div class="atlas-menu-group"><p>運営・開発</p><a href="./notices.html">お知らせ</a><a href="./developer.html">開発者向け</a><a href="./index.html#site-info">規約・運営情報</a></div></nav></details>
-</div></header><nav class="atlas-tabs" aria-label="主要ページ"><div class="atlas-track"><a href="./" aria-current="page">ホーム</a><a href="./weather-tools-beta.html" data-wf-prefetch>天気</a><a href="./radar/" data-wf-prefetch>雨雲</a><a href="./android.html" data-wf-prefetch>アプリ</a><a href="./guide.html" data-wf-prefetch>使い方</a></div></nav>
-<main id="main" class="wx-sheet">
-  <section class="wx-mast" id="top" aria-labelledby="wx-title">
-    <div class="wx-copy">
-      <p class="wx-kicker"><span aria-hidden="true"></span> ウェザーフロージャパン</p>
-      <h1 id="wx-title">出かける前に、<br class="wx-break">空をチェック。</h1>
-      <p class="wx-lead">全国の天気と、これからの雨。</p>
-      <div class="wf-actions"><a class="wf-action wf-action-primary" href="./weather-tools-beta.html">全国の天気</a><a class="wf-action" href="./radar/live.html#live-radar">いまの雨雲</a></div>
-    </div>
-    <div class="wx-figure" aria-hidden="true">
-      <svg viewBox="0 0 480 230" preserveAspectRatio="xMidYMid slice" focusable="false">
-        <defs><pattern id="wx-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9be9de" stroke-opacity=".23"/></pattern></defs>
-        <path fill="url(#wx-grid)" d="M0 0h480v230H0z"/>
-        <g class="wx-isobars" fill="none" stroke="#9be9de" stroke-width="1.3" opacity=".57">
-          <path d="M-102 146C29 12 149 151 319 65s252-42 288-117"/><path d="M-102 169C29 35 149 174 319 88s252-42 288-117"/><path d="M-102 192C29 58 149 197 319 111s252-42 288-117"/><path d="M-102 215C29 81 149 220 319 134s252-42 288-117"/><path d="M-102 238C29 104 149 243 319 157s252-42 288-117"/><path d="M-102 261C29 127 149 266 319 180s252-42 288-117"/>
-        </g>
-        <circle cx="293" cy="85" r="33" fill="#f6c862"/>
-        <path d="M164 140a27 27 0 0 1 26-27 39 39 0 0 1 75-14 30 30 0 1 1 15 56h-91a25 25 0 0 1-25-15Z" fill="#e2f3f1"/>
-        <path class="wx-rainmark" d="m205 169-10 17m39-17-10 17m39-17-10 17m39-17-10 17" fill="none" stroke="#75ebd4" stroke-width="4" stroke-linecap="round"/>
-      </svg>
-      <span class="wx-chart-label">天気図をモチーフにしたイラスト</span>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="WeatherFlow Japan ホーム" aria-current="page"><img src="./icon.svg" width="38" height="38" alt=""><span>WeatherFlow <strong>Japan</strong></span></a>
+    <details class="menu" id="site-menu">
+      <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>メニュー</span></summary>
+      <nav aria-label="サイトメニュー" class="menu-panel">
+        <div class="menu-group"><p>天気を見る</p><a href="./weather-tools-beta.html">全国の天気</a><a href="./radar/">雨雲レーダー</a><a href="./features.html">機能一覧</a></div>
+        <div class="menu-group"><p>アプリ</p><a href="./android.html">アプリについて</a><a href="#download">Android版を入手</a><a href="./guide.html">使い方</a><a href="./pwa/">ホーム画面用Web版</a></div>
+        <div class="menu-group"><p>サイト情報</p><a href="./notices.html">お知らせ</a><a href="./releases.html">更新情報</a><a href="#site-info">規約・運営情報</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" id="web-beta" aria-labelledby="home-title">
+    <h1 id="home-title">全国の天気と、<wbr>いまの雨雲。</h1>
+    <p class="hero-lead">アプリを入れなくても、ブラウザーですぐに確認できます。</p>
+    <div class="hero-actions">
+      <a class="action action-primary" href="./weather-tools-beta.html">全国の天気を見る<span aria-hidden="true">→</span></a>
+      <a class="action" href="./radar/live.html#live-radar">雨雲レーダーを開く<span aria-hidden="true">→</span></a>
     </div>
   </section>
-
-  <section class="wf-panel" id="web-beta" aria-labelledby="wx-links"><div class="wf-section-head"><h2 id="wx-links">すぐ使う</h2><a href="./features.html">機能一覧</a></div><nav class="wf-routes" aria-label="天気と雨雲"><a class="wf-route" href="./weather-tools-beta.html"><span class="wf-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.2-8 6 6 0 0 1 11.2 1 3.5 3.5 0 0 1-.8 7Z"/></svg></span><span><strong>全国の天気</strong><small>47都道府県・週間予報</small></span><span class="wf-arrow" aria-hidden="true">→</span></a><a class="wf-route" href="./radar/"><span class="wf-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 7-7"/></svg></span><span><strong>雨雲レーダー</strong><small>実況・予測・お気に入り</small></span><span class="wf-arrow" aria-hidden="true">→</span></a><a class="wf-route" href="./radar/commute.html"><span class="wf-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></span><span><strong>出発・到着の雨</strong><small>2地点を同じ時刻で比較</small></span><span class="wf-arrow" aria-hidden="true">→</span></a><a class="wf-route" href="./lab.html"><span class="wf-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 16l4-5 3 2 5-6"/></svg></span><span><strong>観測ラボ</strong><small>気温・雨量などを2地点で比較</small></span><span class="wf-arrow" aria-hidden="true">→</span></a></nav></section>
-
+  <section class="choose" id="features" aria-labelledby="choose-title">
+    <h2 id="choose-title">アプリとWeb版</h2>
+    <div class="choices">
+      <a class="choice" href="./android.html"><span><strong>アプリについて</strong><small>対応端末・Android版とWeb版の違い</small></span><span aria-hidden="true">→</span></a>
+      <a class="choice" href="./features.html"><span><strong>使える機能</strong><small>予報・観測ラボ・出発と到着の雨など</small></span><span aria-hidden="true">→</span></a>
+    </div>
+  </section>
   <span id="android-preview" aria-hidden="true"></span>
-  <section class="wx-package" id="download" aria-labelledby="wx-android">
-    <div><p class="wx-kicker">Android 8.0以上 · 署名済み正式版</p><h2 id="wx-android">ウェザーフロー天気 1.1.9</h2><p class="wx-warning" id="wx-update-note">1.1.7からの上書き更新は実機で確認済み。旧版は消さずに更新してください。警告が出たら中止してください。</p><p class="wx-muted"><a href="./android.html">アプリ紹介</a> ／ <a href="./releases.html">更新内容・ファイルの確認</a></p></div>
-    <div class="wx-download"><a class="wx-primary" href="./WeatherFlow-Japan-1.1.9.apk" download="WeatherFlow-Japan-1.1.9.apk" aria-describedby="wx-update-note">正式版 1.1.9 をダウンロード</a></div>
+  <section class="download" id="download" aria-labelledby="download-title">
+    <div><p class="overline">Android 8.0以上 · 署名済み</p><h2 id="download-title">Android版 1.1.9</h2><p class="download-note" id="download-note">更新する場合は旧版を削除せず、Androidの確認画面で操作してください。警告が出たら中止してください。</p></div>
+    <div class="download-actions"><details class="apk-confirm"><summary class="action action-primary">ダウンロードに進む<span aria-hidden="true">↓</span></summary>
+      <div class="apk-panel">
+        <p>APKをインストールできるのはAndroidだけです。iPhone・iPad・PCでは<a href="./pwa/">Web版</a>をご利用ください。</p>
+        <p>PCなどからAndroidへ転送するために、端末を問わずファイルを保存できます。</p>
+        <p><a href="./terms.html">利用規約</a> ／ <a href="./privacy.html">プライバシーポリシー</a></p>
+        <div class="apk-ack"><input type="checkbox" id="apk-acknowledged"><label for="apk-acknowledged">注意事項を確認しました</label><div class="apk-final"><a class="action action-primary" href="./WeatherFlow-Japan-1.1.9.apk" download="WeatherFlow-Japan-1.1.9.apk" aria-describedby="download-note">正式版をダウンロード<span aria-hidden="true">↓</span></a></div></div>
+      </div>
+    </details><a href="./guide.html">インストールの図解</a></div>
   </section>
-
-  <section id="features" class="wx-more" aria-labelledby="wx-news"><h2 id="wx-news" class="wx-section-title">最新のお知らせ</h2><p><a href="./notices.html#site-refresh-20261219">公式サイトをリニューアル</a> ／ <a href="./notices.html#android-119">1.1.9の更新確認</a></p></section>
-  <section class="wf-panel" id="site-info" aria-labelledby="wx-info"><div class="wf-section-head"><h2 id="wx-info">アプリ・運営情報</h2></div><nav class="wf-routes" aria-label="アプリ・運営情報"><a class="wf-route" href="./android.html"><span class="wf-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18h4m-5-7 2 2 4-4"/></svg></span><span><strong>アプリについて</strong><small>Android版とWeb版の違い</small></span><span class="wf-arrow" aria-hidden="true">→</span></a><a class="wf-route" href="./guide.html"><span class="wf-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V7a2 2 0 0 1 4 0v4l4 1a3 3 0 0 1 2 3l-1 5H9l-4-5a1.5 1.5 0 0 1 2-2Z"/></svg></span><span><strong>使い方</strong><small>インストール・更新の図解</small></span><span class="wf-arrow" aria-hidden="true">→</span></a><a class="wf-route" href="./developer.html"><span class="wf-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/></svg></span><span><strong>開発者向け</strong><small>ソース・配布情報・不具合報告</small></span><span class="wf-arrow" aria-hidden="true">→</span></a><a class="wf-route" href="./pwa/"><span class="wf-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 8h10M7 12h6M7 16h4"/></svg></span><span><strong>ホーム画面用Webアプリ</strong><small>iPhone・iPad・パソコンでも使える</small></span><span class="wf-arrow" aria-hidden="true">→</span></a></nav><p class="wf-related"><a href="./notices.html">お知らせ</a><a href="./history.html" id="changelog">変更履歴</a><a href="./terms.html">利用規約</a><a href="./privacy.html">プライバシー</a><a href="./sources.html">データ出典</a></p></section>
+  <section class="news" aria-labelledby="news-title"><h2 id="news-title">お知らせ</h2><ul><li><a href="./notices.html">運営からのお知らせ</a></li><li><a href="./releases.html">Android版の更新情報</a></li><li id="changelog"><a href="./history.html">変更履歴</a></li></ul></section>
 </main>
-<footer><p class="wrap wf-release-status">Webベータ公開中 · Android正式版 1.1.9</p><div class="wrap foot"><div><a class="brand" href="#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="sources.html">気象庁</a> ／ アプリ地図：<a href="sources.html">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="./developer.html">開発者向け</a><a href="guide.html">使い方</a><a href="releases.html">リリース情報</a><a href="about.html">開発の思い</a><a href="notices.html">運営からのお知らせ</a><a href="history.html">変更履歴</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="sources.html">著作権・ライセンス</a></nav></div></footer>
-</body></html>
+<footer id="site-info"><div class="wrap foot">
+  <p class="foot-name">WeatherFlow Japan</p>
+  <p class="foot-credit">気象庁のデータと地理院地図を利用した非公式サービスです。</p>
+  <nav aria-label="規約・運営情報"><a href="./terms.html">利用規約</a><a href="./privacy.html">プライバシー</a><a href="./sources.html">データ出典</a><a href="./about.html">開発の思い</a><a href="./developer.html">開発者向け</a></nav>
+</div></footer>
+</body>
+</html>
