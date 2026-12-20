@@ -71,3 +71,12 @@ footer{margin-top:1rem;border-top:1px solid #a4bccc;background:#e9f2f8}
 .news-grid h3 { margin:.1rem 0 .2rem; line-height:1.42 }
 .news-grid h3 a { font-size:1rem; color:#07385f; text-underline-offset:.16em }
 .news-more a { text-underline-offset:.16em }
+
+/* Keep short-window navigation in front of the bottom tabs and scroll its
+   contents instead of scrolling the document to reach the final links. */
+.site-header{position:relative;z-index:16}
+.menu-panel{box-sizing:border-box;max-height:calc(100vh - 6.5rem);max-height:calc(100dvh - 6.5rem);overflow:auto;overscroll-behavior:contain;scroll-padding-block:.3rem}
+@media(max-width:600px){
+ .menu-panel{max-height:calc(100vh - 8rem);max-height:calc(100dvh - 8rem - env(safe-area-inset-bottom,0px))}
+}
+.menu-group a:focus-visible{outline:3px solid #914d06;outline-offset:-3px;border-radius:.3rem}
