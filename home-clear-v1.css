@@ -62,3 +62,12 @@ footer{margin-top:1rem;border-top:1px solid #a4bccc;background:#e9f2f8}
 .apk-ack label{min-height:44px;display:flex;align-items:center}
 .apk-final{display:none;grid-column:1/-1}
 .apk-ack input:checked~.apk-final{display:block}
+
+.news-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.7rem; margin-top:.55rem }
+.news-grid article { padding:.75rem .85rem; border:1px solid #c4d4e3; background:#fff; border-radius:14px; min-width:0 }
+.news-grid p { margin:0; font-size:.875rem; color:#2b4661 }
+.news-grid .news-meta { font-size:.8rem; font-weight:700 }
+.news-grid time { white-space:nowrap; margin-left:.42rem }
+.news-grid h3 { margin:.1rem 0 .2rem; line-height:1.42 }
+.news-grid h3 a { font-size:1rem; color:#07385f; text-underline-offset:.16em }
+.news-more a { text-underline-offset:.16em }
