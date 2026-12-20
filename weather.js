@@ -49,7 +49,7 @@
       const general = localAt < 0 ? forecast : forecast.slice(0, localAt).trim();
       const local = localAt < 0 ? '' : forecast.slice(localAt + '所により'.length).trim();
       card.append(make('h2', (index ? '明日' : '今日') + ' · ' + dayLabel(date)));
-      if (general || !local) card.append(make('p', general || '発表データなし', 'wf-daily-general'));
+      if (general || !local) card.append(window.WFWeatherDetail?.markedText('p', general || '発表データなし', 'wf-daily-general') || make('p', general || '発表データなし', 'wf-daily-general'));
       if (local) {
         const note = make('p', '', 'wf-daily-local');
         note.append(make('strong', '一部の地域'), document.createTextNode(local.replace(/ +(?=まで|から)/g, '')));
@@ -74,6 +74,7 @@
     renderTemps(days);
     renderOutdoor(code, today, wind, windRow, precip, pr);
     renderWeek();
+    window.WFWeatherDetail?.threeHour(code,row?.area?.name || '選択地域');
   }
   function renderOutdoor(code, today, wind, windRow, precip, pr) {var _area$selectedOptions, _wind$timeDefines2, _windRow$winds2, _temp$timeDefines, _station$temps;
     const mode = $('wx-outdoor-mode'),summary = $('wx-outdoor-summary');
@@ -93,11 +94,11 @@
     const section = $('wx-week'), list = $('wx-week-list'), note = $('wf-week-note');
     if (!section || !list) return;
     const series = forecastSeries(data && data[1], 'weatherCodes');
-    const region = rowFor(series, area.value) || (series && series.areas && series.areas.length === 1 ? series.areas[0] : null);
+    const region = rowFor(series, area.value) || window.WFWeatherDetail?.weeklyRegion(series?.areas, area.selectedOptions[0]?.textContent);
     const built = [];
-    const labels = { '1':'晴れ', '2':'くもり', '3':'雨', '4':'雪' };
+
     const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
-    if (region && Array.isArray(series.timeDefines)) series.timeDefines.forEach((timestamp, index) => {
+    if (region && Array.isArray(series.timeDefines)) series.timeDefines.slice(0,7).forEach((timestamp, index) => {
       const date = String(timestamp).slice(0, 10);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
       const weekday = weekdays[new Date(date + 'T00:00:00Z').getUTCDay()];
@@ -105,11 +106,11 @@
       const code = String((region.weatherCodes || [])[index] || '');
       const raw = (region.pops || [])[index];
       const chance = hasValue(raw) && Number(raw) >= 0 && Number(raw) <= 100 ? Number(raw) : null;
-      const family = labels[code.charAt(0)];
+      const label = window.WFWeatherDetail?.weatherLabel(code) || '天気データなし';
       const item = make('li', '', 'wf-week-day');
       const day = make('time', '', 'wf-week-date'); day.dateTime = date;
       day.append(make('b', dayLabel(date)), make('span', weekday + '曜日', 'wf-week-dayname'));
-      const sky = make('p', !family ? '天気は未発表' : (code.slice(1) === '00' ? family : family + 'を含む予報'), 'wf-week-sky');
+      const sky = window.WFWeatherDetail?.markedText('p', label, 'wf-week-sky') || make('p', label, 'wf-week-sky');
       const rain = make('div', '', 'wf-week-rain');
       const value = make('b', chance === null ? '未発表' : chance + '%', 'wf-week-rain-value');
       if (chance === null) value.setAttribute('data-missing', '');
@@ -174,6 +175,7 @@
     point.disabled = true;
     if (officeLoaded !== code || !data) {
       if ($('wx-outdoor-summary')) $('wx-outdoor-summary').textContent = '';
+      window.WFWeatherDetail?.threeHour('','');
       $('wx-days').replaceChildren();$('wx-rain').hidden = true;$('wx-temps').hidden = true;if ($('wx-week')) $('wx-week').hidden = true;
       status.textContent = '';
     }
@@ -201,7 +203,7 @@
     try {outdoor.value = localStorage.getItem('wfOutdoorMode') === 'winter' ? 'winter' : 'sport';} catch {}
     outdoor.addEventListener('change', () => {try {localStorage.setItem('wfOutdoorMode', outdoor.value);} catch {}render();});
   }
-  refresh.addEventListener('click', load);
+  refresh.addEventListener('click', ()=>{if(!area.disabled)window.WFWeatherDetail?.threeHour(area.value,area.selectedOptions[0]?.textContent||'選択地域',true);void load();});
   async function start() {
     try {
       config = await json(base + 'common/const/area.json');

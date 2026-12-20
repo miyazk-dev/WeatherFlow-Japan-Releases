@@ -40,7 +40,7 @@
 @media(min-width:920px){#live-radar .station-stage{grid-template-columns:minmax(0,1fr) minmax(300px,.52fr)}}
 @media(max-width:355px){#live-radar .weather-station-head{margin-bottom:.55rem}.weather-station-head nav{font-size:.82rem;gap:0 .75rem}}
 @media(forced-colors:active){#live-radar .station-console .rain-film-frame[aria-current=true]{outline:2px solid Highlight;outline-offset:-3px}}
-</style><style>.wf-radar-shortcuts a{background:#eaf4ff!important;color:#123755!important;border-color:#698cac!important}.wf-radar-shortcuts a:hover{background:#d8ebff!important;color:#123755!important}.wf-radar-shortcuts a:focus-visible{outline:3px solid #ffd77a;outline-offset:3px}</style></head><body class="wf-atlas wf-breeze inner" data-atlas="radar"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
+</style><style>.wf-radar-shortcuts a{background:#eaf4ff!important;color:#123755!important;border-color:#698cac!important}.wf-radar-shortcuts a:hover{background:#d8ebff!important;color:#123755!important}.wf-radar-shortcuts a:focus-visible{outline:3px solid #ffd77a;outline-offset:3px}</style><link rel="stylesheet" href="./wf-weather-detail-v1.css"><script defer src="./wf-hazard-maps-v1.js"></script></head><body class="wf-atlas wf-breeze inner" data-atlas="radar"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
 <a class="brand" href="./#top"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
 <nav class="atlas-menu" aria-label="ページメニュー"><div class="atlas-menu-group"><p>天気を見る</p><a href="./weather-tools-beta.html">全国の天気</a><a href="./radar/" aria-current="page">雨雲レーダー</a><a href="./lab.html">観測ラボ</a></div><div class="atlas-menu-group"><p>アプリを使う</p><a href="./android.html">アプリについて</a><a href="./guide.html">使い方</a><a href="./pwa/">ホーム画面用Webアプリ</a><a href="./releases.html">更新情報</a></div><div class="atlas-menu-group"><p>運営・開発</p><a href="./notices.html">お知らせ</a><a href="./developer.html">開発者向け</a><a href="./index.html#site-info">規約・運営情報</a></div></nav></details>
@@ -74,5 +74,18 @@
 <p>出発と到着の時刻に、選んだ都市の中心付近に降水エコーがあるか確認できます。位置情報は取得しません。</p>
 <div class="r-controls"><label>出発地<select id="r-trip-from"></select></label><button type="button" id="r-trip-gps" class="button outline">現在地を出発地にする</button><label>到着地<select id="r-trip-to"></select></label><label>出発時刻<select id="r-trip-time"></select></label><label>所要時間<select id="r-trip-duration"><option value="10">10分</option><option value="20">20分</option><option value="30">30分</option><option value="45">45分</option></select></label><button type="button" class="button outline" id="r-trip-check" disabled>降水をチェック</button></div>
 <p id="r-trip-gps-status" role="status"></p><p class="wx-source" id="r-trip-status" role="status">雨雲を取得すると出発時刻を選べます。データは最大60分先までです。</p><ul id="r-trip-list"></ul>
-<p class="wt-back"><a href="weather.html#web-tools">天気の機能一覧へ</a></p></section></main><footer><p class="wrap wf-release-status">Webベータ公開中 · Android正式版 1.1.9</p><div class="wrap foot"><div><a class="brand" href="./#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="sources.html">気象庁</a> ／ アプリ地図：<a href="sources.html">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="./developer.html">開発者向け</a><a href="guide.html">使い方</a><a href="releases.html">リリース情報</a><a href="about.html">開発の思い</a><a href="notices.html">運営からのお知らせ</a><a href="history.html">変更履歴</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="sources.html">著作権・ライセンス</a></nav></div></footer>
+<p class="wt-back"><a href="weather.html#web-tools">天気の機能一覧へ</a></p></section><div class="wrap"><details class="wf-detail-panel" id="wf-hazard-maps" data-wf-hazard-maps>
+<summary>雪・雷・突風の地図</summary>
+<p>3時間の降雪量、積雪の深さ、雷の活動度、竜巻などの激しい突風の発生確度を切り替えられます。</p>
+<div class="wf-detail-controls">
+<label>表示する情報<select data-layer><option value="snowf03h">3時間降雪量</option><option value="snowd">積雪の深さ</option><option value="thns">雷の活動度</option><option value="trns">激しい突風の発生確度</option></select></label>
+<label>地図の範囲<select data-region><option value="japan">全国</option><option value="north">北海道</option><option value="tohoku">東北</option><option value="kanto">関東</option><option value="chubu">中部</option><option value="kinki">近畿</option><option value="chugoku">中国・四国</option><option value="kyushu">九州</option><option value="okinawa">沖縄</option></select></label>
+<label>時刻<select data-time disabled></select></label><button type="button" data-reload>地図を更新</button>
+</div>
+<p data-status role="status"></p>
+<div class="wf-detail-map" data-map role="img" hidden></div>
+<div data-legend></div>
+<p>色がない場所も安全とは限りません。表示は気象庁の解析・予報で、警報や避難情報の代わりにはなりません。</p>
+</details>
+</div></main><footer><p class="wrap wf-release-status">Webベータ公開中 · Android正式版 1.1.9</p><div class="wrap foot"><div><a class="brand" href="./#top"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="sources.html">気象庁</a> ／ アプリ地図：<a href="sources.html">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="./developer.html">開発者向け</a><a href="guide.html">使い方</a><a href="releases.html">リリース情報</a><a href="about.html">開発の思い</a><a href="notices.html">運営からのお知らせ</a><a href="history.html">変更履歴</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="sources.html">著作権・ライセンス</a></nav></div></footer>
 </body></html>
