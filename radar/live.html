@@ -72,7 +72,27 @@
 .wr-explain{font-size:.9rem;color:#385568}
 .wr-entry-label{font-size:.93rem;color:#385568;margin-bottom:.5rem}
 @media(max-width:360px){.wr-nav a{padding-inline:.68rem}.wr-card,.wr-steps li{padding:.72rem .85rem}}
-</style><link rel="stylesheet" href="../wf-weather-detail-v1.css"><script defer src="../wf-hazard-maps-v1.js"></script></head><body class="wf-atlas wf-breeze inner" data-atlas="radar"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
+</style><link rel="stylesheet" href="../wf-weather-detail-v1.css"><script defer src="../wf-hazard-maps-v1.js"></script><style id="wf-radar-key-v1">
+.wf-radar-key{box-sizing:border-box;min-width:0;margin:.55rem 0;padding:.48rem .62rem;background:#f4f9fd;color:#162e40;border:1px solid #95afc2;border-radius:.6rem;text-align:left}
+.wf-radar-key p,.wf-radar-key ol{margin:0}.wf-radar-key .wf-radar-key-title{font-weight:800;font-size:.92rem;line-height:1.5;color:#162e40}
+.wf-radar-key-title span{font-weight:650;font-size:.79rem}
+.wf-radar-key .wf-radar-key-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.28rem;padding:0;list-style:none;margin-top:.28rem}
+.wf-radar-key-list li{min-width:0;text-align:center;color:#162e40;font-weight:700;font-size:.77rem;line-height:1.4;padding:0;white-space:nowrap}
+.wf-radar-swatch{display:block;height:.52rem;border:1px solid #506572;border-radius:.13rem;background:var(--wf-key-color);margin-bottom:.12rem}
+.wf-radar-key details{margin:.25rem 0 0;padding:0;border:0;background:none;color:#162e40}
+.wf-radar-key summary{display:flex;align-items:center;gap:.3rem;min-height:44px;cursor:pointer;color:#164d76;font-weight:750;font-size:.84rem;list-style:none}
+.wf-radar-key summary::-webkit-details-marker{display:none}
+.wf-radar-key summary::after{content:"";width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.12rem) rotate(45deg)}
+.wf-radar-key details[open]>summary::after{transform:translateY(.08rem) rotate(225deg)}
+.wf-radar-key summary:focus-visible{outline:3px solid #9b461e;outline-offset:2px}
+.wf-radar-key .wf-radar-key-help{border-top:1px solid #9bb5c8;padding:.36rem 0 .1rem;color:#264659;font-size:.83rem;line-height:1.55}
+.wf-radar-key-help p+p{margin-top:.22rem}
+@media(max-width:640px){.wf-radar-key .wf-radar-key-list{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:.27rem}}
+@media(prefers-reduced-motion:no-preference){.wf-radar-key details[open]>.wf-radar-key-help{animation:wf-key-open .17s ease-out both}}
+@keyframes wf-key-open{from{opacity:.42;transform:translateY(-.22rem)}to{opacity:1;transform:translateY(0)}}
+@media(forced-colors:active){.wf-radar-swatch{forced-color-adjust:none}}
+</style>
+</head><body class="wf-atlas wf-breeze inner" data-atlas="radar"><a class="skip" href="#main">本文へ移動</a><header class="header"><div class="wrap bar">
 <a class="brand" href="../#top"><img src="../icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
 <nav class="atlas-menu" aria-label="ページメニュー"><div class="atlas-menu-group"><p>天気を見る</p><a href="../weather-tools-beta.html">全国の天気</a><a href="../radar/" aria-current="page">雨雲レーダー</a><a href="../lab.html">観測ラボ</a></div><div class="atlas-menu-group"><p>アプリを使う</p><a href="../android.html">アプリについて</a><a href="../guide.html">使い方</a><a href="../pwa/">ホーム画面用Webアプリ</a><a href="../releases.html">更新情報</a></div><div class="atlas-menu-group"><p>運営・開発</p><a href="../notices.html">お知らせ</a><a href="../developer.html">開発者向け</a><a href="../index.html#site-info">規約・運営情報</a></div></nav></details>
@@ -85,7 +105,24 @@
 <section class="wf-tuner" aria-labelledby="wf-tuner-title"><h3 id="wf-tuner-title" class="wf-tuner-heading">お気に入り地点</h3><div class="wf-tuner-list" id="r-favorites"></div></section><p id="r-geo-status" role="status" class="r-geo-status"></p>
 <p id="r-status" role="status"></p>
 <div class="sky-stage station-stage"><div class="station-map"><div class="r-map-frame"><p id="r-stamp"></p><div class="wf-map-web" data-map-view data-map-reset-on="r-city r-zoom"><div class="wf-map-actions" role="group" aria-label="地図の拡大と縮小" hidden><button type="button" data-map-minus aria-label="地図を縮小">−</button><output data-map-level aria-live="polite">1倍</output><button type="button" data-map-plus aria-label="地図を拡大">＋</button><button type="button" data-map-reset>元の大きさ</button><small>2本指でも拡大できます。</small><button type="button" data-sky-layer aria-pressed="false">地図のみ</button><button type="button" data-sky-expand hidden>大きく見る</button></div><div class="wf-map-viewport" role="group" aria-label="拡大した地図は矢印キーで移動できます"><div id="r-map" role="img" aria-label="雨雲レーダー地図"></div></div></div></div>
-<p class="r-legend">降水の強さ：<span aria-hidden="true" class="r-legend-colors"></span> 弱い → 強い</p>
+<aside class="wf-radar-key" aria-label="降水の凡例">
+<p class="wf-radar-key-title">降水の強さ <span>（mm/h）</span></p>
+<ol class="wf-radar-key-list" role="list" aria-label="降水の強さの範囲、1時間あたりミリメートル">
+<li><span class="wf-radar-swatch" style="--wf-key-color:#f2f2ff" aria-hidden="true"></span>1未満</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#a0d2ff" aria-hidden="true"></span>1〜5</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#218cff" aria-hidden="true"></span>5〜10</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#0041ff" aria-hidden="true"></span>10〜20</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#faf500" aria-hidden="true"></span>20〜30</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#ff9900" aria-hidden="true"></span>30〜50</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#ff2800" aria-hidden="true"></span>50〜80</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#b40068" aria-hidden="true"></span>80以上</li>
+</ol>
+<details><summary>色と数字の見方</summary><div class="wf-radar-key-help">
+<p>今の強さが1時間続いた場合に相当する量です。その時間帯に実際に降った合計ではありません。例えば20は「20〜30」の色です。</p>
+<p>この色は降水の強さで、雨か雪かは区別できません。「雪・雷などの地図」は別の凡例を使います。</p>
+<p>データを取得できない場合や、降水の重ね表示を切った場合も色は出ません。色がないだけでは「降水なし」とは判断できません。</p>
+</div></details>
+</aside>
 <p id="r-rain-state" class="r-rain-state"></p></div><div class="station-console">
 <section class="rain-film" aria-labelledby="rain-film-title" hidden>
  <div class="rain-film-header"><div><p class="rain-film-kicker">時刻は日本時間</p><h3 id="rain-film-title">雨雲フィルム</h3></div><p class="rain-film-now">時刻を選べます</p></div>
