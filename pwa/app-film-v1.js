@@ -226,7 +226,7 @@ localForecast.addEventListener('click',()=>{
  manualSelection();const cell=municipalities[place.value], name=cell[0];
  fillRegions({pref:pref().code,office:cell[2],area:cell[3]});void refresh();
  localStatus.textContent=name+'に対応する気象庁の予報区を表示しました。市町村独自の予報ではありません。';
- get('forecast').scrollIntoView();
+ location.hash='forecast';
 });
 localRadar.addEventListener('click',()=>{
  if(localRadar.disabled)return;
@@ -234,7 +234,7 @@ localRadar.addEventListener('click',()=>{
  radarFavorite=null;syncTuner();
  detailCenter={lat:cell[5],lon:cell[6],name:cell[0],radarTitle:cell[0]+'周辺（地区の代表点）'};
  get('radar-region').click();
- get('radar').scrollIntoView();
+ location.hash='radar';
 });
 get('reset').addEventListener('click',()=>{
  try{Object.keys(localStorage).filter(k=>k.startsWith(prefix)).forEach(k=>localStorage.removeItem(k));}
