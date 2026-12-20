@@ -4,7 +4,9 @@
   const base='https://www.jma.go.jp/bosai/';
   // Use the script's own origin/path so /radar/, /pwa/ and the add-on sample share one dataset.
   const bundle=new URL('wf-location-areas-v1.json',document.currentScript?.src||location.href).href;
-  let pending=null, zones=null, stations=null;
+  const localOrigin=document.currentScript?.src||location.href;
+  let pending=null, zones=null, stations=null, recentObs=null;
+  const municipalZones=new Map();
   const messages={
     denied:'位置情報の許可がありません。ブラウザーの設定で許可するか、地点を選んでください。',
     unavailable:'現在地を確認できません。もう一度試すか、地点を選んでください。',
@@ -113,6 +115,122 @@
     if(!stations)stations=json('amedas/const/amedastable.json').catch(e=>{stations=null;throw e;});
     return nearest(pos,Object.entries(await stations));
   }
+  // The dataset retains the original JMA coordinates, encoded as signed deltas.
+  // Decode only candidate bounding boxes; never approximate a city from its centroid.
+  function unpack(encoded,scale){
+    const bytes=atob(encoded);
+    let i=0;
+    function read(){
+      let n=0,shift=0,b;
+      do {
+        if(i===bytes.length||shift>28) throw fail('data');
+        b=bytes.charCodeAt(i++);n+=(b&127)*2**shift;shift+=7;
+      } while(b&128);
+      return n%2 ? -(n+1)/2 : n/2;
+    }
+    const polys=[];
+    for(let p=read();p>0;p--){
+      const rings=[];
+      for(let r=read();r>0;r--){
+        const ring=[];let x=0,y=0;
+        for(let j=read();j>0;j--){x+=read();y+=read();ring.push([x/scale,y/scale]);}
+        rings.push(ring);
+      }
+      polys.push(rings);
+    }
+    return polys;
+  }
+  function contains(polygons,lon,lat){
+    return polygons.some(r=>r.length&&ringContains(r[0],lon,lat)&&!r.slice(1).some(h=>ringContains(h,lon,lat)));
+  }
+  async function municipality(pos){
+    const {lat,lon,accuracy}=pos;
+    if(!inBounds(lat,lon)||!Number.isFinite(accuracy)||accuracy<0||accuracy>3000)return null;
+    // Select one broad public data shard. Neither coordinates nor municipality IDs appear in requests.
+    const shard=lon<131?0:lon<137?1:lon<140?2:3;
+    if(!municipalZones.has(shard)){
+      const url=new URL('wf-location-municipalities-v1-'+shard+'.json',localOrigin).href;
+      const dataset=fetchJson(url,{timeout:6500,retries:0}).then(data=>{
+        if(data.schema!==1||data.scale!==10000||!Array.isArray(data.entries)||data.entries.length<100)throw fail('data');
+        return data.entries;
+      }).catch(e=>{municipalZones.delete(shard);throw e;});
+      municipalZones.set(shard,dataset);
+    }
+    let found=null;
+    const dy=Math.max(accuracy,15)/111320, dx=dy/Math.cos(lat*Math.PI/180);
+    for(const [code,municipality,office,area,name,officeName,box,encoded] of await municipalZones.get(shard)){
+      const [left,bottom,right,top]=box;
+      if(lon*1e4<left || lon*1e4>right || lat*1e4<bottom || lat*1e4>top)continue;
+      const polys=unpack(encoded,10000);
+      if(!contains(polys,lon,lat))continue;
+      if(found)return null; // overlapping/ambiguous source polygons
+      const offsets=[[dx,0],[-dx,0],[0,dy],[0,-dy],[dx*.707,dy*.707],[-dx*.707,dy*.707],[dx*.707,-dy*.707],[-dx*.707,-dy*.707]];
+      if(offsets.some(([x,y])=>!contains(polys,lon+x,lat+y)))return null;
+      found={code,municipality,office,area,name,officeName};
+    }
+    return found;
+  }
+  async function forecastPlace(pos){
+    // Regional forecasts can still be shown when the optional detailed map is inaccessible.
+    try{
+      const city=await municipality(pos);
+      if(city)return city;
+    }catch{}
+    return area(pos.lat,pos.lon);
+  }
+  function forecastLabel(resolved){
+    const area=resolved.officeName===resolved.name ? resolved.officeName : resolved.officeName+'・'+resolved.name;
+    return (resolved.municipality?'現在地：'+resolved.municipality+'。':'市区町村等は特定できませんでした。')+' 気象庁の予報区：'+area+'。';
+  }
+  const obsTime=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const obsValue=(obs,k,key)=>{
+    const v=obs?.[k]?.[key];
+    return Array.isArray(v)&&v[1]===0&&Number.isFinite(v[0])?v[0]:null;
+  };
+  async function observationSource(){
+    if(recentObs&&Date.now()-recentObs.started<180000)return recentObs.promise;
+    const p=(async()=>{
+      if(!stations)stations=json('amedas/const/amedastable.json').catch(e=>{stations=null;throw e;});
+      const [table,stamp]=await Promise.all([stations,(async()=>{
+        const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
+        try{
+          const r=await fetch(base+'amedas/data/latest_time.txt',{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+          if(!r.ok)throw fail('data');
+          return (await r.text()).trim();
+        }finally{clearTimeout(timer);}
+      })()]);
+      const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)\+09:00$/.exec(stamp);
+      const time=Date.parse(stamp);
+      if(!m||!Number.isFinite(time)||time>Date.now()+300000||Date.now()-time>5400000)throw fail('data');
+      const obs=await fetchJson(base+'amedas/data/map/'+m.slice(1).join('')+'.json',{timeout:6500,retries:0});
+      return {table,obs,time};
+    })();
+    const entry={started:Date.now(),promise:p};recentObs=entry;
+    p.catch(()=>{if(recentObs===entry)recentObs=null;});
+    return p;
+  }
+  async function showNearbyObservation(pos,node,isCurrent){
+    if(!node)return;
+    node.hidden=true;
+    const parts=[];
+    try{
+      const {table,obs,time}=await observationSource();
+      const entries=Object.entries(table);
+      for(const [key,label,unit] of [['temp','気温','℃'],['precipitation1h','1時間雨量','mm']]){
+        try{
+          const item=nearest(pos,entries,code=>obsValue(obs,code,key)!==null);
+          parts.push(label+' '+obsValue(obs,item.code,key).toFixed(1)+' '+unit+'（'+item.name+' 約'+(item.km<.1?'0.1km未満':item.km.toFixed(1)+'km')+'）');
+        }catch{}
+      }
+      if(!isCurrent())return;
+      node.textContent=parts.length?'近くのアメダス｜'+obsTime.format(new Date(time))+' JST 観測：'+parts.join(' ／ '):'近くのアメダスでは気温・雨量を確認できません。';
+      node.hidden=false;
+    }catch{
+      if(!isCurrent())return;
+      node.textContent='近くのアメダスは取得できません。予報とは別に表示しています。';
+      node.hidden=false;
+    }
+  }
   function wire(button,status,apply,{auto=true}={}){
     let seq=0,hint;
     const cancel=()=>{++seq;clearTimeout(hint);button.removeAttribute('aria-busy');button.disabled=false;status.textContent='';};
@@ -140,5 +258,5 @@
     }
     return cancel;
   }
-  window.WFLocation=Object.freeze({fix,area,wire,nearest,station,fetchJson});
+  window.WFLocation=Object.freeze({fix,area,municipality,forecastPlace,forecastLabel,showNearbyObservation,wire,nearest,station,fetchJson});
 })();

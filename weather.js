@@ -231,15 +231,16 @@
     load();
   }
   const initial=start();
-  if(window.WFLocation&&$('wx-gps')) cancelGps=WFLocation.wire($('wx-gps'),$('wx-gps-status'),async (pos,{isCurrent})=>{
-    const resolved=await WFLocation.area(pos.lat,pos.lon); await initial;
+  if(window.WFLocation&&$('wx-gps')) {const reset=WFLocation.wire($('wx-gps'),$('wx-gps-status'),async (pos,{isCurrent})=>{
+    $('wx-gps-obs').hidden=true;
+    const resolved=await WFLocation.forecastPlace(pos); await initial;
     if(!isCurrent())return;
     if(!known.has(resolved.office)){known.add(resolved.office);office.append(new Option(resolved.officeName,resolved.office));}
     gpsArea=resolved;office.value=resolved.office;
+    void WFLocation.showNearbyObservation(pos,$('wx-gps-obs'),isCurrent);
     await load();
     if(!isCurrent())return;
-    if(officeLoaded!==resolved.office||area.value!==resolved.area)return '地域の予報を確認できません。「予報を更新」か地域選択をお試しください。';
-    return '現在地の予報区：'+resolved.officeName+'・'+resolved.name;
-  });
+    if(officeLoaded!==resolved.office||area.value!==resolved.area)return WFLocation.forecastLabel(resolved)+' 予報データが取得できません。「予報を更新」をお試しください。';
+    return WFLocation.forecastLabel(resolved);
+  });cancelGps=()=>{reset();$('wx-gps-obs').hidden=true;};}
 })();
-
