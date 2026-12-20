@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#edf5ff"><title>WeatherFlow Japan | 天気アプリ</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./wf-pwa-a9e2b965de72.css" data-wf-css="./app-v3-daylight.css|./breeze-v2-daylight.css|./map-view-v2.css|./readable-quick-v1-daylight.css|./atlas-pwa-aligned-v1-daylight.css|./sky-v1-daylight.css|./daylight-v1.css"><script defer src="../wf-location-v1.js?v=municipal1"></script><script defer src="../wf-weather-detail-v1.js"></script><script type="module" src="./app-film-v1.js?v=municipal1"></script><script defer src="./map-view-v2.js"></script><script defer src="./sky-v1.js"></script><!-- Common shell remains scoped to the PWA. --><style id="rain-film-style">.wf-sky .rain-film{--film-ink:#142d52;--film-line:#a4bfdf;--film-blue:#174aa4;background:#edf5ff;color:var(--film-ink);border:1px solid var(--film-line);border-radius:22px;padding:clamp(9px,2vw,17px);margin-block:9px 12px;min-width:0}
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#edf5ff"><title>WeatherFlow Japan | 天気アプリ</title><link rel="manifest" href="./manifest.webmanifest"><script src="./install-v1.js"></script><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./wf-pwa-a9e2b965de72.css" data-wf-css="./app-v3-daylight.css|./breeze-v2-daylight.css|./map-view-v2.css|./readable-quick-v1-daylight.css|./atlas-pwa-aligned-v1-daylight.css|./sky-v1-daylight.css|./daylight-v1.css"><script defer src="../wf-location-v1.js?v=municipal1"></script><script defer src="../wf-weather-detail-v1.js"></script><script type="module" src="./app-film-v1.js?v=install1"></script><script defer src="./map-view-v2.js"></script><script defer src="./sky-v1.js"></script><!-- Common shell remains scoped to the PWA. --><style id="rain-film-style">.wf-sky .rain-film{--film-ink:#142d52;--film-line:#a4bfdf;--film-blue:#174aa4;background:#edf5ff;color:var(--film-ink);border:1px solid var(--film-line);border-radius:22px;padding:clamp(9px,2vw,17px);margin-block:9px 12px;min-width:0}
 .wf-sky .rain-film-header,.wf-sky .rain-film-nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;margin-bottom:8px}
 .wf-sky .rain-film-kicker{margin:0;color:#365983;font-size:.69rem;font-weight:850;letter-spacing:.13em}
 .wf-sky .rain-film h3{color:var(--film-ink);font-size:clamp(1.05rem,3.8vw,1.45rem);margin:0;line-height:1.35;letter-spacing:-.02em}
@@ -37,10 +37,25 @@
 @keyframes wf-key-open{from{opacity:.42;transform:translateY(-.22rem)}to{opacity:1;transform:translateY(0)}}
 @media(forced-colors:active){.wf-radar-swatch{forced-color-adjust:none}}
 </style>
+<style id="wf-pwa-bottom-v1">
+@media(max-width:600px){
+ .pwa-atlas{padding-block-end:calc(54px + env(safe-area-inset-bottom,0px))}
+ .pwa-atlas nav.quick.pwa-atlas-nav{position:fixed;z-index:6;inset:auto 0 0;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:none;margin:0;gap:0;padding:.15rem max(.2rem,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(.2rem,env(safe-area-inset-left,0px));border:0;border-top:1px solid #9ab4c6;border-radius:0;background:#f8fcff;box-shadow:none}
+ .pwa-atlas nav.quick.pwa-atlas-nav a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;margin:0;padding:0 2px;border:0;border-radius:0;background:transparent;color:#173b53;box-shadow:none;text-align:center;white-space:nowrap;font-size:clamp(.72rem,3.5vw,.95rem);line-height:1.25;font-weight:750;text-decoration:none}
+ .pwa-atlas nav.quick.pwa-atlas-nav a:focus-visible{outline:2px solid #14557b;outline-offset:-3px}
+ .pwa-atlas #radar{padding:.62rem}
+ .pwa-atlas #radar>h2{margin:.1rem 0 .35rem;font-size:clamp(1.25rem,5vw,1.62rem);line-height:1.27}
+ .pwa-atlas #radar :is(.controls,.radar-controls){gap:.32rem}
+ .pwa-atlas #radar :is(select,button){min-height:44px}
+}
+@media(max-width:600px) and (max-height:380px){.pwa-atlas{padding-block-end:0}.pwa-atlas nav.quick.pwa-atlas-nav{position:static}}
+@media print{.pwa-atlas nav.quick.pwa-atlas-nav{display:none!important}.pwa-atlas{padding-block-end:0}}
+</style>
+
 </head>
 <body class="pwa-atlas"><a class="skip" href="#main">本文へ</a><header><div class="wrap header"><a class="brand" href="./">WeatherFlow Japan</a><span class="atlas-app-badge">Webアプリ</span></div></header><nav class="quick pwa-atlas-nav" aria-label="アプリの主な機能"><a href="#forecast">予報</a><a href="#radar">雨雲</a><a href="#plus-view">Plus</a><a href="#settings">設定</a></nav>
 <main id="main" class="wrap">
-<section class="hero"><p class="eyebrow">WEATHERFLOW / WEB APP</p><h1>今日の天気</h1><p>3時間・週間の予報と、雨雲・雪・雷の地図。</p><p id="install-guide" class="note">ホーム画面に追加すると、次からこの天気画面を開けます。</p><button type="button" id="install" hidden>ホーム画面に追加</button></section>
+<section class="hero"><p class="eyebrow">WEATHERFLOW / WEB APP</p><h1>今日の天気</h1><p>3時間・週間の予報と、雨雲・雪・雷の地図。</p><details id="app-help"><summary id="pwa-help-label">ホーム画面への追加・更新</summary><p id="install-guide" class="note">この天気専用のWebアプリだけを追加できます。APKは不要です。</p><div class="controls"><button type="button" id="install" hidden>ホーム画面に追加</button><button type="button" id="pwa-update-check">更新を確認</button><button type="button" id="pwa-update-apply" hidden>新しい版に切り替える</button></div><p id="install-status" class="note" role="status"></p><p id="pwa-update-status" class="note" role="status"></p></details></section>
 <section class="card" id="forecast"><h2>地域の天気</h2>
 <div class="controls"><button type="button" id="forecast-location">現在地の天気を見る（無料）</button></div><p id="forecast-location-status" class="note" role="status"></p><p id="forecast-location-obs" class="note" role="status" hidden></p>
 <form id="weather-form" class="controls"><label>都道府県<select id="region"></select></label><label id="office-wrap" hidden>気象庁の予報区<select id="office"></select></label><label>細分区域<select id="area"></select></label><button type="submit">天気を更新</button></form>

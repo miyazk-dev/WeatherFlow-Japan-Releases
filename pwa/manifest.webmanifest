@@ -9,7 +9,19 @@
   "background_color": "#eaf2f7",
   "theme_color": "#102737",
   "icons": [
-    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
-  ]
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "description": "全国の天気、3時間ごとの予報、雨雲レーダーを見るための天気専用Webアプリ。",
+  "prefer_related_applications": false
 }

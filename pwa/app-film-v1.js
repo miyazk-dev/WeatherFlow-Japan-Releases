@@ -246,12 +246,6 @@ get('reset').addEventListener('click',()=>{
  get('weather-status').textContent='必要な場合は地域の天気を更新してください。';
  get('settings-status').textContent='このPWAの選択・予報データを削除しました。他ページのデータは変更していません。';
 });
-let installPrompt;
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;get('install').hidden=false;});
-get('install').addEventListener('click',async()=>{const e=installPrompt;if(!e)return;installPrompt=null;get('install').hidden=true;try{await e.prompt();}catch{}});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
-if(/iPhone|iPad/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)get('install-guide').textContent='Safariの共有メニューから「ホーム画面に追加」を選べます。';
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)get('install-guide').hidden=true;
 const officeReady=(async()=>{try{
  if(window.WFLocation?.fetchJson){config=await WFLocation.fetchJson('./offices-v3.json');return;}
  const r=await fetch('./offices-v3.json');if(!r.ok)throw Error();config=await r.json();
