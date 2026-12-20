@@ -4,6 +4,6 @@
   "versionCode": 27,
   "sizeBytes": 2105726,
   "sha256": "c187d29244d6c0f9fcbd07def5db572828f6236a00f0a1e88dd96a81e668e598",
-  "minSupportedVersionCode": 20,
+  "minSupportedVersionCode": 27,
   "minSdkVersion": 26
 }
