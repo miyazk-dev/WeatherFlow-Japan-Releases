@@ -1,10 +1,10 @@
 const scope=new URL(self.registration.scope);
 const prefix='wf-weather-only:'+scope.pathname+':';
-const cacheName=prefix+'film-20261220-install1';
+const cacheName=prefix+'film-20261220-quiet2';
 // Install only what is needed to launch into a usable PWA. Updates wait if
 // the new shell cannot be downloaded; the active version is never removed.
 const shell=[
-  './index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./install-v1.js',
+  './index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./install-v1.js?v=quiet2',
   './wf-pwa-a9e2b965de72.css','./app-film-v1.js?v=install1',
   './regions-v3.js','./forecast-v3.js?v=allwx1','./radar-film-v1.js?v=slow1',
   './offices-v3.json'
