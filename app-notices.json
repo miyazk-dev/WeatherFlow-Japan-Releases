@@ -2,6 +2,14 @@
   "schema": 1,
   "notices": [
     {
+      "id": "release-121",
+      "date": "2026-12-20",
+      "category": "配布",
+      "title": "Android 1.2.1を公開しました",
+      "body": "天気と雨雲を開きやすい画面に整理しました。1.1.9以降からの更新は任意です。公式サイトから変更点を確認できます。",
+      "important": false
+    },
+    {
       "id": "web-location-20261219",
       "date": "2026-12-19",
       "category": "運営",
