@@ -9,6 +9,13 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./home-clear-v1.css?v=2">
 <script defer src="./home-menu-v1.js"></script>
+<style>
+.apk-prefetch-note,.apk-check-status{margin:.25rem 0;color:#435a6b;font-size:.84rem}
+.apk-final .action{min-width:0;max-width:100%;font:inherit;font-size:.87rem;font-weight:750;cursor:pointer;justify-content:flex-start}
+.apk-final button:disabled{background:#e7eff5;color:#435a6b;border-color:#8ba6bd;cursor:not-allowed}
+.apk-confirm [hidden]{display:none!important}
+</style>
+<script defer src="./apk-check-v1.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">本文へ移動</a>
@@ -43,9 +50,11 @@
     <div class="download-actions"><details class="apk-confirm"><summary class="action action-primary">ダウンロードに進む<span aria-hidden="true">↓</span></summary>
       <div class="apk-panel">
         <p>APKをインストールできるのはAndroidだけです。iPhone・iPad・PCでは<a href="./pwa/">Web版</a>をご利用ください。</p>
-        <p>PCなどからAndroidへ転送するために、端末を問わずファイルを保存できます。</p>
+        <p class="apk-prefetch-note" id="apk-device">対応端末を判定できない場合は、端末の設定でAndroidのバージョンを確認してください。</p><p class="apk-prefetch-note">判定とファイルの確認はブラウザー内で行い、追加の端末情報を送信・保存しません。</p>
         <p><a href="./terms.html">利用規約</a> ／ <a href="./privacy.html">プライバシーポリシー</a></p>
-        <div class="apk-ack"><input type="checkbox" id="apk-acknowledged"><label for="apk-acknowledged">注意事項を確認しました</label><div class="apk-final"><a class="action action-primary" href="./WeatherFlow-Japan-1.1.9.apk" download="WeatherFlow-Japan-1.1.9.apk" aria-describedby="download-note">正式版をダウンロード<span aria-hidden="true">↓</span></a></div></div>
+        <div class="apk-ack"><input type="checkbox" id="apk-acknowledged"><label for="apk-acknowledged">注意事項を確認しました</label><div class="apk-final"><button type="button" class="action" id="apk-check" aria-describedby="apk-device apk-check-status" disabled>端末とファイルを確認する</button>
+        <p class="apk-check-status" id="apk-check-status" role="status" aria-live="polite">ファイルの確認にはJavaScriptと対応ブラウザーが必要です。</p>
+        <a class="action action-primary" id="apk-save" download="WeatherFlow-Japan-1.1.9.apk" aria-describedby="download-note" hidden>確認済みAPKを保存<span aria-hidden="true">↓</span></a></div></div>
       </div>
     </details><a href="./guide.html">インストールの図解</a></div>
   </section>
