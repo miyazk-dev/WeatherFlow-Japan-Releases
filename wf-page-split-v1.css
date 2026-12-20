@@ -1,0 +1,13 @@
+/* Shared, local styles for the new desktop web destinations. */
+.wf-launch .wf-entrance-links{margin-block:.25rem 1rem;scroll-margin-top:1rem}
+.wf-launch .wf-download-page{max-width:46rem}
+.wf-launch .wf-download-page .download{grid-template-columns:minmax(0,1fr);align-items:start;padding:clamp(.75rem,3vw,1.15rem)}
+.wf-launch .wf-download-page :is(.download-actions,.apk-confirm){width:100%;max-width:none}
+.wf-launch .wf-download-page h1{font-size:clamp(1.45rem,5vw,2.3rem);line-height:1.25;margin:.2rem 0}
+.wf-launch .wf-download-page .download-note,.wf-launch .wf-download-page .apk-panel{font-size:1rem}
+.wf-launch .wf-download-page .apk-panel p{line-height:1.6}
+.wf-launch .wf-download-page .apk-confirm>summary{margin-block:.15rem .35rem}
+.wf-launch .wf-compare-cta{padding:.15rem .65rem;border:1px solid #bdd1dd;border-radius:.75rem;background:#f8fcff;min-width:0}
+.wf-launch .wf-compare-cta a{font-weight:700}
+.wf-launch.wf-compare-page #cmp-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.75rem}
+@media(max-width:600px){.wf-launch.wf-compare-page #compare .filters{display:grid;grid-template-columns:minmax(0,1fr)}}
