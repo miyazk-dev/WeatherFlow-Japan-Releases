@@ -20,10 +20,24 @@ function _slicedToArray(r, e) {return _iterableToArrayLimit(r, e) || _unsupporte
 })();
 
 const menu = document.querySelector('#site-menu');
-const trigger = menu.querySelector('summary');
-menu.addEventListener('click', (event) => {if (event.target.closest('a')) menu.open = false;});
-document.addEventListener('click', (event) => {if (menu.open && !menu.contains(event.target)) menu.open = false;});
-document.addEventListener('keydown', (event) => {if (event.key === 'Escape' && menu.open) {menu.open = false;trigger.focus();}});
+const trigger = menu && menu.querySelector('summary');
+if (trigger) {
+  menu.addEventListener('click', event => {
+    const link = event.target instanceof Element && event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    setTimeout(() => { if (!event.defaultPrevented) menu.open = false; }, 0);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.defaultPrevented && menu.open) {
+      menu.open = false;
+      trigger.focus();
+    }
+  });
+}
 const auto = document.querySelector('#auto');
 const controls = document.querySelector('#radar-controls');
 if (controls) {
