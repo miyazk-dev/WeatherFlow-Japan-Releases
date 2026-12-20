@@ -24,12 +24,12 @@ export function readForecast(payload, region) {
  const issued=Date.parse(short.reportDatetime);
  if(!Number.isFinite(issued)) throw Error('発表時刻がありません');
  const wk=weekly?.timeSeries?.find(s=>s.areas?.[0]?.weatherCodes?.length), wkTemps=weekly?.timeSeries?.find(s=>s.areas?.[0]?.tempsMax?.length);
- const wkArea=wk?.areas?.find(a=>a.area?.code===area.area.code) ?? (wk?.areas?.length===1?wk.areas[0]:null);
+ const wkArea=wk?.areas?.find(a=>a.area?.code===area.area.code) ?? globalThis.WFWeatherDetail?.weeklyRegion(wk?.areas,area.area.name) ?? (wk?.areas?.length===1?wk.areas[0]:null);
  const temps=wkTemps?.areas?.length===1?wkTemps.areas[0]:null;
  const tempMap=new Map((wkTemps?.timeDefines||[]).map((time,i)=>[dateKey(time),{low:tempNumber(temps?.tempsMin?.[i]),high:tempNumber(temps?.tempsMax?.[i])}]));
  const week=(wkArea?wk.timeDefines:[]).flatMap((time,i)=>{
    const date=dateKey(time);if(!date)return [];
-   return [{date,pop:valueNumber(wkArea.pops?.[i]),confidence:wkArea.reliabilities?.[i]??'',...tempMap.get(date)}];
+   return [{date,code:wkArea.weatherCodes?.[i],pop:valueNumber(wkArea.pops?.[i]),confidence:wkArea.reliabilities?.[i]??'',...tempMap.get(date)}];
  });
  return {area:area.area.name,areaCode:area.area.code,days,issued,periods,week,
   weeklyArea:wkArea?.area?.name??'',tempArea:temps?.area?.name??'',weekIssued:Date.parse(weekly?.reportDatetime)||null};

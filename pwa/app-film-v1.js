@@ -1,5 +1,5 @@
 import {prefectures,officeCodes} from './regions-v3.js';
-import {readForecast} from './forecast-v3.js';
+import {readForecast} from './forecast-v3.js?v=allwx1';
 import {setupRadar} from './radar-film-v1.js?v=slow1';
 const get=id=>document.getElementById(id), prefix='wf-pwa:v1:';
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(prefix+key))??fallback;}catch{return fallback;}};
@@ -92,7 +92,7 @@ function heading(result,title){
 function draw(result,title,limited=false){
  const panel=heading(result,title),list=el('div','','days');
  for(const day of (limited?result.days.slice(0,2):result.days)){
-  const c=el('article','','day');c.append(el('p',dateText(day.date),'date'),el('p',day.main));
+  const c=el('article','','day');c.append(el('p',dateText(day.date),'date'),window.WFWeatherDetail?.markedText('p',day.main)||el('p',day.main));
   if(day.local)c.append(el('p','一部の地域：'+day.local,'note'));
   c.append(el('p',day.pop==null?'降水確率：未発表または取得なし':'降水確率：'+day.pop+'%（時間帯別の最大）','note'));
   list.append(c);
@@ -111,8 +111,15 @@ function forecastDetails(result){
  for(const p of (result.periods??[]))time.append(el('p',iso.format(new Date(p.time))+' から：'+p.percent+'%'));
  if(!result.periods?.length)time.append(el('p','時間帯別の降水確率がありません。'));
  week.replaceChildren(el('p',result.weeklyArea?'発表区域：'+result.weeklyArea+(result.weekIssued?' ／ '+iso.format(result.weekIssued)+' 発表':'' )+'。細分区域より広い場合があります。':'この区域に対応する週間予報を確認できません。','note'));
- for(const d of (result.week??[]))week.append(el('p',dateText(d.date)+' ／ '+(d.pop==null?'降水確率なし':d.pop+'%')+(d.confidence?' ／ 信頼度 '+d.confidence:'')+
-    (result.tempArea&&(d.low!=null||d.high!=null)?' ／ '+result.tempArea+'：'+(d.low??'—')+'℃ / '+(d.high??'—')+'℃':'')));
+ const cards=el('ol','','wf-detail-cards');cards.setAttribute('role','list');
+ for(const d of (result.week??[]).slice(0,7)){
+  const card=el('li','','wf-detail-card'), t=el('time',dateText(d.date));t.dateTime=d.date;
+  const label=WFWeatherDetail.weatherLabel(d.code);
+  card.append(t,WFWeatherDetail.markedText('strong',label),el('span','降水確率：'+(d.pop==null?'未発表':d.pop+'%')+(d.confidence?' ／ 信頼度 '+d.confidence:'')));
+  if(result.tempArea&&(d.low!=null||d.high!=null))card.append(el('span',result.tempArea+'：'+(d.low??'—')+'℃ / '+(d.high??'—')+'℃'));
+  cards.append(card);
+ }
+ week.append(cards);
 }
 function outing(){
  const target=get('outing');target.replaceChildren();if(!plus.checked||!mostRecent)return;
@@ -122,9 +129,11 @@ function outing(){
  if(mostRecent.saved)t.append(el('p','保存済み。最新の情報ではありません。','note'));
  target.append(t);
 }
-async function refresh(){
+async function refresh(force=false){
  const id=++mainSerial,sel=selection(),out=get('weather-results'),status=get('weather-status');
  if(!locationSelection)remember('selection',sel);favorites();
+ if(sel.area)window.WFWeatherDetail?.threeHour(sel.area,area.selectedOptions[0]?.textContent||'選択地域',force);
+ else window.WFWeatherDetail?.threeHour('','');
  mostRecent=null;outing();
  const prev=cached(sel);
  if(prev){out.replaceChildren(draw({...prev,saved:true},pref().name));forecastDetails(prev);}
@@ -148,7 +157,7 @@ async function compare(){
  out.replaceChildren(...result.map((r,i)=>r.status==='fulfilled'?draw(r.value,findPref(selections[i].pref).name,true):el('p',findPref(selections[i].pref).name+'：予報を取得できません。','place')));
  status.textContent='2つの発表区域の比較です。実際の移動経路の予報ではありません。';
 }
-get('weather-form').addEventListener('submit',e=>{e.preventDefault();cancelFix();startForecast=false;void refresh();if(plus.checked)void compare();});
+get('weather-form').addEventListener('submit',e=>{e.preventDefault();cancelFix();startForecast=false;void refresh(true);if(plus.checked)void compare();});
 region.addEventListener('change',()=>{manualSelection();detailCenter=null;fillRegions({pref:region.value});void refresh();if(plus.checked){void compare();void loadMunicipalities();}});
 office.addEventListener('change',()=>{manualSelection();fillRegions({pref:region.value,office:office.value});void refresh();if(plus.checked)void compare();});
 area.addEventListener('change',()=>{manualSelection();void refresh();if(plus.checked)void compare();});
