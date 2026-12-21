@@ -24,7 +24,7 @@
     device.textContent = 'Android端末として認識しました。ブラウザーでは正確なOSの版を確認できない場合があります。端末の設定でAndroid 8.0以上か確認してください。';
   } else {
     device.textContent = 'このブラウザーではAndroid端末と判定できません。Android端末へ転送するための保存はできます。';
-    save.firstChild.textContent = '転送用の確認済みAPKを保存';
+    save.firstChild.textContent = '確認済みファイルを転送用に保存';
   }
 
   const supported = window.isSecureContext && window.crypto?.subtle &&

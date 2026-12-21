@@ -216,7 +216,7 @@ document.addEventListener('click', (event) => {
       family === 'old-android' ? 'この Android のバージョンには対応していません' :
       'この端末は Android アプリに対応していません';
       const note = family === 'old-android' ? 'Android 8.0 以上が必要です。ブラウザー版はインストール不要です。' :
-      'Android 用の APK はインストールできません。今日・明日の天気は、このページでそのまま使えます。';
+      'Androidアプリはインストールできません。今日・明日の天気は、このページでそのまま使えます。';
       body.replaceChildren(make('p', 'device-status', status), make('p', '', note), forecastAction(isModal));
       if (family === 'ios') {
         const how = make('div', 'home-screen-guide');
@@ -227,7 +227,7 @@ document.addEventListener('click', (event) => {
       return;
     }
     body.prepend(make('p', 'device-status', 'Android 端末を確認しました。対応：Android 8.0 以上'));
-    if (help) help.textContent = 'APK の保存後は Android の確認画面でインストールします。自動でインストールされません。';
+    if (help) help.textContent = 'インストールファイルの保存後は Android の確認画面でインストールします。自動でインストールされません。';
     const actions = apk.parentElement;
     const instructions = [...body.children].filter((el) => el.matches('p:not(.label):not(.device-status):not(.download-help), ol'));
     for (const item of instructions) body.insertBefore(item, help || null);
@@ -259,13 +259,13 @@ document.addEventListener('click', (event) => {
     const steps = make('ol');
     for (const step of [
     '保存が終わったら、ダウンロード通知か Chrome の「ダウンロード」一覧を開きます。',
-    '保存した APK を開き、Android の確認画面でインストールを選びます。'])
+    '保存したインストールファイルを開き、Android の確認画面でインストールを選びます。'])
     steps.append(make('li', '', step));
     const installNote = make('p', 'download-help', 'このページから自動でインストールはできません。保存が始まらない場合は、Android の Chrome でこのページを開き直してください。');
     installGuide.append(installHeading, steps, installNote);
     actions.after(installGuide);
     const packages = new Set(['WeatherFlow-Japan-v1.1.1.apk', 'WeatherFlow-Japan-v1.1.0.apk', 'WeatherFlow-Japan-v1.0.9.apk', 'WeatherFlow-Japan-v1.0.7-lightweight-preview.apk', 'WeatherFlow-Japan-v1.0.5-plus-beta.apk', 'WeatherFlow-Japan-v1.0.4-widgets-preview.apk', 'WeatherFlow-Japan-v1.0.3-preview.apk', 'WeatherFlow-Japan-v1.0.2-radar-preview.apk', 'WeatherFlow-Japan-v1.0.1-preview.apk', 'WeatherFlow-Japan-v1.0.0-debug.apk']);
-    const link = make('a', 'button primary', '同意して APK をダウンロード');
+    const link = make('a', 'button primary', '同意してインストールファイルをダウンロード');
     if (packages.has(url)) {
       link.href = new URL(url, location.href).href;
       link.download = url;
@@ -286,7 +286,7 @@ document.addEventListener('click', (event) => {
         event.preventDefault();
         return;
       }
-      status.textContent = 'APK の保存をリクエストしました。完了は端末の通知で確認してください。';
+      status.textContent = 'インストールファイルの保存をリクエストしました。完了は端末の通知で確認してください。';
       installGuide.hidden = false;
       if (isModal) heading.textContent = 'ダウンロード後のインストール';
       requestAnimationFrame(() => {
