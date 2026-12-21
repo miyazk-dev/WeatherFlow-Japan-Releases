@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#edf5ff"><title>WeatherFlow Japan | 天気アプリ</title><link rel="manifest" href="./manifest.webmanifest"><script src="./install-v2.js"></script><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./wf-pwa-a9e2b965de72.css" data-wf-css="./app-v3-daylight.css|./breeze-v2-daylight.css|./map-view-v2.css|./readable-quick-v1-daylight.css|./atlas-pwa-aligned-v1-daylight.css|./sky-v1-daylight.css|./daylight-v1.css"><script defer src="../wf-location-v1.js?v=municipal1"></script><script defer src="../wf-weather-detail-v1.js"></script><script type="module" src="./app-film-v1.js?v=labels1"></script><script defer src="./map-view-v2.js"></script><script defer src="./sky-v1.js"></script><!-- Common shell remains scoped to the PWA. --><style id="rain-film-style">.wf-sky .rain-film{--film-ink:#142d52;--film-line:#a4bfdf;--film-blue:#174aa4;background:#edf5ff;color:var(--film-ink);border:1px solid var(--film-line);border-radius:22px;padding:clamp(9px,2vw,17px);margin-block:9px 12px;min-width:0}
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#edf5ff"><title>WeatherFlow Japan | 天気アプリ</title><link rel="manifest" href="./manifest.webmanifest"><script src="./install-v3.js"></script><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./wf-pwa-a9e2b965de72.css" data-wf-css="./app-v3-daylight.css|./breeze-v2-daylight.css|./map-view-v2.css|./readable-quick-v1-daylight.css|./atlas-pwa-aligned-v1-daylight.css|./sky-v1-daylight.css|./daylight-v1.css"><script defer src="../wf-location-v1.js?v=municipal1"></script><script defer src="../wf-weather-detail-v1.js"></script><script type="module" src="./app-film-v1.js?v=labels1"></script><script defer src="./map-view-v2.js"></script><script defer src="./sky-v1.js"></script><!-- Common shell remains scoped to the PWA. --><style id="rain-film-style">.wf-sky .rain-film{--film-ink:#142d52;--film-line:#a4bfdf;--film-blue:#174aa4;background:#edf5ff;color:var(--film-ink);border:1px solid var(--film-line);border-radius:22px;padding:clamp(9px,2vw,17px);margin-block:9px 12px;min-width:0}
 .wf-sky .rain-film-header,.wf-sky .rain-film-nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;margin-bottom:8px}
 .wf-sky .rain-film-kicker{margin:0;color:#365983;font-size:.69rem;font-weight:850;letter-spacing:.13em}
 .wf-sky .rain-film h3{color:var(--film-ink);font-size:clamp(1.05rem,3.8vw,1.45rem);margin:0;line-height:1.35;letter-spacing:-.02em}
@@ -52,17 +52,39 @@
 @media print{.pwa-atlas nav.quick.pwa-atlas-nav{display:none!important}.pwa-atlas{padding-block-end:0}}
 </style>
 
-<style>#app-help[hidden],#app-help [hidden]{display:none!important}</style><meta name="wf-web-build" content="2026122101"><script defer src="../wf-web-update-v1.js?v=gate3" data-wf-pwa></script><link rel="stylesheet" href="../wf-launch-v2.css?v=20261220"><script defer src="./view-v2.js"></script><link rel="stylesheet" href="../wf-reading-v1.css">
+<style>
+#app-help[hidden],#app-help [hidden]{display:none!important}
+.wf-install-platform{border:0;padding:0;margin:.45rem 0;min-inline-size:0}
+.wf-install-platform legend{font-weight:700;color:#17354d;padding:0;margin:0 0 .3rem}
+.wf-install-platform label{display:block;font-size:.9rem;margin:0 0 .2rem}
+.wf-install-platform select{min-height:44px;max-width:100%}
+.wf-install-steps{border-inline-start:3px solid #8fb3d5;padding:.45rem .75rem;margin:.55rem 0;background:#edf6fc;color:#17354d}
+.wf-install-steps h2{font-size:1rem;margin:0;color:#17354d}
+.wf-install-steps ol{margin:.3rem 0;padding-inline-start:1.3em;line-height:1.6}
+.wf-install-steps li+li{margin-top:.3rem}
+</style><meta name="wf-web-build" content="2026122102"><script defer src="../wf-web-update-v1.js?v=gate3" data-wf-pwa></script><link rel="stylesheet" href="../wf-launch-v2.css?v=20261220"><script defer src="./view-v2.js"></script><link rel="stylesheet" href="../wf-reading-v1.css">
 </head>
 <body class="pwa-atlas wf-launch"><a class="skip" href="#main">本文へ</a><header><div class="wrap header"><a class="brand" href="./">WeatherFlow Japan</a><span class="atlas-app-badge">Webアプリ</span></div></header><nav class="quick pwa-atlas-nav" aria-label="アプリの主な機能"><a href="#forecast">予報</a><a href="#radar">雨雲</a><a href="#plus-view">試験機能</a><a href="#settings">設定</a></nav>
 <main id="main" class="wrap">
 <section class="hero launch-pwa-hero" data-launch-intro><h1>今日の天気</h1><details id="app-help" class="wf-install-help"><summary>ホーム画面に追加</summary>
-<p id="install-guide">天気専用のWebアプリです。Androidアプリのインストールは不要です。</p>
-<p id="install-android">AndroidのChrome：︙ →「ホーム画面に追加」→「インストール」。</p>
-<p id="install-apple">iPhone／iPadのSafari：共有 →「ホーム画面に追加」。表示される場合は「Webアプリとして開く」をオンにして追加します。</p>
-<p id="install-status" role="status"></p>
-<div class="controls"><button type="button" id="install" hidden>インストールする</button><button type="button" id="install-copy" hidden>このページのURLをコピー</button></div>
-</details></section>
+<p id="install-guide">使っている端末の手順を選んでください。ブラウザの機能で追加するため、Androidアプリのダウンロードは不要です。</p>
+<button type="button" id="install" hidden>インストールする</button>
+<fieldset class="wf-install-platform" id="install-platform" hidden><legend>端末別の手順</legend><label for="install-device">使っている端末</label>
+<select id="install-device"><option value="apple">iPhone・iPad</option><option value="android">Android</option><option value="desktop">パソコン</option></select></fieldset>
+<section id="install-apple" class="wf-install-steps">
+<h2>iPhone・iPad</h2>
+<ol><li>Chrome、Safariなど、ホーム画面への追加に対応したブラウザでこのページを開きます。</li><li>ブラウザの「共有」から「ホーム画面に追加」を選びます。</li><li>「Webアプリとして開く」が表示されたらオンにし、「追加」を押します。</li></ol>
+</section>
+<section id="install-android" class="wf-install-steps">
+<h2>Android</h2>
+<ol><li>Chromeなど、Webアプリを追加できるブラウザでこのページを開きます。</li><li>ブラウザのメニューから「アプリをインストール」または「ホーム画面に追加」を選びます。</li><li>「インストール」と「ショートカットを作成」が両方あれば、「インストール」を選びます。</li></ol>
+</section>
+<section id="install-desktop" class="wf-install-steps">
+<h2>パソコン</h2><p>対応ブラウザのアドレスバーかメニューから、「インストール」または「アプリとしてインストール」を選びます。</p>
+</section>
+<p id="install-no-menu">メニューに追加が見つからない場合は、下のリンクをコピーして対応ブラウザで開いてください。追加しなくても、ここで天気を見られます。</p>
+<div class="controls"><button type="button" id="install-copy" hidden>リンクをコピー</button><button type="button" id="install-share" hidden>リンクを共有</button></div>
+<p id="install-status" role="status" aria-live="polite"></p></details></section>
 <section class="card" id="forecast" data-launch-panel="forecast"><h2 class="launch-panel-head">地域の予報</h2>
 <div class="launch-location"><button type="button" id="forecast-location">現在地の天気</button><a class="launch-alt" href="#radar">雨雲を見る</a></div><p id="forecast-location-status" class="note" role="status"></p><p id="forecast-location-obs" class="note" role="status" hidden></p>
 <details class="launch-disclosure"><summary>地域を選ぶ・お気に入り</summary><form id="weather-form" class="controls"><label>都道府県<select id="region"></select></label><label id="office-wrap" hidden>気象庁の予報区<select id="office"></select></label><label>細分区域<select id="area"></select></label><button type="submit">天気を更新</button></form>
