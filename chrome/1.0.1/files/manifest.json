@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "WeatherFlow Japan 天気",
+  "version": "1.0.1",
+  "description": "気象庁の天気予報をツールバーから確認。地域を選んで雨雲レーダーへ。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.jma.go.jp/*"],
+  "action": {
+    "default_title": "WeatherFlow Japan",
+    "default_popup": "popup.html",
+    "default_icon": {"16": "icon16.png", "32": "icon32.png"}
+  },
+  "icons": {"16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png"}
+}

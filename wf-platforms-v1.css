@@ -6,3 +6,6 @@
 .wf-choice p:last-child{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .55rem}
 .wf-platforms a.wf-choice-action{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .65rem;border-radius:.55rem;background:#124875;color:#fff;font-weight:700;text-decoration:none}
 .wf-platforms a.wf-choice-action:hover{background:#113653}
+
+.wf-platforms .wf-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.wf-platforms .wf-entry-grid{grid-template-columns:minmax(0,1fr)}}

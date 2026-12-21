@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base href="/WeatherFlow-Japan-Releases/">
+
+<link rel="canonical" href="https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/chrome/">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="WeatherFlow JapanのPC用Chrome拡張。正式版の配布とバージョン履歴。">
+<meta name="theme-color" content="#edf6fc">
+<title>Chrome拡張｜WeatherFlow Japan</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./home-clear-v1.css?v=3">
+<script defer src="./home-menu-v1.js?v=2"></script>
+<style>
+.chrome-primary{min-height:48px;padding:.55rem .85rem;border:1px solid #93c6e5;border-radius:.75rem;font:inherit;font-weight:750;cursor:pointer;background:#fff;color:#103854}
+.chrome-primary:disabled{opacity:.72;cursor:default}
+.chrome-primary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.chrome-status{color:#e1f3ff;min-height:1.5em;margin-top:.3rem!important}
+.chrome-status:empty{min-height:0}
+.chrome-steps li{margin-block:.45rem}
+.chrome-history{padding:1rem;background:#fff;border:1px solid #a7bdcd;border-radius:14px}
+.chrome-history li{padding:.35rem 0}
+</style>
+
+<link rel="stylesheet" href="./wf-mobile-tools-v1.css">
+<meta name="wf-web-build" content="2026122101"><script defer src="./wf-web-update-v1.js?v=gate3"></script><link rel="stylesheet" href="./wf-page-split-v1.css"><link rel="stylesheet" href="./wf-reading-v1.css">
+<link rel="stylesheet" href="/WeatherFlow-Japan-Releases/wf-polish-v1.css">
+<link rel="stylesheet" href="/WeatherFlow-Japan-Releases/wf-entry-v1.css">
+<script defer src="/WeatherFlow-Japan-Releases/chrome-folder-v1.js"></script>
+</head>
+<body id="top" class="wf-mobile-has-tabs">
+<a class="skip" href="/WeatherFlow-Japan-Releases/chrome/#main">本文へ移動</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="WeatherFlow Japan ホーム"><img src="./icon.svg" width="38" height="38" alt=""><span>WeatherFlow <strong>Japan</strong></span></a>
+    <details class="menu" id="site-menu">
+      <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>メニュー</span></summary>
+      <nav aria-label="ページメニュー" class="menu-panel wf-menu-simple"><div class="menu-group"><p>天気</p><a href="/WeatherFlow-Japan-Releases/">ホーム</a><a href="/WeatherFlow-Japan-Releases/weather-tools-beta/">天気予報</a><a href="/WeatherFlow-Japan-Releases/radar/live/">雨雲レーダー</a></div><div class="menu-group"><p>アプリ・案内</p><a href="/WeatherFlow-Japan-Releases/apps/">Web・アプリ</a><a href="/WeatherFlow-Japan-Releases/guide/">使い方</a><a href="/WeatherFlow-Japan-Releases/notices/">お知らせ</a></div></nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap wf-entry wf-chrome">
+<section class="wf-entry-hero" aria-labelledby="chrome-title">
+  <p class="wf-entry-kicker">PCのChrome · 正式版 1.0.1</p>
+  <h1 id="chrome-title">Chrome拡張</h1>
+  <p class="wf-entry-lead">ツールバーから地域の天気をすぐ確認。位置情報や閲覧履歴は取得しません。</p>
+  <div class="wf-entry-actions">
+    <button id="chrome-folder" class="chrome-primary" type="button" hidden>フォルダーに保存</button>
+    <a id="chrome-package" class="wf-entry-secondary" href="/WeatherFlow-Japan-Releases/chrome/1.0.1/WeatherFlow-Chrome-1.0.1.crx" download>パッケージ（.crx）を保存</a>
+  </div>
+  <p class="wf-entry-note">Chrome ウェブストアには未掲載です。Windowsではパッケージをそのまま追加できません。</p>
+  <p id="chrome-status" class="chrome-status" role="status" aria-live="polite"></p>
+</section>
+<section class="wf-entry-section chrome-steps" aria-labelledby="chrome-steps">
+  <h2 id="chrome-steps">PCのChromeで使う</h2>
+  <ol><li>「フォルダーに保存」を押して、保存先を選びます。ZIPの展開は不要です。</li><li>Chromeのアドレス欄に <code>chrome://extensions</code> と入力して開きます。</li><li>デベロッパー モードをオンにし、「パッケージ化されていない拡張機能を読み込む」で、作成された <strong>WeatherFlow-Chrome-1.0.1</strong> フォルダーを選びます。</li></ol>
+  <p>すでに1.0.1を使っている場合は、追加し直す必要はありません。フォルダー保存が表示されない場合は、PCのChromeでこのページを開いてください。</p>
+</section>
+<section class="wf-entry-section chrome-history" aria-labelledby="chrome-history">
+  <h2 id="chrome-history">バージョン履歴</h2>
+  <ul><li><strong>1.0.1 正式版</strong>：長い予報が読めるように、表示幅と折り返しを改善。</li><li><strong>1.0.0 初回版</strong>：地域別の天気と雨雲レーダーへのリンクを追加。</li></ul>
+  <p><a href="/WeatherFlow-Japan-Releases/history/">すべての変更履歴</a></p>
+</section>
+</main>
+<footer id="site-info"><div class="wrap foot">
+  <p class="foot-name">WeatherFlow Japan</p>
+  <p class="foot-credit">気象庁のデータと地理院地図を利用した非公式サービスです。</p>
+  <nav aria-label="規約・運営情報"><a href="/WeatherFlow-Japan-Releases/terms/">利用規約</a><a href="/WeatherFlow-Japan-Releases/privacy/">プライバシー</a><a href="/WeatherFlow-Japan-Releases/sources/">データ出典</a><a href="/WeatherFlow-Japan-Releases/about/">開発の思い</a><a href="/WeatherFlow-Japan-Releases/developer/">開発者向け</a></nav>
+</div></footer>
+<nav class="wf-mobile-links" aria-label="スマホの主要ページ"><a href="./">ホーム</a><a href="/WeatherFlow-Japan-Releases/weather-tools-beta/">天気</a><a href="/WeatherFlow-Japan-Releases/radar/live/">雨雲</a><a href="/WeatherFlow-Japan-Releases/apps/">アプリ</a></nav>
+</body>
+</html>

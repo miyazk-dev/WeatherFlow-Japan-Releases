@@ -1,0 +1,12 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeatherFlow Japan</title><link rel="stylesheet" href="popup.css"><script type="module" src="popup.mjs"></script></head><body>
+<main>
+<header><img src="icon48.png" alt="" width="42" height="42"><div><h1>WeatherFlow Japan</h1><p>ツールバーで天気予報</p></div></header>
+<div class="selects"><label>都道府県<select id="office"></select></label><label>地域<select id="area"></select></label></div>
+<label class="remember"><input type="checkbox" id="remember">地域をこの端末に保存</label>
+<section aria-labelledby="forecasts-title">
+<div class="row"><h2 id="forecasts-title">天気予報</h2><button id="refresh" type="button">更新</button></div>
+<p id="status" role="status" aria-live="polite">読み込み中…</p><ul id="forecast" aria-label="日ごとの天気"></ul>
+</section>
+<nav aria-label="詳しい天気"><a id="detail" href="https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/weather-tools-beta/" target="_blank" rel="noopener noreferrer">詳しい天気</a><a href="https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/radar/live/" target="_blank" rel="noopener noreferrer">雨雲レーダー</a></nav>
+<footer><a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener noreferrer">データ：気象庁</a><span>位置情報・閲覧履歴は取得しません</span></footer>
+</main></body></html>
