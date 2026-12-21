@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "info": {
+    "eyebrow": "スマホ・パソコン対応",
+    "title": "WeatherFlowはWeb版で使えます",
+    "text": "ブラウザで天気や雨雲をすぐ確認できます。スマホではホーム画面にも追加できます。",
+    "action": "Web版を開く"
+  },
+  "test": {
+    "visible": true,
+    "label": "Android 1.2.7の検証案内",
+    "note": "（任意のテスト。通常利用はWeb版）"
+  }
+}
