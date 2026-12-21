@@ -1,9 +1,6 @@
 {
-  "packageName": "jp.weatherflow.japan",
-  "versionName": "1.2.6",
-  "versionCode": 31,
-  "sizeBytes": 2105726,
-  "sha256": "5945191d487888abf7ea72058ed783fc9cf109bb580123c97e0490900eaa19a5",
-  "minSupportedVersionCode": 27,
-  "minSdkVersion": 26
+  "status": "paused",
+  "reason": "play_protect_review",
+  "webBeta": "https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/pwa/",
+  "minSupportedVersionCode": 27
 }

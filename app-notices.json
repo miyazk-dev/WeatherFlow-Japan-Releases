@@ -2,14 +2,13 @@
   "schema": 1,
   "notices": [
     {
-      "id": "apk-safety-20261221",
+      "id": "apk-safety-hold-20261221",
       "date": "2026-12-21",
       "category": "重要",
-      "title": "最初にお読みください",
-      "body": "Android版のAPKを開いたときに警告が出るという報告があり、原因を確認しています。警告が出たらインストールせず、端末の保護設定は変更しないでください。Web版はAPKを入れずに使えます。今後のAndroid版の更新はアプリ内で案内し、インストールはAndroidの確認画面で行います。",
+      "title": "最初にお読みください：Android版の配信を一時停止",
+      "body": "Android端末で、Google Play プロテクトがWeatherFlow Japanの更新をブロックすることを確認しました。判定の理由を確認するまでAndroid版の配信を停止しています。警告が出た場合は「OK」で閉じ、再試行や保護設定の変更はしないでください。天気や雨雲はAPK不要のWeb版で確認できます。",
       "important": true,
-      "status": "ongoing",
-      "expiresOn": "2027-01-04"
+      "status": "ongoing"
     },
     {
       "id": "release-125",
