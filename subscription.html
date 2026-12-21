@@ -22,10 +22,12 @@
 .plan-section p{margin:.3rem 0 .72rem;color:#263f52}
 .plan-candidates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:0;padding:0;list-style:none}
 .plan-candidate{min-width:0;padding:.85rem 1rem;border:1px solid #c2d7e4;border-radius:.95rem;background:#fff}
-.plan-candidate:first-child{background:#e6f3fb;border-color:#94bace}
+.plan-candidate.plan-priority{background:#e6f3fb;border-color:#94bace}
 .plan-num{display:block;color:#235372;font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.06em}
-.plan-candidate h3{margin:.33rem 0 .3rem;font-size:1.08rem;line-height:1.4;color:#152736}
-.plan-candidate p{margin:0}
+.plan-candidate h4{margin:.33rem 0 .3rem;font-size:1.08rem;line-height:1.4;color:#152736}
+.plan-candidate p{margin:0;line-height:1.58}
+.plan-group{margin-top:1.15rem}
+.plan-group h3{margin:0 0 .45rem;padding-bottom:.35rem;border-bottom:1px solid #c2d7e4;color:#235372;font-size:1rem}
 .plan-free{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:.75rem;align-items:center;background:#fff;border:1px solid #c2d7e4;border-radius:.95rem;padding:.9rem 1rem}
 .plan-free ul{padding-inline-start:1.15rem;margin:.25rem 0}
 .plan-free .plan-free-note{padding:.62rem .8rem;margin:0;border-inline-start:3px solid #267197;background:#edf7fb;border-radius:.25rem;color:#14364e}
@@ -59,12 +61,22 @@
 </section>
 <section class="plan-section" aria-labelledby="plan-features">
 <h2 id="plan-features">検討中の機能</h2>
-<p>下の3つは候補です。提供や有料化が決まった機能ではありません。</p>
-<ol class="plan-candidates">
-<li class="plan-candidate"><span class="plan-num">01 · 最初の候補</span><h3>お気に入り地点の雨雲接近通知</h3><p>家や学校など、登録した地点に雨雲が近づいたら通知。夜間など通知しない時間も選べるように。</p></li>
-<li class="plan-candidate"><span class="plan-num">02</span><h3>行きと帰りを並べる天気表</h3><p>出発地と目的地を登録し、行きと帰りの予報を1画面で見比べる。</p></li>
-<li class="plan-candidate"><span class="plan-num">03</span><h3>アメダス観測グラフ</h3><p>地点を選び、過去24時間の気温・雨量・風の変化をグラフで見る。</p></li>
-</ol>
+<p>9つのアイデアを用途別にまとめました。実装・提供が決まった機能ではありません。</p>
+<div class="plan-group"><h3>通知・外出</h3><ol class="plan-candidates" start="1">
+<li class="plan-candidate plan-priority"><span class="plan-num">01 · 最初の候補</span><h4>お気に入り地点の雨雲接近通知</h4><p>家や学校などに雨雲が近づいたら通知。通知しない時間帯も選べるように。</p></li>
+<li class="plan-candidate"><span class="plan-num">02</span><h4>行きと帰りを並べる天気表</h4><p>出発地と目的地を登録し、行きと帰りの予報を1画面で見比べる。</p></li>
+<li class="plan-candidate"><span class="plan-num">03</span><h4>洗濯・散歩の時間帯さがし</h4><p>降水確率や風の予報をもとに、条件に合う時間帯を探す。</p></li>
+</ol></div>
+<div class="plan-group"><h3>観測・振り返り</h3><ol class="plan-candidates" start="4">
+<li class="plan-candidate"><span class="plan-num">04</span><h4>アメダス観測グラフ</h4><p>過去24時間の気温・雨量・風の変化を、地点ごとにグラフで見る。</p></li>
+<li class="plan-candidate"><span class="plan-num">05</span><h4>雨雲のあと追い再生</h4><p>お気に入り地点を中心に、過去の観測を時刻付きで再生する。予報とは別に表示。</p></li>
+<li class="plan-candidate"><span class="plan-num">06</span><h4>自分だけの観測ノート</h4><p>空の写真やメモを、その日の気温・雨量と一緒に見返す。</p></li>
+</ol></div>
+<div class="plan-group"><h3>ホーム画面・表示設定</h3><ol class="plan-candidates" start="7">
+<li class="plan-candidate"><span class="plan-num">07</span><h4>選べるウィジェット</h4><p>既存のウィジェットはそのまま。体感温度や風など、見たい項目を組み合わせる追加タイプ。</p></li>
+<li class="plan-candidate"><span class="plan-num">08</span><h4>レーダーの表示を保存</h4><p>地点・拡大率・雨や雪の表示をセットにして、保存した見方にすぐ戻る。</p></li>
+<li class="plan-candidate"><span class="plan-num">09</span><h4>ひと目で見たい情報を並べ替え</h4><p>週間予報や観測値を、見る順番に合わせてホーム画面に並べる。</p></li>
+</ol></div>
 </section>
 <section class="plan-section plan-free" aria-labelledby="plan-free"><div><h2 id="plan-free">いま無料で使える機能</h2><ul><li>天気予報・週間予報</li><li>雨雲レーダー・観測ラボ</li><li>Androidのホーム画面ウィジェット</li></ul></div><p class="plan-free-note">現在の機能はそのまま使えます。申し込みや課金は始まっていません。</p></section>
 <section class="plan-section" aria-labelledby="plan-faq"><h2 id="plan-faq">よくある質問</h2>
