@@ -7,8 +7,8 @@
     "action": "Web版を開く"
   },
   "test": {
-    "visible": true,
-    "label": "Android 1.2.7",
-    "note": "（検証用）"
+    "visible": false,
+    "label": "アプリの案内",
+    "note": "（サイト内）"
   }
 }
