@@ -8,18 +8,39 @@
 <meta name="wf-web-build" content="2026122101"><script defer src="./wf-web-update-v1.js?v=gate3"></script><link rel="stylesheet" href="./wf-reading-v1.css">
 <link rel="stylesheet" href="/WeatherFlow-Japan-Releases/wf-polish-v1.css">
 <link rel="stylesheet" href="/WeatherFlow-Japan-Releases/wf-entry-v1.css">
+<link rel="stylesheet" href="/WeatherFlow-Japan-Releases/wf-page-comfort-v1.css">
 </head><body class="wf-atlas wf-breeze inner" data-atlas="guide"><a class="skip" href="/WeatherFlow-Japan-Releases/about/#main">本文へ移動</a><header class="header"><div class="wrap bar">
 <a class="brand" href="./"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
 <nav class="atlas-menu wf-menu-simple" aria-label="ページメニュー"><div class="atlas-menu-group"><p>天気</p><a href="/WeatherFlow-Japan-Releases/">ホーム</a><a href="/WeatherFlow-Japan-Releases/weather-tools-beta/">天気予報</a><a href="/WeatherFlow-Japan-Releases/radar/live/">雨雲レーダー</a></div><div class="atlas-menu-group"><p>アプリ・案内</p><a href="/WeatherFlow-Japan-Releases/apps/">Web・アプリ</a><a href="/WeatherFlow-Japan-Releases/guide/">使い方</a><a href="/WeatherFlow-Japan-Releases/notices/">お知らせ</a></div></nav></details>
 </div></header><nav class="atlas-tabs" aria-label="主要ページ"><div class="atlas-track"><a href="./" data-wf-prefetch>ホーム</a><a href="/WeatherFlow-Japan-Releases/weather-tools-beta/" data-wf-prefetch>天気</a><a href="/WeatherFlow-Japan-Releases/radar/live/" data-wf-prefetch>雨雲</a><a href="/WeatherFlow-Japan-Releases/apps/" data-wf-prefetch>アプリ</a><a href="/WeatherFlow-Japan-Releases/guide/" data-wf-prefetch>使い方</a></div></nav><nav class="atlas-location" aria-label="現在のページ"><a href="./">ホーム</a><span aria-hidden="true">›</span><a href="/WeatherFlow-Japan-Releases/site-info/">運営情報</a><span aria-hidden="true">›</span><span aria-current="page">開発の思い</span></nav>
-<main id="main"><header class="inner-hero"><div class="wrap"><p class="label">ABOUT THE APP</p><h1>開発の思い</h1><p class="lead">玄関で迷う時間を、少しだけ短くするために。</p></div></header><article class="wrap document"><section><h2>傘を持っていくか。まず、それを知りたい。</h2><p>詳しい天気の情報は役に立ちます。でも、出かける直前に必要なのは「いま降っているか」「これから降りそうか」が分かること。WeatherFlow Japan は、この二つをすぐ見つけられるように作った Android アプリです。</p></section><section><h2>一目で分かる画面と、深く見られるレーダー</h2><p>ホーム画面は降水確率と予報を中心に。詳しく知りたいときだけ雨雲を時刻ごとに追えるようにしました。ウィジェットは、アプリを開く時間すらない朝のためにあります。</p></section><section><h2>ログインなし。位置は端末で扱う。</h2><p>天気を見るためのアカウントは不要です。位置情報を許可したくないときも、地域を固定して使えます。詳しくは<a href="/WeatherFlow-Japan-Releases/privacy/">プライバシーポリシー</a>へ。</p></section><section><h2>正式版でも、使いにくさを直す。</h2><p>現在の配布版は <a href="/WeatherFlow-Japan-Releases/pwa/">Web版について</a> から確認できます。位置の切り替えや通知には実機で未検証の条件があります。ご意見は<a href="https://github.com/miyazk-dev/WeatherFlow-Japan-Releases/issues">GitHub Issues</a>へ。公開欄なので、現在地や個人情報は書かないでください。</p></section><a class="button outline" href="./">トップに戻る</a></article><section class="wrap info-wrap forecast-wrap" aria-label="ブラウザー版"><div class="info-panel" id="info-weather" hidden><h2>ブラウザーで天気を見る</h2><div class="info-content"><section class="browser-weather" aria-label="地域の天気予報">
-<div class="wx-select"><label>都道府県・予報区<select id="office"><option value="200000">長野県</option></select></label><label>地域<select id="area" disabled><option>読込中</option></select></label><button class="button outline" id="wx-refresh" type="button">予報を更新</button></div>
-<p class="wx-source" id="wx-status" role="status">気象庁の予報を読み込んでいます。</p>
-<noscript><p>予報を表示するには JavaScript を有効にしてください。</p></noscript>
-<div class="wx-days" id="wx-days"></div>
-<div class="wx-rain" id="wx-rain" hidden><h2>時間帯別の降水確率</h2><ul id="wx-pops"></ul></div>
-<div id="wx-temps" class="wx-rain" hidden><h2>地点別の予想気温</h2><label for="wx-point">気温の発表地点</label> <select id="wx-point"></select><p class="wx-source">選んだ地域の全体ではなく、表示地点の予報です。</p><ul id="wx-temps-list"></ul></div>
-<p class="wx-notes">出典：<span id="wx-official">気象庁の天気予報</span>。時刻は日本時間。雨雲レーダー、現在地の自動切り替え、気象警報、通知、ウィジェットは Android 版で利用できます。</p>
-</section></div></div></section></main><footer><p class="wrap wf-release-status">Web版・Android版の情報</p><div class="wrap foot"><div><a class="brand" href="./"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="/WeatherFlow-Japan-Releases/sources/">気象庁</a> ／ アプリ地図：<a href="/WeatherFlow-Japan-Releases/sources/">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="/WeatherFlow-Japan-Releases/developer/">開発者向け</a><a href="/WeatherFlow-Japan-Releases/guide/">使い方</a><a href="/WeatherFlow-Japan-Releases/releases/">リリース情報</a><a href="/WeatherFlow-Japan-Releases/about/">開発の思い</a><a href="/WeatherFlow-Japan-Releases/notices/">運営からのお知らせ</a><a href="/WeatherFlow-Japan-Releases/history/">変更履歴</a><a href="/WeatherFlow-Japan-Releases/terms/">利用規約</a><a href="/WeatherFlow-Japan-Releases/privacy/">プライバシーポリシー</a><a href="/WeatherFlow-Japan-Releases/sources/">著作権・ライセンス</a></nav></div></footer>
+<main id="main" class="wrap wf-story">
+  <header class="wf-story-lead">
+    <div>
+      <p class="wf-story-label">WeatherFlow Japan ─ 開発の思い</p>
+      <h1><span>出かける前に、</span><span>傘がいるか分かる。</span></h1>
+      <p class="wf-story-intro">玄関を出る前に知りたいのは、雨が降っているか、このあと降りそうか。必要な情報にすぐたどり着けるように作りました。</p>
+      <a class="wf-story-cta" href="/WeatherFlow-Japan-Releases/weather-tools-beta/">天気を見てみる</a>
+    </div>
+    <figure class="wf-story-figure">
+      <svg viewBox="0 0 360 180" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="344" height="162" rx="22" fill="#e8f3fa"/>
+        <circle cx="248" cy="63" r="24" fill="#f8d482"/>
+        <path d="M86 91a65 65 0 0 1 130 0H86Z" fill="#246482"/>
+        <path d="M151 92v38a13 13 0 0 0 26 0" fill="none" stroke="#173952" stroke-width="8" stroke-linecap="round"/>
+        <path d="M246 102l-6 12m28-12-6 12m28-12-6 12" fill="none" stroke="#257795" stroke-width="5" stroke-linecap="round"/>
+        <path d="M64 145h45m131 0h55" stroke="#81aabb" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <figcaption>今日の天気は一目で。雨雲は気になったときに詳しく。</figcaption>
+    </figure>
+  </header>
+  <div class="wf-story-points" aria-label="大事にしていること">
+    <section><h2>先に、今日の天気</h2><p>予報と降水確率をすぐ確認。詳しく見たいときは、雨雲レーダーで時間を追えます。</p></section>
+    <section><h2>登録しなくても使える</h2><p>天気を見るのにアカウントは不要。位置情報を許可しなくても、地域を選んで使えます。</p></section>
+    <section><h2>スマホでもパソコンでも</h2><p>まずはブラウザから。毎朝見たい人はホーム画面に追加したり、Androidのウィジェットを使ったりできます。</p></section>
+  </div>
+  <nav class="wf-story-more" aria-label="WeatherFlowを詳しく知る">
+    <a href="/WeatherFlow-Japan-Releases/apps/">使い方を選ぶ</a><a href="/WeatherFlow-Japan-Releases/sources/">データの出典</a><a href="/WeatherFlow-Japan-Releases/privacy/">プライバシー</a><a href="/WeatherFlow-Japan-Releases/notices/">お知らせ</a>
+  </nav>
+</main><footer><p class="wrap wf-release-status">Web版・Android版の情報</p><div class="wrap foot"><div><a class="brand" href="./"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="/WeatherFlow-Japan-Releases/sources/">気象庁</a> ／ アプリ地図：<a href="/WeatherFlow-Japan-Releases/sources/">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="/WeatherFlow-Japan-Releases/developer/">開発者向け</a><a href="/WeatherFlow-Japan-Releases/guide/">使い方</a><a href="/WeatherFlow-Japan-Releases/releases/">リリース情報</a><a href="/WeatherFlow-Japan-Releases/about/">開発の思い</a><a href="/WeatherFlow-Japan-Releases/notices/">運営からのお知らせ</a><a href="/WeatherFlow-Japan-Releases/history/">変更履歴</a><a href="/WeatherFlow-Japan-Releases/terms/">利用規約</a><a href="/WeatherFlow-Japan-Releases/privacy/">プライバシーポリシー</a><a href="/WeatherFlow-Japan-Releases/sources/">著作権・ライセンス</a></nav></div></footer>
 </body></html>
