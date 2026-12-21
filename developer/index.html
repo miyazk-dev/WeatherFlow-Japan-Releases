@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><base href="/WeatherFlow-Japan-Releases/">
+
+<link rel="canonical" href="https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/developer/">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf5ff"><title>開発者向け｜WeatherFlow Japan</title><meta name="description" content="WeatherFlow Japanのソースコード、配布情報、不具合報告、更新データをまとめた開発者向けページ。"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=sky1"><script defer src="app.js?v=menu3&amp;route=1"></script><meta name="wf-site-revision" content="2026121803"><link rel="stylesheet" href="./wf-page-8c3aa26d9108.css" data-wf-css="site-version.css?v=1|./site-breeze-v2-daylight.css"><link rel="stylesheet" href="./wf-shell-6f2820a944f1.css" data-wf-css="./atlas-aligned-v1-daylight.css|./daylight-v1.css"><script type="speculationrules" id="wf-prefetch-rules">{"prefetch":[{"where":{"selector_matches":"a[data-wf-prefetch]"},"eagerness":"moderate"}]}</script><style>.brief-wrap{max-width:58rem;min-width:0}.brief-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.25rem;padding:.15rem 0}.brief-nav a,.brief-button{display:inline-flex;align-items:center;min-height:44px;padding:.48rem .86rem;border-radius:1.5rem;background:#eef5fb;border:1px solid #8aa9c3;color:#173b59!important;font-weight:700;line-height:1.4}.brief-nav a[aria-current="page"],a.brief-button{background:#184e72;color:#fff!important;border-color:#184e72}.brief-nav a:focus-visible,.brief-button:focus-visible{outline:3px solid #996200;outline-offset:3px}.brief-links{display:grid;gap:.5rem;padding-left:1.25rem}.brief-archive-anchor{scroll-margin-top:9rem}.brief-wrap article{min-width:0;line-height:1.65}@media(max-width:380px){.brief-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.brief-nav a{justify-content:center;padding:.45rem .35rem}}</style><style>
+.wf-dev{display:grid;gap:1rem;max-width:62rem;padding-block:1rem 2.5rem}.wf-dev article{margin:0;min-width:0}.wf-dev h2{font-size:clamp(1.15rem,3vw,1.5rem);margin:0 0 .55rem}.wf-dev p{line-height:1.65;margin:.5rem 0}.wf-dev-grid{display:grid;gap:.75rem;grid-template-columns:repeat(3,minmax(0,1fr))}.wf-dev-shortcut{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.2rem;min-height:76px;padding:.75rem;border-radius:1.1rem;border:1px solid #8aa9c3;background:#eef5fb;color:#173b59!important;text-decoration:none;line-height:1.4;box-sizing:border-box}.wf-dev-shortcut:hover{text-decoration:underline;background:#e2eff9}.wf-dev-shortcut small{font-weight:400;color:#354e63}.wf-dev-meta{display:grid;gap:.55rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:.8rem 0}.wf-dev-meta div{padding:.6rem .75rem;background:#f0f6fb;color:#17344c;border-radius:.8rem;min-width:0}.wf-dev-meta dt{font-size:.85rem;color:#374f63}.wf-dev-meta dd{margin:0;font-weight:700;overflow-wrap:anywhere}.wf-dev-code{display:block;direction:ltr;color:#142b40;background:#edf4fb;border:1px solid #b7cadd;border-radius:.8rem;padding:.65rem;white-space:normal;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}.wf-dev-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding-top:.4rem}.wf-dev-copy{border:1px solid #184e72;background:#184e72;color:white;border-radius:1rem;font:inherit;font-weight:700;min-height:44px;padding:.4rem .75rem}.wf-dev-copy[hidden]{display:none}.wf-dev-actions a,.wf-dev-actions span{overflow-wrap:anywhere;min-width:0}.wf-dev-actions a:focus-visible,.wf-dev-copy:focus-visible,.wf-dev-shortcut:focus-visible{outline:3px solid #996200;outline-offset:3px}.wf-dev-list{padding-left:1.25rem;line-height:1.6;margin:.5rem 0}.wf-dev-list li+li{margin-top:.4rem}@media(max-width:580px){.wf-dev-grid{grid-template-columns:1fr}.wf-dev-grid a{min-height:60px}}@media(max-width:380px){.wf-dev-meta{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="./wf-atlas-readability-v1.css">
+<meta name="wf-web-build" content="2026122101"><script defer src="./wf-web-update-v1.js?v=gate3"></script><link rel="stylesheet" href="./wf-reading-v1.css">
+</head><body class="wf-atlas wf-breeze inner" data-atlas="guide"><a class="skip" href="/WeatherFlow-Japan-Releases/developer/#main">本文へ移動</a><header class="header"><div class="wrap bar">
+<a class="brand" href="./"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
+<details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
+<nav class="atlas-menu" aria-label="ページメニュー"><div class="atlas-menu-group"><p>天気を見る</p><a href="/WeatherFlow-Japan-Releases/weather-tools-beta/">全国の天気</a><a href="/WeatherFlow-Japan-Releases/compare/">地域の比較</a><a href="/WeatherFlow-Japan-Releases/radar/live/">雨雲レーダー</a><a href="/WeatherFlow-Japan-Releases/lab/">観測ラボ</a></div><div class="atlas-menu-group"><p>アプリを使う</p><a href="/WeatherFlow-Japan-Releases/android/">アプリについて</a><a href="/WeatherFlow-Japan-Releases/download/">ダウンロード</a><a href="/WeatherFlow-Japan-Releases/guide/">使い方</a><a href="./pwa/">ホーム画面用Webアプリ</a><a href="/WeatherFlow-Japan-Releases/releases/">更新情報</a></div><div class="atlas-menu-group"><p>運営・開発</p><a href="/WeatherFlow-Japan-Releases/notices/">お知らせ</a><a href="/WeatherFlow-Japan-Releases/developer/" aria-current="page">開発者向け</a><a href="/WeatherFlow-Japan-Releases/site-info/">規約・運営情報</a></div></nav></details>
+</div></header><nav class="atlas-tabs" aria-label="主要ページ"><div class="atlas-track"><a href="./" data-wf-prefetch>ホーム</a><a href="/WeatherFlow-Japan-Releases/weather-tools-beta/" data-wf-prefetch>天気</a><a href="/WeatherFlow-Japan-Releases/radar/live/" data-wf-prefetch>雨雲</a><a href="/WeatherFlow-Japan-Releases/android/" data-wf-prefetch>アプリ</a><a href="/WeatherFlow-Japan-Releases/guide/" data-wf-prefetch>使い方</a></div></nav><nav class="atlas-location" aria-label="現在のページ"><a href="./">ホーム</a><span aria-hidden="true">›</span><a href="/WeatherFlow-Japan-Releases/site-info/">運営情報</a><span aria-hidden="true">›</span><span aria-current="page">開発者向け</span></nav>
+<main id="main">
+<header class="inner-hero"><div class="wrap"><p class="label">DEVELOPERS</p><h1>開発者向け</h1><p class="lead">ソースコード、配布情報、不具合報告はこちら。</p></div></header>
+<div class="wrap document policy-flow wf-dev">
+  <article aria-labelledby="dev-links"><h2 id="dev-links">開発とサポート</h2>
+    <div class="wf-dev-grid">
+      <a class="wf-dev-shortcut" href="https://github.com/miyazk-dev/WeatherFlow-Japan"><strong>開発リポジトリ</strong><small>Androidの公開ソース</small></a>
+      <a class="wf-dev-shortcut" href="https://github.com/miyazk-dev/WeatherFlow-Japan-Releases#readme"><strong>配布リポジトリ</strong><small>READMEとリリース</small></a>
+      <a class="wf-dev-shortcut" href="https://github.com/miyazk-dev/WeatherFlow-Japan-Releases/issues/2"><strong>更新の不具合報告</strong><small>Issue #2</small></a>
+    </div>
+    <p>不具合の報告には、Androidとアプリのバージョン、再現手順を書いてください。住所や現在地などの個人情報は記載しないでください。</p>
+  </article>
+<article id="android-1110-preview" aria-labelledby="dev-preview"><h2 id="dev-preview">開発者向けプレビュー 1.1.10</h2><p>未署名のインストールファイルです。そのままではインストールできません。一般向けの配布・必須更新の対象外です。</p><div class="wf-dev-grid"><a class="wf-dev-shortcut" href="https://github.com/miyazk-dev/WeatherFlow-Japan-Releases/releases/tag/v1.1.10-dev.1"><strong>未署名のインストールファイルと照合ファイル</strong><small>GitHubの開発者向けリリースへ</small></a></div></article>
+  <article aria-labelledby="dev-android"><h2 id="dev-android">Androidの配布情報</h2>
+    <dl class="wf-dev-meta">
+      <div><dt>正式版</dt><dd id="dev-release">1.2.1</dd></div>
+      <div><dt>ビルド番号</dt><dd id="dev-version-code">26</dd></div>
+      <div><dt>必須更新の最低ビルド番号</dt><dd id="dev-min-version">20</dd></div>
+      <div><dt>パッケージ名</dt><dd><span id="dev-package">jp.weatherflow.japan</span></dd></div>
+    </dl>
+    <p id="dev-status">掲載時点の情報です。</p>
+    <p id="dev-sha-label">正式版 インストールファイル の SHA-256</p>
+    <code class="wf-dev-code" id="dev-hash" aria-labelledby="dev-sha-label">95ca3d6e4dbb0c56b03b4e4669cc9d0353c935288e066ac65225f061cf4dd74b</code>
+    <div class="wf-dev-actions">
+      <button class="wf-dev-copy" type="button" data-copy-id="dev-hash" hidden>SHA-256をコピー</button>
+      <button class="wf-dev-copy" type="button" data-copy-id="dev-package" hidden>パッケージ名をコピー</button>
+      <span id="dev-copy-status" role="status"></span>
+    </div>
+    <p><a href="/WeatherFlow-Japan-Releases/releases/">正式版のインストールファイルと更新情報</a> ／ <a href="/WeatherFlow-Japan-Releases/history/">変更履歴</a></p>
+  </article>
+  <article id="amedas-api" aria-labelledby="amedas-api-heading"><h2 id="amedas-api-heading">観測比較API v1</h2>
+    <p>JavaScriptから観測所コードを2つ渡すと、気象庁の同じ時刻の実測値を取得できます。APIキー不要。WeatherFlowのサーバーを経由せず、ブラウザーから気象庁に直接取りに行きます。</p>
+    <pre style="overflow:auto;background:#edf6ff;color:#173b59;padding:.85rem;border-radius:.75rem"><code id="dev-api-sample">import { fetchComparison } from
+  'https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/lab-api-v1.js';
+
+const data = await fetchComparison('48156', '48571');
+console.log(data.observedAt, data.measurements.temp);
+</code></pre>
+    <div class="wf-dev-actions"><button class="wf-dev-copy" type="button" data-copy-id="dev-api-sample" hidden>APIの例をコピー</button></div>
+    <ul class="wf-dev-list"><li>観測所コードは観測ラボで確認できます。入力は5桁。</li><li>結果には観測時刻、地点名、気温・雨量・風速などが入ります。差は「基準 − 比較」。欠測・品質条件外は <code>null</code> です。</li><li>無効な番号や通信失敗では例外が返ります。呼び出し側で再試行を案内してください。</li></ul>
+    <p><a href="/WeatherFlow-Japan-Releases/lab/?baseline=48156&amp;comparison=48571#lab-dev-tools">観測ラボでJSONを試す</a> ／ <a href="./lab-api-v1.js">APIモジュールを見る</a></p>
+  </article>
+  <article id="extensions" aria-labelledby="extensions-heading"><h2 id="extensions-heading">拡張機能を作る</h2><div class="wf-dev-grid"><a class="wf-dev-shortcut" href="/WeatherFlow-Japan-Releases/addon-studio/"><strong>アドオン工房で編集する</strong><small>ひな形6種・その場でプレビュー・HTMLとJSONをダウンロード</small></a></div><ol class="wf-dev-list"><li><a href="/WeatherFlow-Japan-Releases/lab-extension-example/" download>サンプルHTMLを保存</a>します。</li><li>観測所コードと表示したい項目を変え、自分のWebサイトに置きます。</li><li>雨量や風速にも切り替えられます。表示やレイアウトを変えて、自分の機能にできます。</li></ol><p><a href="/WeatherFlow-Japan-Releases/lab-extension-example/">観測差メーターを開く</a>。公式サイトに追加するのではなく、自分のページで動かすサンプルです。</p></article>
+  <article aria-labelledby="dev-data"><h2 id="dev-data">公開データと利用条件</h2>
+    <ul class="wf-dev-list">
+      <li><a href="./android-direct-policy.json">Android更新情報（JSON）</a>：配布版、必須更新の最低ビルド番号、インストールファイルの照合値。</li>
+      <li><a href="./app-notices.json">アプリ用お知らせ（JSON）</a>：運営からのお知らせ。</li>
+      <li><a href="/WeatherFlow-Japan-Releases/sources/">データ出典と利用条件</a>：気象庁の気象データと国土地理院の地図。</li>
+    </ul>
+    <p>配布用JSONは外部向けの安定APIではありません。項目の変更や取得失敗を想定して利用してください。</p>
+  </article>
+</div></main><footer><p class="wrap wf-release-status">Web版・Android版の情報</p><div class="wrap foot"><div><a class="brand" href="./"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="/WeatherFlow-Japan-Releases/sources/">気象庁</a> ／ アプリ地図：<a href="/WeatherFlow-Japan-Releases/sources/">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="/WeatherFlow-Japan-Releases/developer/">開発者向け</a><a href="/WeatherFlow-Japan-Releases/guide/">使い方</a><a href="/WeatherFlow-Japan-Releases/releases/">リリース情報</a><a href="/WeatherFlow-Japan-Releases/about/">開発の思い</a><a href="/WeatherFlow-Japan-Releases/notices/">運営からのお知らせ</a><a href="/WeatherFlow-Japan-Releases/history/">変更履歴</a><a href="/WeatherFlow-Japan-Releases/terms/">利用規約</a><a href="/WeatherFlow-Japan-Releases/privacy/">プライバシーポリシー</a><a href="/WeatherFlow-Japan-Releases/sources/">著作権・ライセンス</a></nav></div></footer>
+<script>
+(() => {
+ const byId=id=>document.getElementById(id);
+ const status=byId('dev-status');
+ const copyStatus=byId('dev-copy-status');
+ if (navigator.clipboard && typeof navigator.clipboard.writeText==='function') {
+   document.querySelectorAll('button[data-copy-id]').forEach(button => {
+     button.hidden=false;
+     button.addEventListener('click', async ()=>{
+       try {
+         await navigator.clipboard.writeText(byId(button.dataset.copyId).textContent);
+         copyStatus.textContent='コピーしました。';
+       } catch {
+         copyStatus.textContent='コピーできませんでした。表示された値を手動で選択してください。';
+       }
+     });
+   });
+ }
+ fetch('./android-direct-policy.json',{cache:'no-cache'}).then(response=>{
+   if (!response.ok) throw new Error('unavailable');
+   return response.json();
+ }).then(value=>{
+   if (value.packageName!=='jp.weatherflow.japan' || typeof value.versionName!=='string' ||
+       !/^\d{1,4}(\.\d{1,4}){2}$/.test(value.versionName) ||
+       !Number.isSafeInteger(value.versionCode) || value.versionCode<1 ||
+       !Number.isSafeInteger(value.minSupportedVersionCode) || value.minSupportedVersionCode<1 ||
+       value.minSupportedVersionCode>value.versionCode ||
+       typeof value.sha256!=='string' || !/^[0-9a-f]{64}$/i.test(value.sha256)) throw new Error('format');
+   byId('dev-release').textContent=value.versionName;
+   byId('dev-version-code').textContent=value.versionCode;
+   byId('dev-min-version').textContent=value.minSupportedVersionCode;
+   byId('dev-hash').textContent=value.sha256.toLowerCase();
+   status.textContent='公開中の更新情報を表示しています。';
+ }).catch(()=>{
+   status.textContent='最新情報を取得できなかったため、掲載時点の情報を表示しています。';
+ });
+})();
+</script></body></html>

@@ -1,6 +1,6 @@
 const scope=new URL(self.registration.scope);
 const prefix='wf-weather-only:'+scope.pathname+':';
-const cacheName=prefix+'film-20261221-app-design1';
+const cacheName=prefix+'film-20261221-clean-url1';
 // Install only what is needed to launch into a usable PWA. Updates wait if
 // the new shell cannot be downloaded; the active version is never removed.
 const shell=[
@@ -11,7 +11,7 @@ const shell=[
   './offices-v3.json'
 ];
 const extras=[
-  './terms.html','./privacy.html','./wf-pwa-0f482d71c215.css',
+  './terms.html','./privacy.html','./terms/','./privacy/','./wf-pwa-0f482d71c215.css',
   './map-view-v2.js','./sky-v1.js','./film-controls-v1.js',
   '../wf-weather-detail-v1.js','../wf-weather-detail-v1.css','../wf-hazard-maps-v1.js',
   '../wf-location-v1.js?v=municipal1','../wf-location-areas-v1.json',

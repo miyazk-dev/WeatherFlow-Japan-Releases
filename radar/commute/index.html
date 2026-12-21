@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><base href="/WeatherFlow-Japan-Releases/radar/">
+
+<link rel="canonical" href="https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/radar/commute/">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#edf5ff"><link rel="icon" href="../icon.svg"><link rel="stylesheet" href="../style.css?v=sky1"><link rel="stylesheet" href="../wf-page-c3648be6d666.css"><link rel="stylesheet" href="../wf-shell-6f2820a944f1.css"><script defer src="../app.js?v=menu3&amp;route=1"></script><title>出発・到着の雨｜WeatherFlow Japan</title><style>
+.wr-page,.wr-section{color:#173b59}
+.wr-page{padding-block:clamp(14px,3vw,32px)}
+.wr-nav{display:flex;flex-wrap:wrap;gap:.45rem;padding-block:.5rem 1rem}
+.wr-nav a,.wr-action{display:inline-flex;align-items:center;min-height:44px;border:1px solid #7994a8;border-radius:999px;background:white;color:#173a56;line-height:1.35;font-weight:750;padding:.5rem .86rem;text-decoration:none}
+.wr-nav a[aria-current=page],.wr-action.primary{background:#184e72;color:#fff;border-color:#184e72}
+.wr-nav a:focus-visible,.wr-action:focus-visible{outline:3px solid #005b92;outline-offset:3px}
+.wr-page h1{font-size:clamp(1.75rem,5vw,3rem);line-height:1.25;margin:.3rem 0 .5rem;color:#15364d}
+.wr-page h2{font-size:1.24rem;margin:0 0 .45rem;color:#15364d}
+.wr-page p{margin:.35rem 0 .7rem;max-width:66ch}
+.wr-kicker{color:#315775;font-weight:800;letter-spacing:.06em}
+.wr-grid,.wr-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr));gap:.85rem;margin:1rem 0;padding:0}
+.wr-card,.wr-steps li{min-width:0;padding:1rem 1.1rem;border:1px solid #b6ccd8;border-radius:22px;background:#edf5ff;color:#173b59;overflow-wrap:anywhere}
+.wr-card strong{color:#10384d}
+.wr-card svg{width:44px;height:44px;padding:6px;border-radius:14px;background:#e0f0fa;color:#155571;display:block;margin-bottom:.7rem}
+.wr-steps{list-style:none;counter-reset:wr-step}
+.wr-steps li{counter-increment:wr-step;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .65rem;align-items:start}
+.wr-steps li::before{content:counter(wr-step);display:grid;place-items:center;width:2.2rem;height:2.2rem;grid-row:span 2;border-radius:50%;background:#15566d;color:white;font-weight:800}
+.wr-steps strong{font-size:1.02rem}
+.wr-steps p{margin:0}
+.wr-faves{margin-block:1.2rem .8rem;padding:1rem 1.1rem;border-radius:22px;background:#eff6fb;border:1px solid #b6ccd8;color:#173b59}
+.wr-fave-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.wr-titlebar{padding-block:12px 0}
+.wr-keys{display:flex;gap:.4rem;align-items:center}
+.wr-keys b{display:block;width:1.55rem;height:.7rem;border-radius:999px;background:#2175b9}
+.wr-keys b:nth-of-type(2){background:#fba000}.wr-keys b:nth-of-type(3){background:#ef4427}.wr-keys b:nth-of-type(4){background:#a70064}
+.wr-trip-result{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem;list-style:none;padding:0}
+.wr-trip-result:empty{display:none}
+.wr-trip-result li{padding:.9rem;border:1px solid #abc8d7;border-radius:14px;background:#e9f5fb;color:#15374d;font-weight:700}
+.wr-explain{font-size:.9rem;color:#385568}
+.wr-entry-label{font-size:.93rem;color:#385568;margin-bottom:.5rem}
+@media(max-width:360px){.wr-nav a{padding-inline:.68rem}.wr-card,.wr-steps li{padding:.72rem .85rem}}
+</style><script src="../wf-location-v1.js?v=localgeo1"></script><link rel="stylesheet" href="../wf-atlas-readability-v1.css">
+<meta name="wf-web-build" content="2026122101"><script defer src="../wf-web-update-v1.js?v=gate3"></script><link rel="stylesheet" href="../wf-reading-v1.css">
+</head><body class="wf-atlas wf-breeze inner" data-atlas="radar"><a class="skip" href="/WeatherFlow-Japan-Releases/radar/commute/#main">本文へ移動</a><header class="header"><div class="wrap bar">
+<a class="brand" href="../#top"><img src="../icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
+<details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
+<nav class="atlas-menu" aria-label="ページメニュー"><div class="atlas-menu-group"><p>天気を見る</p><a href="/WeatherFlow-Japan-Releases/weather-tools-beta/">全国の天気</a><a href="/WeatherFlow-Japan-Releases/compare/">地域の比較</a><a href="/WeatherFlow-Japan-Releases/radar/live/" aria-current="page">雨雲レーダー</a><a href="/WeatherFlow-Japan-Releases/lab/">観測ラボ</a></div><div class="atlas-menu-group"><p>アプリを使う</p><a href="/WeatherFlow-Japan-Releases/android/">アプリについて</a><a href="/WeatherFlow-Japan-Releases/download/">ダウンロード</a><a href="/WeatherFlow-Japan-Releases/guide/">使い方</a><a href="../pwa/">ホーム画面用Webアプリ</a><a href="/WeatherFlow-Japan-Releases/releases/">更新情報</a></div><div class="atlas-menu-group"><p>運営・開発</p><a href="/WeatherFlow-Japan-Releases/notices/">お知らせ</a><a href="/WeatherFlow-Japan-Releases/developer/">開発者向け</a><a href="/WeatherFlow-Japan-Releases/site-info/">規約・運営情報</a></div></nav></details>
+</div></header><nav class="atlas-tabs" aria-label="主要ページ"><div class="atlas-track"><a href="../" data-wf-prefetch>ホーム</a><a href="/WeatherFlow-Japan-Releases/weather-tools-beta/" data-wf-prefetch>天気</a><a href="/WeatherFlow-Japan-Releases/radar/live/" aria-current="page">雨雲</a><a href="/WeatherFlow-Japan-Releases/android/" data-wf-prefetch>アプリ</a><a href="/WeatherFlow-Japan-Releases/guide/" data-wf-prefetch>使い方</a></div></nav><nav class="atlas-location" aria-label="現在のページ"><a href="../">ホーム</a><span aria-hidden="true">›</span><a href="./">雨雲</a><span aria-hidden="true">›</span><span aria-current="page">出発・到着の雨</span></nav><main class="wrap wr-page" id="main"><p class="wr-kicker">WEATHERFLOW / RADAR</p><h1>出発・到着の雨</h1><p>出発前に、目的地に着く頃の降水エコーを確認。</p><nav class="wr-nav" aria-label="雨雲レーダーのページ"><a href="./">雨雲トップ</a><a href="/WeatherFlow-Japan-Releases/radar/live/">雨雲マップ</a><a href="/WeatherFlow-Japan-Releases/radar/commute/" aria-current="page">出発・到着</a><a href="/WeatherFlow-Japan-Releases/radar/guide/">見方</a></nav><section class="wr-card" aria-labelledby="wr-check-heading"><h2 id="wr-check-heading">出発・到着の雨チェック</h2><form id="wr-trip"><div class="r-controls">
+<label>出発地<select id="wr-from"></select></label><button type="button" id="wr-gps" class="wr-action">現在地を出発地にする</button><label>到着地<select id="wr-to"></select></label>
+<button class="wr-action" type="button" id="wr-swap">出発地と到着地を入れ替え</button>
+<label>出発時刻<select id="wr-depart" disabled><option>読み込み中</option></select></label>
+<label>所要時間<select id="wr-duration"><option value="10">10分</option><option value="20">20分</option><option value="30">30分</option><option value="45">45分</option></select></label>
+<button class="wr-action primary" type="submit" id="wr-submit" disabled>降水を確認</button><button class="wr-action" type="button" id="wr-refresh">予測を更新</button></div>
+<p id="wr-gps-status" role="status"></p><p id="wr-trip-status" role="status" class="wr-explain">予測時刻を取得しています。</p><ul id="wr-trip-result" class="wr-trip-result" aria-live="polite"></ul></form>
+<noscript><p>この機能にはJavaScriptが必要です。</p></noscript></section>
+<p class="wr-explain">予測は最長60分先。地点は都市の中心付近です。移動経路の予測には対応していません。現在地は使用しません。</p>
+<p class="wr-explain">出典：<a href="/WeatherFlow-Japan-Releases/sources/">気象庁 高解像度降水ナウキャスト</a></p></main><footer><p class="wrap wf-release-status">Web版・Android版の情報</p><div class="wrap foot"><div><a class="brand" href="../#top"><img src="../icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="/WeatherFlow-Japan-Releases/sources/">気象庁</a> ／ アプリ地図：<a href="/WeatherFlow-Japan-Releases/sources/">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="/WeatherFlow-Japan-Releases/developer/">開発者向け</a><a href="/WeatherFlow-Japan-Releases/guide/">使い方</a><a href="/WeatherFlow-Japan-Releases/releases/">リリース情報</a><a href="/WeatherFlow-Japan-Releases/about/">開発の思い</a><a href="/WeatherFlow-Japan-Releases/notices/">運営からのお知らせ</a><a href="/WeatherFlow-Japan-Releases/history/">変更履歴</a><a href="/WeatherFlow-Japan-Releases/terms/">利用規約</a><a href="/WeatherFlow-Japan-Releases/privacy/">プライバシーポリシー</a><a href="/WeatherFlow-Japan-Releases/sources/">著作権・ライセンス</a></nav></div></footer>
+<script>
+(()=> {
+  'use strict';
+  const root='https://www.jma.go.jp/bosai/jmatile/data/nowc/';
+  const cities={札幌:[43.06,141.35],仙台:[38.27,140.87],東京:[35.68,139.76],長野:[36.65,138.18],新潟:[37.92,139.04],名古屋:[35.17,136.91],大阪:[34.69,135.50],広島:[34.39,132.46],高松:[34.34,134.05],福岡:[33.59,130.40],那覇:[26.21,127.68]};
+  const colors=new Set([0xf2f2ff,0xa0d2ff,0x218cff,0x0041ff,0xfafa00,0xfaf500,0xff9900,0xff2800,0xb40068]);
+  const $=n=>document.getElementById('wr-'+n);
+  const from=$('from'),to=$('to'),depart=$('depart'),duration=$('duration'),status=$('trip-status'),list=$('trip-result'),submit=$('submit'),refresh=$('refresh');
+  const jst=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const utc=s=>Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(8,10),+s.slice(10,12),+s.slice(12,14));
+  let frames=[],active=0,loading=false;
+  for(const city of Object.keys(cities)){from.add(new Option(city,city));to.add(new Option(city,city));}
+  from.value=to.value='長野';
+  let here=null;
+  if(window.WFLocation){
+    const cancel=WFLocation.wire($('gps'),$('gps-status'),async ({lat,lon},{isCurrent})=>{
+      if(!isCurrent())return;
+      here=[lat,lon];
+      for(const field of [from,to])if(!Array.from(field.options).some(o=>o.value==='__gps'))field.add(new Option('現在地','__gps'));
+      from.value='__gps';invalidate();return '出発地を現在地にしました。';
+    });
+    for(const field of [from,to])field.addEventListener('change',cancel);
+    $('swap').addEventListener('click',cancel);
+  }
+  function invalidate(){
+    ++active;list.replaceChildren();
+    submit.disabled=loading||!frames.length;
+    if(!loading&&frames.length)status.textContent='出発時刻と所要時間を選んで、確認ボタンを押してください。';
+  }
+  for(const field of [from,to,depart,duration])field.addEventListener('change',invalidate);
+  $('swap').addEventListener('click',()=>{[from.value,to.value]=[to.value,from.value];invalidate();});
+  async function update(){
+    frames=[];loading=true;invalidate();refresh.disabled=depart.disabled=true;
+    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8500);
+    status.textContent='予測時刻を取得しています。';
+    depart.replaceChildren(new Option('読み込み中',''));
+    try {
+      const response=await fetch(root+'targetTimes_N2.json',{signal:ctrl.signal});
+      if(!response.ok)throw Error('Response unavailable');
+      const now=Date.now(),data=(await response.json()).filter(f=>/^\d{14}$/.test(f?.basetime)&&/^\d{14}$/.test(f?.validtime)&&f.elements?.includes('hrpns'));
+      const batch=data.map(f=>f.basetime).sort().pop();
+      frames=[...new Map(data.filter(f=>{const time=utc(f.validtime);return f.basetime===batch&&time>now&&time-utc(f.basetime)<=3600000;}).map(f=>[f.validtime,{...f,time:utc(f.validtime)}])).values()].sort((a,b)=>a.time-b.time);
+      if(!frames.length)throw Error('No future data');
+      depart.replaceChildren(...frames.map(f=>new Option(jst.format(f.time)+' JST',f.validtime)));
+      depart.disabled=false;
+    }catch{
+      depart.replaceChildren(new Option('予測時刻なし',''));
+      status.textContent='予測が取得できません。通信を確認して「予測を更新」を押してください。';
+    }finally{clearTimeout(timer);loading=false;refresh.disabled=false;if(frames.length)invalidate();}
+  }
+  async function spot(f,city){
+    const point=city==='__gps'?here:cities[city]; if(!point)return '地点を確認できません';const [lat,lon]=point,z=10,n=2**z;
+    const x=n*(lon+180)/360,y=n*(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2;
+    const tx=Math.floor(x),ty=Math.floor(y);
+    const url=root+f.basetime+'/none/'+f.validtime+'/surf/hrpns/'+z+'/'+tx+'/'+ty+'.png';
+    const img=await new Promise(resolve=>{
+      const im=new Image();im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';
+      const t=setTimeout(()=>done(null),7500);
+      const done=v=>{clearTimeout(t);im.onload=im.onerror=null;resolve(v);};
+      im.onload=()=>done(im);im.onerror=()=>done(null);im.src=url;
+    });
+    if(!img||img.naturalWidth!==256||img.naturalHeight!==256)return 'データを判定できません';
+    try{
+      const cvs=document.createElement('canvas');cvs.width=cvs.height=256;
+      const ctx=cvs.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
+      const px=Math.floor((x-tx)*256),py=Math.floor((y-ty)*256),left=Math.max(0,px-2),top=Math.max(0,py-2);
+      const p=ctx.getImageData(left,top,Math.min(255,px+2)-left+1,Math.min(255,py+2)-top+1).data;
+      let unknown=false;
+      for(let i=0;i<p.length;i+=4){if(p[i+3]<100)continue;if(colors.has(p[i]<<16|p[i+1]<<8|p[i+2]))return '周辺に降水エコーあり';unknown=true;}
+      return unknown?'データを判定できません':'周辺に目立つ降水エコーなし';
+    }catch{return 'データを判定できません';}
+  }
+  $('trip').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!frames.length||loading)return;
+    const start=frames.find(f=>f.validtime===depart.value);
+    if(!start||start.time<=Date.now()){status.textContent='選んだ時刻を過ぎました。「予測を更新」を押してください。';return;}
+    const token=++active, a=from.value,b=to.value,endTime=start.time+Number(duration.value)*60000,end=frames.find(f=>f.time===endTime);
+    submit.disabled=true;list.replaceChildren();status.textContent='出発地と到着地の予測を確認しています。';
+    const data=await Promise.all([spot(start,a),end?spot(end,b):(endTime>frames.at(-1).time?'現在の予測範囲外':'この時刻の予測データなし')]);
+    if(active!==token)return;
+    for(const [label,city,time,result] of [['出発',a,start.time,data[0]],['到着',b,endTime,data[1]]]){
+      const li=document.createElement('li'),head=document.createElement('strong');
+      head.textContent=label+' '+jst.format(time)+' · '+(city==='__gps'?'現在地':city);
+      li.append(head,document.createElement('br'),result);list.append(li);
+    }
+    status.textContent='時刻は日本時間です。結果は指定地点周辺の目安です。';submit.disabled=false;
+  });
+  refresh.addEventListener('click',update);update();
+})();
+</script></body></html>

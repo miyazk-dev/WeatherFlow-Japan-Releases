@@ -28,7 +28,7 @@
     }
     checking = true; lastCheck = Date.now();
     try {
-      const url = new URL('site-version.json', location.href);
+      const url = new URL('/WeatherFlow-Japan-Releases/site-version.json', location.origin);
       url.searchParams.set('t', String(Math.floor(Date.now() / 30000)));
       const res = await fetch(url.href, {cache:'no-store', credentials:'same-origin'});
       if (!res.ok) return;

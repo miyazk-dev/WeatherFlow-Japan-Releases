@@ -54,7 +54,7 @@
   }
 
   async function readOfficial(signal) {
-    const url = new URL('./' + FILENAME, location.href);
+    const url = new URL('./' + FILENAME, document.baseURI);
     const response = await fetch(url, {signal, cache:'no-store', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer'});
     if (!response.ok || !response.body || typeof response.body.getReader !== 'function') throw Error('network');
     const data = new Uint8Array(SIZE);

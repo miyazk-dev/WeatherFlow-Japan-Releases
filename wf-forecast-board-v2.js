@@ -154,7 +154,7 @@ const threePanel=$('wf-three-hours');
 const compareForm=document.querySelector('form#compare'), compareLink=$('compare-link');
 function connectComparison(){
  if(!compareLink)return;
- const u=new URL('./compare.html',location.href);
+ const u=new URL('/WeatherFlow-Japan-Releases/compare/',location.origin);
  u.search=new URLSearchParams({pref:$('pref').value,office:$('office').value,area:$('area').value}).toString();
  compareLink.href=u.href;
 }

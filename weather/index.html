@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><base href="/WeatherFlow-Japan-Releases/">
+
+<link rel="canonical" href="https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/weather/">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf5ff"><title>ブラウザーで天気を見る｜WeatherFlow Japan</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=sky1"><script defer src="./wf-location-v1.js?v=municipal1"></script><script defer src="app.js?v=menu3&amp;route=1"></script><link rel="stylesheet" href="./wf-weather-detail-v1.css"><script defer src="./wf-weather-detail-v1.js"></script><script defer src="./wf-hazard-maps-v1.js"></script><script defer src="weather.js?v=municipal1"></script><link rel="stylesheet" href="radar.css?v=pin1"><script defer src="radar-film-v1.js?v=localgeo1"></script><link rel="stylesheet" href="weather-compare.css?v=1"><link rel="stylesheet" href="weather-observations.css?v=1"><script defer src="weather-compare.js?v=location1"></script><script defer src="weather-observations.js?v=location1"></script><link rel="stylesheet" href="weather-tools.css?v=1"><link rel="stylesheet" href="weather-forecast.css?v=forecast-parts-1"><meta name="wf-site-revision" content="2026121803"><link rel="stylesheet" href="site-version.css?v=1"><link rel="stylesheet" href="./site-breeze-v2-daylight.css"><link rel="stylesheet" href="./map-view-v2.css"><script defer src="./map-view-v2.js"></script><link rel="stylesheet" href="./readable-links-v1.css"><link rel="stylesheet" href="./sky-v1-daylight.css"><script defer src="./sky-v1.js"></script><link rel="stylesheet" href="./atlas-aligned-v1-daylight.css"><link rel="stylesheet" href="./daylight-v1.css"><style id="wf-navigation-motion">
+/* Browser-native transition between static documents. No browser-side router. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),::view-transition-new(root){animation-duration:100ms}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+</style><script type="speculationrules" id="wf-prefetch-rules">{"prefetch":[{"where":{"selector_matches":"a[data-wf-prefetch]"},"eagerness":"moderate"}]}</script><style id="rain-film-style">.wf-sky .rain-film{--film-ink:#142d52;--film-line:#a4bfdf;--film-blue:#174aa4;background:#edf5ff;color:var(--film-ink);border:1px solid var(--film-line);border-radius:22px;padding:clamp(9px,2vw,17px);margin-block:9px 12px;min-width:0}
+.wf-sky .rain-film-header,.wf-sky .rain-film-nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;margin-bottom:8px}
+.wf-sky .rain-film-kicker{margin:0;color:#365983;font-size:.69rem;font-weight:850;letter-spacing:.13em}
+.wf-sky .rain-film h3{color:var(--film-ink);font-size:clamp(1.05rem,3.8vw,1.45rem);margin:0;line-height:1.35;letter-spacing:-.02em}
+.wf-sky .rain-film .rain-film-now{margin:0;padding:4px 9px;border-radius:999px;background:#fff;color:#1d467e;border:1px solid var(--film-line);font-size:.83rem;font-weight:780;font-variant-numeric:tabular-nums}
+.wf-sky .rain-film-kinds,.wf-sky .rain-film-step{display:flex;gap:5px;align-items:center}
+.wf-sky .rain-film button{min-width:44px;min-height:44px;padding:4px 10px;border:1px solid var(--film-line);border-radius:999px;color:var(--film-ink);background:#fff;font:inherit;font-weight:760;cursor:pointer}
+.wf-sky .rain-film-step button{font-size:1.3rem;line-height:1}
+.wf-sky .rain-film button[aria-pressed=true]{background:var(--film-blue);border-color:var(--film-blue);color:#fff}
+.wf-sky .rain-film button:disabled{background:#e7effa;color:#455f7e;border-style:dashed;cursor:default;opacity:1}
+.wf-sky .rain-film button:hover:not(:disabled):not([aria-pressed=true]){background:#dceaff;color:#143b78}
+.wf-sky .rain-film button:focus-visible{outline:3px solid #0856b5;outline-offset:2px}
+.wf-sky .rain-film-frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,74px),1fr));gap:6px;padding:8px;border-radius:14px;background:#dceaff;color:var(--film-ink);border-block:1px solid var(--film-line)}
+.wf-sky .rain-film-frames:empty{display:none}
+.wf-sky .rain-film .rain-film-frame{border-radius:10px;text-align:left;display:grid;gap:0;align-content:center;padding:4px 8px;min-height:52px;line-height:1.25;font-variant-numeric:tabular-nums}
+.wf-sky .rain-film-frame strong{font-weight:850}
+.wf-sky .rain-film-frame small{font-size:.73rem;color:inherit}
+.wf-sky .rain-film-empty{margin:2px 0;color:#2c4c71;font-size:.85rem}
+.wf-sky .rain-film[hidden],.wf-sky .rain-film-empty[hidden]{display:none!important}
+</style><script defer src="./film-controls-v1.js"></script><style id="wf-radar-key-v1">
+.wf-radar-key{box-sizing:border-box;min-width:0;margin:.55rem 0;padding:.48rem .62rem;background:#f4f9fd;color:#162e40;border:1px solid #95afc2;border-radius:.6rem;text-align:left}
+.wf-radar-key p,.wf-radar-key ol{margin:0}.wf-radar-key .wf-radar-key-title{font-weight:800;font-size:.92rem;line-height:1.5;color:#162e40}
+.wf-radar-key-title span{font-weight:650;font-size:.79rem}
+.wf-radar-key .wf-radar-key-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.28rem;padding:0;list-style:none;margin-top:.28rem}
+.wf-radar-key-list li{min-width:0;text-align:center;color:#162e40;font-weight:700;font-size:.77rem;line-height:1.4;padding:0;white-space:nowrap}
+.wf-radar-swatch{display:block;height:.52rem;border:1px solid #506572;border-radius:.13rem;background:var(--wf-key-color);margin-bottom:.12rem}
+.wf-radar-key details{margin:.25rem 0 0;padding:0;border:0;background:none;color:#162e40}
+.wf-radar-key summary{display:flex;align-items:center;gap:.3rem;min-height:44px;cursor:pointer;color:#164d76;font-weight:750;font-size:.84rem;list-style:none}
+.wf-radar-key summary::-webkit-details-marker{display:none}
+.wf-radar-key summary::after{content:"";width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.12rem) rotate(45deg)}
+.wf-radar-key details[open]>summary::after{transform:translateY(.08rem) rotate(225deg)}
+.wf-radar-key summary:focus-visible{outline:3px solid #9b461e;outline-offset:2px}
+.wf-radar-key .wf-radar-key-help{border-top:1px solid #9bb5c8;padding:.36rem 0 .1rem;color:#264659;font-size:.83rem;line-height:1.55}
+.wf-radar-key-help p+p{margin-top:.22rem}
+@media(max-width:640px){.wf-radar-key .wf-radar-key-list{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:.27rem}}
+@media(prefers-reduced-motion:no-preference){.wf-radar-key details[open]>.wf-radar-key-help{animation:wf-key-open .17s ease-out both}}
+@keyframes wf-key-open{from{opacity:.42;transform:translateY(-.22rem)}to{opacity:1;transform:translateY(0)}}
+@media(forced-colors:active){.wf-radar-swatch{forced-color-adjust:none}}
+</style>
+<link rel="stylesheet" href="./wf-mobile-tools-v1.css">
+<link rel="stylesheet" href="./wf-atlas-readability-v1.css">
+<meta name="wf-web-build" content="2026122101"><script defer src="./wf-web-update-v1.js?v=gate3"></script><link rel="stylesheet" href="./wf-launch-v2.css?v=20261220"><link rel="stylesheet" href="./wf-reading-v1.css">
+</head><body class="wf-atlas wf-breeze inner wf-launch" data-atlas="weather"><a class="skip" href="/WeatherFlow-Japan-Releases/weather/#main">本文へ移動</a><header class="header"><div class="wrap bar">
+<a class="brand" href="./"><img src="icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
+<details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
+<nav class="atlas-menu" aria-label="ページメニュー"><div class="atlas-menu-group"><p>天気を見る</p><a href="/WeatherFlow-Japan-Releases/weather-tools-beta/" aria-current="page">全国の天気</a><a href="/WeatherFlow-Japan-Releases/compare/">地域の比較</a><a href="/WeatherFlow-Japan-Releases/radar/live/">雨雲レーダー</a><a href="/WeatherFlow-Japan-Releases/lab/">観測ラボ</a></div><div class="atlas-menu-group"><p>アプリを使う</p><a href="/WeatherFlow-Japan-Releases/android/">アプリについて</a><a href="/WeatherFlow-Japan-Releases/download/">ダウンロード</a><a href="/WeatherFlow-Japan-Releases/guide/">使い方</a><a href="./pwa/">ホーム画面用Webアプリ</a><a href="/WeatherFlow-Japan-Releases/releases/">更新情報</a></div><div class="atlas-menu-group"><p>運営・開発</p><a href="/WeatherFlow-Japan-Releases/notices/">お知らせ</a><a href="/WeatherFlow-Japan-Releases/developer/">開発者向け</a><a href="/WeatherFlow-Japan-Releases/site-info/">規約・運営情報</a></div></nav></details>
+</div></header><nav class="atlas-tabs" aria-label="主要ページ"><div class="atlas-track"><a href="./" data-wf-prefetch>ホーム</a><a href="/WeatherFlow-Japan-Releases/weather-tools-beta/" aria-current="page">天気</a><a href="/WeatherFlow-Japan-Releases/radar/live/" data-wf-prefetch>雨雲</a><a href="/WeatherFlow-Japan-Releases/android/" data-wf-prefetch>アプリ</a><a href="/WeatherFlow-Japan-Releases/guide/" data-wf-prefetch>使い方</a></div></nav><nav class="atlas-location" aria-label="現在のページ"><a href="./">ホーム</a><span aria-hidden="true">›</span><span aria-current="page">天気と雨雲</span></nav>
+<main id="main">
+<header class="inner-hero weather-hero launch-weather-hero"><div class="wrap"><h1>天気と雨雲</h1><p class="lead">地域を選んで、今日からの天気を確認。</p></div></header>
+<nav class="wrap launch-quick" aria-label="天気の入口"><a href="/WeatherFlow-Japan-Releases/weather/#forecast">地域の天気</a><a href="/WeatherFlow-Japan-Releases/weather/#live-radar">雨雲を見る</a><a href="/WeatherFlow-Japan-Releases/weather/#web-tools">ほかの機能</a></nav>
+<section id="forecast" class="wrap browser-weather" aria-labelledby="wf-forecast-heading">
+<h2 class="wf-forecast-title" id="wf-forecast-heading">地域の天気予報</h2><button type="button" id="wx-gps" class="button outline">現在地の天気</button><p id="wx-gps-status" role="status"></p><p id="wx-gps-obs" class="note" role="status" hidden></p>
+<details class="launch-disclosure"><summary>都道府県・地域を選ぶ</summary><div class="wx-select"><label>都道府県・予報区<select id="office"><option value="200000">長野県</option></select></label><label>地域<select id="area" disabled><option>読込中</option></select></label><button class="button outline" id="wx-refresh" type="button">予報を更新</button></div>
+</details><p class="wx-source" id="wx-status" role="status"></p>
+<noscript><p>表示には JavaScript が必要です。<a href="https://www.jma.go.jp/bosai/forecast/">気象庁の天気予報</a>をご利用ください。</p></noscript>
+<div class="wx-days" id="wx-days"></div><section class="wf-detail-panel" id="wf-three-hours" aria-labelledby="wf-three-hours-heading"><h2 id="wf-three-hours-heading">3時間ごとの天気</h2><div id="wf-three-hours-content"><p>予報地域を選ぶと表示されます。</p></div></section>
+<section id="wx-week" class="wf-week" aria-labelledby="wf-week-heading" hidden>
+<h2 id="wf-week-heading" class="wf-week-heading">週間天気（7日間）</h2>
+<p id="wx-week-region" class="wf-week-region"></p>
+<ul id="wx-week-list" class="wf-week-grid" role="list"></ul>
+<p id="wf-week-note" class="wf-week-note" hidden>市町村単位の予報ではありません。「未発表」は0%ではありません。</p>
+</section>
+<div class="wx-rain" id="wx-rain" hidden><h2>時間帯別の降水確率</h2><ul id="wx-pops"></ul></div>
+<div id="wx-temps" class="wx-rain" hidden><h2>地点別の予想気温</h2><label for="wx-point">気温の発表地点</label> <select id="wx-point"></select><p class="wx-source">選んだ地域の全体ではなく、表示地点の予報です。</p><ul id="wx-temps-list"></ul></div>
+<section class="wx-rain" id="wx-outdoor"><h2>屋外活動の天気</h2><label for="wx-outdoor-mode">見る項目</label> <select id="wx-outdoor-mode"><option value="sport">部活・屋外活動（雨と風）</option><option value="winter">冬のお出かけ（気温と警報）</option></select><p id="wx-outdoor-summary">選択した地域の予報を表示します。</p><p><a href="/WeatherFlow-Japan-Releases/weather/#live-radar">雨雲</a> ・ <a href="/WeatherFlow-Japan-Releases/weather/#weather-observations">現在の観測・警報</a></p></section>
+<details class="wf-detail-panel" id="wf-hazard-maps" data-wf-hazard-maps>
+<summary>雪・雷・突風の地図</summary>
+<p>3時間の降雪量、積雪の深さ、雷の活動度、竜巻などの激しい突風の発生確度を切り替えられます。</p>
+<div class="wf-detail-controls">
+<label>表示する情報<select data-layer><option value="snowf03h">3時間降雪量</option><option value="snowd">積雪の深さ</option><option value="thns">雷の活動度</option><option value="trns">激しい突風の発生確度</option></select></label>
+<label>地図の範囲<select data-region><option value="japan">全国</option><option value="north">北海道</option><option value="tohoku">東北</option><option value="kanto">関東</option><option value="chubu">中部</option><option value="kinki">近畿</option><option value="chugoku">中国・四国</option><option value="kyushu">九州</option><option value="okinawa">沖縄</option></select></label>
+<label>時刻<select data-time disabled></select></label><button type="button" data-reload>地図を更新</button>
+</div>
+<p data-status role="status"></p>
+<div class="wf-detail-map" data-map role="img" hidden></div>
+<div data-legend></div>
+<p>色がない場所も安全とは限りません。表示は気象庁の解析・予報で、警報や避難情報の代わりにはなりません。</p>
+</details>
+<section id="weather-observations" aria-labelledby="wf-observations-heading">
+<div class="wf-obs-header"><h2 id="wf-observations-heading">観測と気象警報</h2><button type="button" class="button outline" id="wf-observations-refresh">観測・警報を更新</button></div>
+<div class="wf-data-grid">
+  <article class="wf-data-card" aria-labelledby="wf-amedas-heading"><h3 id="wf-amedas-heading">アメダス</h3><p id="wf-amedas-status" class="wx-source" role="status">読み込みを待っています。</p><label for="wf-station">代表観測点<select id="wf-station" disabled></select></label><ul id="wf-observations"></ul><p class="wx-source">表示は観測点の値です。地域全体や現在地の値ではありません。</p><p><a href="/WeatherFlow-Japan-Releases/lab/">観測ラボで2地点を比べる</a></p><a href="https://www.jma.go.jp/bosai/amedas/">気象庁のアメダスを開く</a></article>
+  <article class="wf-data-card" aria-labelledby="wf-warning-heading"><h3 id="wf-warning-heading">気象警報・注意報</h3><p id="wf-warning-status" class="wx-source" role="status">読み込みを待っています。</p><ul id="wf-warnings"></ul><p class="wx-source">選択した予報区の集約です。市町村ごとの詳細や指定河川洪水予報は、気象庁でご確認ください。</p><a id="wf-warning-source" href="https://www.jma.go.jp/bosai/warning/">気象庁の警報を開く</a></article>
+</div>
+<noscript><p>観測・警報の表示にはJavaScriptが必要です。</p></noscript>
+</section>
+<p class="wx-notes">出典：<a id="wx-official" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=200000">気象庁の天気予報</a>。時刻は日本時間。通知とウィジェットは <a href="/WeatherFlow-Japan-Releases/download/">Android版</a>の機能です。</p>
+<p class="wt-back"><a href="/WeatherFlow-Japan-Releases/weather/#web-tools">↑ 機能一覧へ</a></p></section><section class="wrap" id="live-radar" aria-labelledby="r-title">
+<div class="r-heading"><h2 id="r-title">雨雲レーダー</h2></div>
+<div class="r-dashboard wf-sky">
+
+<div class="sky-place"><div class="r-controls r-location"><label>地点<select id="r-city"></select></label><label>範囲<select id="r-zoom"><option value="9">周辺</option><option value="7">広域</option><option value="6">さらに広域</option></select></label></div>
+<div class="r-position"><button class="button outline" id="r-locate" type="button">現在地</button><button class="button outline" id="r-unpin" type="button" hidden>ピンを解除</button></div></div>
+<p id="r-geo-status" role="status" class="r-geo-status"></p>
+<p id="r-status" role="status"></p>
+<div class="sky-stage"><div class="r-map-frame"><p id="r-stamp"></p><div class="wf-map-web" data-map-view data-map-reset-on="r-city r-zoom"><div class="wf-map-actions" role="group" aria-label="地図の拡大と縮小" hidden><button type="button" data-map-minus aria-label="地図を縮小">−</button><output data-map-level aria-live="polite">1倍</output><button type="button" data-map-plus aria-label="地図を拡大">＋</button><button type="button" data-map-reset>元の大きさ</button><small>2本指でも拡大できます。</small><button type="button" data-sky-layer aria-pressed="false">地図のみ</button><button type="button" data-sky-expand hidden>大きく見る</button></div><div class="wf-map-viewport" role="group" aria-label="拡大した地図は矢印キーで移動できます"><div id="r-map" role="img" aria-label="雨雲レーダー地図"></div></div></div></div>
+<section class="rain-film" aria-labelledby="rain-film-title" hidden>
+ <div class="rain-film-header"><div><p class="rain-film-kicker">RAIN FILM / JST</p><h3 id="rain-film-title">雨雲フィルム</h3></div><p class="rain-film-now">時刻を選べます</p></div>
+ <div class="rain-film-nav"><div class="rain-film-kinds" role="group" aria-label="コマの種類"><button type="button" data-film-kind="observation" aria-pressed="true">観測</button><button type="button" data-film-kind="forecast" aria-pressed="false">予測</button></div><div class="rain-film-step" role="group" aria-label="コマ送り"><button type="button" data-film-step="-1" aria-label="前のコマ">‹</button><button type="button" data-film-step="1" aria-label="次のコマ">›</button></div></div>
+ <div class="rain-film-frames" role="group" aria-label="表示時刻を選ぶ"></div>
+ <p class="rain-film-empty" hidden>表示できる予測のコマはありません。観測を選ぶか、少し待って更新してください。</p>
+</section>
+<div class="r-controls r-timeline"><label>時刻（日本時間）<select id="r-time" disabled><option>—</option></select></label><button class="button outline" id="r-play" type="button" aria-pressed="false" disabled>再生</button><button class="button outline" id="r-refresh" type="button">更新</button></div>
+<div class="sky-shifts" hidden role="group" aria-label="予測へのショートカット"><button type="button" data-sky-time="0">最新の観測</button><button type="button" data-sky-time="15">＋15分</button><button type="button" data-sky-time="30">＋30分</button></div>
+</div><dialog class="sky-dialog" aria-label="雨雲レーダーの拡大表示"><div class="sky-dialog-top"><strong>雨雲レーダー</strong><button type="button" data-sky-close>閉じる</button></div></dialog><details class="sky-save"><summary>お気に入り地点を保存</summary><div class="r-controls wf-tuner-save"><label>保存先<select id="r-slot"><option>自宅</option><option>学校</option><option>よく行く駅</option></select></label><button class="button outline" id="r-save" type="button">選んだ地点を保存</button></div><p class="sky-fine" id="r-save-status" role="status"></p><p class="sky-fine">このブラウザーに保存します。現在地ピンは保存されません。</p></details>
+<div class="wf-radar-secondary"><a href="/WeatherFlow-Japan-Releases/radar/live/">地図だけを開く</a><a href="./pwa/#app-help">ホーム画面に追加するには</a></div>
+<aside class="wf-radar-key" aria-label="降水の凡例">
+<p class="wf-radar-key-title">降水の強さ <span>（mm/h）</span></p>
+<ol class="wf-radar-key-list" role="list" aria-label="降水の強さの範囲、1時間あたりミリメートル">
+<li><span class="wf-radar-swatch" style="--wf-key-color:#f2f2ff" aria-hidden="true"></span>1未満</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#a0d2ff" aria-hidden="true"></span>1〜5</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#218cff" aria-hidden="true"></span>5〜10</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#0041ff" aria-hidden="true"></span>10〜20</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#faf500" aria-hidden="true"></span>20〜30</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#ff9900" aria-hidden="true"></span>30〜50</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#ff2800" aria-hidden="true"></span>50〜80</li>
+<li><span class="wf-radar-swatch" style="--wf-key-color:#b40068" aria-hidden="true"></span>80以上</li>
+</ol>
+<details><summary>色と数字の見方</summary><div class="wf-radar-key-help">
+<p>今の強さが1時間続いた場合に相当する量です。その時間帯に実際に降った合計ではありません。例えば20は「20〜30」の色です。</p>
+<p>この色は降水の強さで、雨か雪かは区別できません。「雪・雷などの地図」は別の凡例を使います。</p>
+<p>データを取得できない場合や、降水の重ね表示を切った場合も色は出ません。色がないだけでは「降水なし」とは判断できません。</p>
+</div></details>
+</aside>
+<p id="r-rain-state" class="r-rain-state"></p>
+
+<section class="wf-tuner" aria-labelledby="wf-tuner-title"><h3 id="wf-tuner-title" class="wf-tuner-heading">お気に入り地点</h3><div class="wf-tuner-list" id="r-favorites"></div></section>
+<details class="r-options"><summary>再生・雨雲の濃さ・文字の設定</summary><label class="r-opacity" for="r-opacity">雨雲の濃さ <output id="r-opacity-label" for="r-opacity">86%</output><input id="r-opacity" type="range" min="0" max="100" value="86"></label><div class="r-controls r-extra"><label>再生する範囲<select id="r-mode"><option value="all">観測と予測</option><option value="obs">観測だけ</option><option value="future">予測だけ</option></select></label><label>再生速度<select id="r-speed"><option value="1050">標準</option><option value="550">速い</option><option value="1750">ゆっくり</option></select></label></div><div class="r-controls r-extra"><button class="button outline" id="r-large" type="button" aria-pressed="false">文字を大きく</button></div><p id="r-scale-note" class="wx-source"></p><p>都市の保存先はこのブラウザー内です。現在地ピンは保存されません。</p></details>
+</div>
+<p class="wx-notes">出典：気象庁 高解像度降水ナウキャスト ／ 国土地理院 地理院タイル（淡色地図）。視認性のため弱い降水の色を調整し、地図に重ねて表示。予測は最長60分先の目安です。<a href="/WeatherFlow-Japan-Releases/sources/">出典とライセンス</a></p>
+<noscript><p>雨雲レーダーには JavaScript が必要です。</p></noscript><p class="wt-back"><a href="/WeatherFlow-Japan-Releases/weather/#web-tools">↑ 機能一覧へ</a></p></section><section class="wrap wx-rain" id="commute"><h2>通学・帰宅の雨チェック</h2>
+<p>出発と到着の時刻に、選んだ都市の中心付近に降水エコーがあるか確認できます。位置情報は取得しません。</p>
+<div class="r-controls"><label>出発地<select id="r-trip-from"></select></label><button type="button" id="r-trip-gps" class="button outline">現在地を出発地にする</button><label>到着地<select id="r-trip-to"></select></label><label>出発時刻<select id="r-trip-time"></select></label><label>所要時間<select id="r-trip-duration"><option value="10">10分</option><option value="20">20分</option><option value="30">30分</option><option value="45">45分</option></select></label><button type="button" class="button outline" id="r-trip-check" disabled>降水をチェック</button></div>
+<p id="r-trip-gps-status" role="status"></p><p class="wx-source" id="r-trip-status" role="status">雨雲を取得すると出発時刻を選べます。データは最大60分先までです。</p><ul id="r-trip-list"></ul>
+<p class="wt-back"><a href="/WeatherFlow-Japan-Releases/weather/#web-tools">↑ 機能一覧へ</a></p></section><section class="wrap wf-compare" id="weather-compare" aria-labelledby="wf-compare-title">
+  <p class="label">CITY COMPARE</p>
+  <h2 id="wf-compare-title">よく見る街を比べる</h2>
+  <p>今日と明日の予報を2〜3か所で並べます。選んだ街はこのブラウザーだけに保存します。位置情報は使いません。</p>
+  <form class="wf-compare-controls">
+    <label>街 1<select id="wf-compare-city-1" required></select></label>
+    <label>街 2<select id="wf-compare-city-2" required></select></label>
+    <label>街 3（任意）<select id="wf-compare-city-3"></select></label>
+    <button type="submit" class="button outline">予報を比べる</button>
+  </form>
+  <p class="wf-compare-status" role="status">街を選んで「予報を比べる」を押してください。</p>
+  <button type="button" id="wf-compare-gps" class="button outline">現在地と街を比べる</button><p id="wf-compare-gps-status" role="status"></p><div class="wf-compare-results" aria-label="街別の予報"></div>
+  <p class="wf-compare-note">街名は気象庁の予報地域に対応します。表示の降水確率は、当日に発表済みの時間帯のうち最も高い値です。未発表は 0% ではありません。出典：<a href="https://www.jma.go.jp/bosai/forecast/">気象庁</a>。</p>
+  <noscript><p>街の比較には JavaScript が必要です。</p></noscript>
+<p class="wt-back"><a href="/WeatherFlow-Japan-Releases/weather/#web-tools">↑ 機能一覧へ</a></p></section>
+<nav id="web-tools" class="wrap wt-nav wt-page" aria-label="天気の機能一覧"><h2 class="wt-title">使いたい機能を選ぶ</h2><div class="wt-grid"><a href="/WeatherFlow-Japan-Releases/weather/#forecast">今日・週間天気<span aria-hidden="true">›</span></a><a href="/WeatherFlow-Japan-Releases/weather/#live-radar">雨雲レーダー<span aria-hidden="true">›</span></a><a href="/WeatherFlow-Japan-Releases/weather/#commute">通学・帰宅<span aria-hidden="true">›</span></a><a href="/WeatherFlow-Japan-Releases/weather/#weather-compare">街の比較<span aria-hidden="true">›</span></a><a href="/WeatherFlow-Japan-Releases/weather/#weather-observations">アメダス・警報<span aria-hidden="true">›</span></a><a href="/WeatherFlow-Japan-Releases/weather/#wf-hazard-maps">雪・雷・突風<span aria-hidden="true">›</span></a><a href="/WeatherFlow-Japan-Releases/weather/#wx-outdoor">部活・冬の天気<span aria-hidden="true">›</span></a></div><p class="wt-note">表示できないときは、<a href="https://www.jma.go.jp/bosai/forecast/">気象庁の予報</a>・<a href="https://www.jma.go.jp/bosai/nowc/">雨雲の動き</a>も利用できます。</p><p class="wt-note">現在地は任意。地域を選ぶだけでも使えます。<a href="/WeatherFlow-Japan-Releases/guide/#personalize">Androidの通知・ウィジェット設定</a>はアプリで利用できます。</p></nav></main><footer><p class="wrap wf-release-status">Web版・Android版の情報</p><div class="wrap foot"><div><a class="brand" href="./"><img src="icon.svg" alt="" width="36" height="36"><span>WeatherFlow <strong>Japan</strong></span></a><p>気象データ：<a href="/WeatherFlow-Japan-Releases/sources/">気象庁</a> ／ アプリ地図：<a href="/WeatherFlow-Japan-Releases/sources/">地理院地図</a><br>本アプリは気象庁・国土地理院の公式アプリではありません。</p></div><nav aria-label="補足情報"><a href="/WeatherFlow-Japan-Releases/developer/">開発者向け</a><a href="/WeatherFlow-Japan-Releases/guide/">使い方</a><a href="/WeatherFlow-Japan-Releases/releases/">リリース情報</a><a href="/WeatherFlow-Japan-Releases/about/">開発の思い</a><a href="/WeatherFlow-Japan-Releases/notices/">運営からのお知らせ</a><a href="/WeatherFlow-Japan-Releases/history/">変更履歴</a><a href="/WeatherFlow-Japan-Releases/terms/">利用規約</a><a href="/WeatherFlow-Japan-Releases/privacy/">プライバシーポリシー</a><a href="/WeatherFlow-Japan-Releases/sources/">著作権・ライセンス</a></nav></div></footer>
+</body></html>

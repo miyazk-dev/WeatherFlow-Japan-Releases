@@ -3,7 +3,7 @@
   "name": "WeatherFlow Japan",
   "short_name": "WeatherFlow",
   "lang": "ja",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#eaf2f7",
