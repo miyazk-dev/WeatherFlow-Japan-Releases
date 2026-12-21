@@ -2,7 +2,6 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script src="/WeatherFlow-Japan-Releases/wf-preferences-v1.js?v=notice1"></script>
 <base href="/WeatherFlow-Japan-Releases/">
 
 <link rel="canonical" href="https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/download/">
@@ -15,19 +14,22 @@
 <link rel="stylesheet" href="./home-clear-v1.css?v=3">
 <script defer src="./home-menu-v1.js?v=2"></script>
 <style>
-.apk-prefetch-note,.apk-check-status{margin:.25rem 0;color:#435a6b;font-size:.84rem}
-.apk-final .action{min-width:0;max-width:100%;font:inherit;font-size:.87rem;font-weight:750;cursor:pointer;justify-content:flex-start}
-.apk-final button:disabled{background:#e7eff5;color:#435a6b;border-color:#8ba6bd;cursor:not-allowed}
-.apk-confirm [hidden]{display:none!important}
+.apk-download-help,.apk-check-status{margin:.4rem 0;color:#e1f3ff;font-size:.86rem}
+.apk-actions{align-items:center;margin:.75rem 0 .4rem}
+.apk-actions button{display:flex;align-items:center;min-height:48px;padding:.55rem .95rem;border:1px solid #93c6e5;border-radius:.75rem;font:inherit;font-weight:750;text-align:center;cursor:pointer;justify-content:center}
+.apk-actions button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.apk-actions button:disabled{background:#e7eff5;color:#435a6b;border-color:#8ba6bd;cursor:default}
+.apk-actions [hidden]{display:none!important}
+.apk-next{margin-top:1rem}
 </style>
 
 <link rel="stylesheet" href="./wf-mobile-tools-v1.css">
-<meta name="wf-web-build" content="2026122101"><script defer src="./wf-web-update-v1.js?v=gate3"></script><link rel="stylesheet" href="./wf-launch-v2.css?v=20261220"><link rel="stylesheet" href="./wf-page-split-v1.css"><link rel="stylesheet" href="./wf-reading-v1.css">
+<meta name="wf-web-build" content="2026122101"><script defer src="./wf-web-update-v1.js?v=gate3"></script><link rel="stylesheet" href="./wf-page-split-v1.css"><link rel="stylesheet" href="./wf-reading-v1.css">
 <link rel="stylesheet" href="/WeatherFlow-Japan-Releases/wf-polish-v1.css">
 <link rel="stylesheet" href="/WeatherFlow-Japan-Releases/wf-entry-v1.css">
-<script defer src="/WeatherFlow-Japan-Releases/apk-check-v7.js"></script>
+<script defer src="/WeatherFlow-Japan-Releases/apk-check-v8.js"></script>
 </head>
-<body id="top" class="wf-mobile-has-tabs wf-launch">
+<body id="top" class="wf-mobile-has-tabs">
 <a class="skip" href="/WeatherFlow-Japan-Releases/download/#main">本文へ移動</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -39,14 +41,21 @@
   </div>
 </header>
 <main id="main" class="wrap wf-entry">
-<section class="wf-entry-hero"><p class="wf-entry-kicker">Android 8.0以上</p><h1>Android 1.2.8 正式版</h1><p class="wf-entry-lead">通信がなくても手入力で天気メモを残せます。Plusは表示見本のみで、購入や課金はありません。1.2.7からの更新は任意です。旧版から更新する場合は、旧版を消さずにAndroidの確認画面で上書きしてください。</p><div class="wf-entry-actions"><a class="wf-entry-primary" href="/WeatherFlow-Japan-Releases/pwa/">インストール不要のWeb版</a></div></section>
-<section class="wf-entry-alert" aria-labelledby="download-safety"><div><h2 id="download-safety">インストールの前に</h2><p>Play プロテクトを有効のまま使ってください。警告が出たらインストールを中止し、Web版を使ってください。</p></div></section>
-<details><summary>Android版のファイルへ進む</summary>
-<p id="apk-device">端末の種類をブラウザ内で確認します。</p>
-<label><input id="apk-acknowledged" type="checkbox">警告が出たら中止することを確認しました</label>
-<p><button type="button" id="apk-check" disabled>端末とファイルを確認する</button>
-<a id="apk-save" download="WeatherFlow-Japan-1.2.8.apk" hidden>照合済みファイルを保存</a></p>
-<p id="apk-check-status" role="status" aria-live="polite">ファイルの照合にはJavaScriptが必要です。</p></details>
+<section class="wf-entry-hero" aria-labelledby="download-title">
+<p class="wf-entry-kicker">Android 8.0以上 · 約2.1 MB</p>
+<h1 id="download-title">Android 1.2.8 正式版</h1>
+<div class="wf-entry-actions apk-actions">
+  <button class="wf-entry-primary" type="button" id="apk-check" disabled>Android版をダウンロード</button>
+  <a class="wf-entry-secondary" id="apk-save" download="WeatherFlow-Japan-1.2.8.apk" hidden>ダウンロードが始まらない場合はこちら</a>
+</div>
+<p id="apk-check-status" class="apk-check-status" role="status" aria-live="polite">ファイルの確認にはJavaScriptが必要です。</p>
+<p class="apk-download-help">Play プロテクトの警告が出たら、インストールせずWeb版を使ってください。</p>
+</section>
+<section class="wf-entry-alert apk-next" aria-labelledby="download-safety"><div>
+<h2 id="download-safety">ダウンロードのあと</h2>
+<p>ファイルを開いてAndroidの確認画面でインストールします。更新の場合、旧版は消さずに「更新」を選んでください。</p>
+<p><a href="/WeatherFlow-Japan-Releases/pwa/">インストール不要のWeb版を開く</a></p>
+</div></section>
 </main>
 <footer id="site-info"><div class="wrap foot">
   <p class="foot-name">WeatherFlow Japan</p>
