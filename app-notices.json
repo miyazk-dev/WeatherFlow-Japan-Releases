@@ -2,6 +2,14 @@
   "schema": 1,
   "notices": [
     {
+      "id": "release-125",
+      "date": "2026-12-21",
+      "category": "配布",
+      "title": "Android 1.2.5を公開しました",
+      "body": "1.2.2からの更新は任意です。雨が降りやすい時間帯の表示や天気メモを追加・改善し、地域切り替えとウィジェットの表示を修正しました。",
+      "important": false
+    },
+    {
       "id": "subscription-planned-20261221",
       "date": "2026-12-21",
       "category": "運営",
