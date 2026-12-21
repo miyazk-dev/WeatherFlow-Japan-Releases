@@ -8,8 +8,8 @@
   const preference = 'wfWebForecast';
   const dateJapan = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' });
   let config,data,officeLoaded,requestId = 0, gpsArea=null, cancelGps=()=>{};
-  function readChoice() {try {return JSON.parse(localStorage.getItem(preference)) || {};} catch {return {};}}
-  function save() {try {localStorage.setItem(preference, JSON.stringify({ office: office.value, area: area.value }));} catch {}}
+  function readChoice() {try {return JSON.parse(window.WFStorage.getItem(preference)) || {};} catch {return {};}}
+  function save() {try {window.WFStorage.setItem(preference, JSON.stringify({ office: office.value, area: area.value }));} catch {}}
   async function json(url) {
     if(window.WFLocation?.fetchJson)return WFLocation.fetchJson(url);
     const controller = new AbortController();
@@ -162,7 +162,7 @@
   const savedReports = 'wfWebLastForecast';
   function storedReport(code) {
     try {var _snapshot$next$;
-      const snapshot = JSON.parse(localStorage.getItem(savedReports));
+      const snapshot = JSON.parse(window.WFStorage.getItem(savedReports));
       return (snapshot === null || snapshot === void 0 ? void 0 : snapshot.code) === code && Date.now() - snapshot.at < 24 * 3600000 && Array.isArray(snapshot.next) && (_snapshot$next$ = snapshot.next[0]) !== null && _snapshot$next$ !== void 0 && _snapshot$next$.timeSeries ? snapshot.next : null;
     } catch {return null;}
   }
@@ -185,7 +185,7 @@
       if (id !== requestId) return;
       activate(next, code, old, false);
       backed.set(code, next);
-      try {localStorage.setItem(savedReports, JSON.stringify({ code, next, at: Date.now() }));} catch {}
+      try {window.WFStorage.setItem(savedReports, JSON.stringify({ code, next, at: Date.now() }));} catch {}
     } catch {
       if (id !== requestId) return;
       const prev = backed.get(code) || storedReport(code);
@@ -200,8 +200,8 @@
   point.addEventListener('change', render);
   const outdoor = $('wx-outdoor-mode');
   if (outdoor) {
-    try {outdoor.value = localStorage.getItem('wfOutdoorMode') === 'winter' ? 'winter' : 'sport';} catch {}
-    outdoor.addEventListener('change', () => {try {localStorage.setItem('wfOutdoorMode', outdoor.value);} catch {}render();});
+    try {outdoor.value = window.WFStorage.getItem('wfOutdoorMode') === 'winter' ? 'winter' : 'sport';} catch {}
+    outdoor.addEventListener('change', () => {try {window.WFStorage.setItem('wfOutdoorMode', outdoor.value);} catch {}render();});
   }
   refresh.addEventListener('click', ()=>{if(!area.disabled)window.WFWeatherDetail?.threeHour(area.value,area.selectedOptions[0]?.textContent||'選択地域',true);void load();});
   async function start() {

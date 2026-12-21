@@ -7,9 +7,9 @@
  const entries=Array.from(grid.children);
  const keys=new Set(entries.map(el=>el.dataset.key));
  function get(key){
-  try{const items=JSON.parse(localStorage.getItem(key));return Array.isArray(items)?[...new Set(items.filter(x=>keys.has(x)))]:[];}catch{return [];}
+  try{const items=JSON.parse(window.WFStorage.getItem(key));return Array.isArray(items)?[...new Set(items.filter(x=>keys.has(x)))]:[];}catch{return [];}
  }
- function set(key,items){try{localStorage.setItem(key,JSON.stringify(items));}catch{/* Safari private/offline: keep in memory for this visit. */}}
+ function set(key,items){try{window.WFStorage.setItem(key,JSON.stringify(items));}catch{/* Safari private/offline: keep in memory for this visit. */}}
  const SF='wf.index.saved',RC='wf.index.recent';
  let saved=get(SF),recent=get(RC);
  const norm=s=>s.normalize('NFKC').toLocaleLowerCase('ja');

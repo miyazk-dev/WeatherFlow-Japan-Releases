@@ -2,8 +2,8 @@ import {prefectures,officeCodes} from './regions-v3.js';
 import {readForecast} from './forecast-v3.js?v=allwx1';
 import {setupRadar} from './radar-film-v1.js?v=slow1';
 const get=id=>document.getElementById(id), prefix='wf-pwa:v1:';
-const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(prefix+key))??fallback;}catch{return fallback;}};
-const remember=(key,value)=>{try{localStorage.setItem(prefix+key,JSON.stringify(value));}catch{}};
+const read=(key,fallback)=>{try{return JSON.parse(window.WFStorage.getItem(prefix+key))??fallback;}catch{return fallback;}};
+const remember=(key,value)=>{try{window.WFStorage.setItem(prefix+key,JSON.stringify(value));}catch{}};
 const region=get('region'),office=get('office'),area=get('area'),compareRegion=get('compare-region'),plus=get('plus'),theme=get('theme');
 const pref=()=>prefectures.find(p=>p.code===region.value)??prefectures[19];
 let config={}, mainSerial=0,compareSerial=0,mostRecent=null;
@@ -237,7 +237,7 @@ localRadar.addEventListener('click',()=>{
  location.hash='radar';
 });
 get('reset').addEventListener('click',()=>{
- try{Object.keys(localStorage).filter(k=>k.startsWith(prefix)).forEach(k=>localStorage.removeItem(k));}
+ try{window.WFStorage.keys().filter(k=>k.startsWith(prefix)).forEach(k=>window.WFStorage.removeItem(k));}
  catch{get('settings-status').textContent='保存設定へのアクセスがブラウザーで制限されています。';return;}
  manualSelection();clearRadar();++mainSerial;++compareSerial;mostRecent=null;detailCenter=null;radarFavorite=null;
  fillRegions({pref:'200000'});compareRegion.value='150000';plus.checked=false;get('plus-panel').hidden=true;query.value='';renderMunicipalities(true);

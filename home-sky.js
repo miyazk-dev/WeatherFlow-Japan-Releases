@@ -8,7 +8,7 @@
   var updated = document.getElementById('sky-time');
   var areaCodes = {'200000':'200010','130000':'130010','270000':'270000','016000':'016010','400000':'400010'};
   var active;
-  try { var saved = localStorage.getItem('wfHomeCity'); if (areaCodes[saved]) city.value = saved; } catch (e) {}
+  try { var saved = window.WFStorage.getItem('wfHomeCity'); if (areaCodes[saved]) city.value = saved; } catch (e) {}
   function list(value) { return Array.isArray(value) ? value : []; }
   function matching(series, code, field) {
     var all = list(series);
@@ -24,7 +24,7 @@
     var id = city.value;
     if (!areaCodes[id]) return;
     if (active) { var previous=active; active = null; previous.abort(); }
-    try { localStorage.setItem('wfHomeCity', id); } catch (e) {}
+    try { window.WFStorage.setItem('wfHomeCity', id); } catch (e) {}
     var req = new XMLHttpRequest(); active = req;
     function unavailable() {
       if (req !== active) return;

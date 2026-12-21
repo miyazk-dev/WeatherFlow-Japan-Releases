@@ -18,7 +18,7 @@
   const elem = (tag, value) => {const e = document.createElement(tag);if (value != null) e.textContent = value;return e;};
   const allowed = (id) => typeof id === 'string' && Object.hasOwn(places, id);
   let saved;
-  try {saved = JSON.parse(localStorage.getItem(KEY));} catch {}
+  try {saved = JSON.parse(window.WFStorage.getItem(KEY));} catch {}
   selections.forEach((s, i) => {
     if (i === 2) s.append(new Option('比べない', ''));
     for (const _ref of Object.entries(places)) {var _ref2 = _slicedToArray(_ref, 2);const key = _ref2[0];var _ref2$ = _slicedToArray(_ref2[1], 1);const label = _ref2$[0];s.append(new Option(label, key));}
@@ -78,7 +78,7 @@
     e.preventDefault();
     const list = selections.map((s) => s.value).filter(allowed);
     if (list.length < 2 || new Set(list).size !== list.length) {status.textContent = '異なる街を2つ以上選んでください。';return;}
-    try {localStorage.setItem(KEY, JSON.stringify(selections.map((s,i) => s.value==="__gps"?(saved?.[i]||defaults[i]):s.value)));} catch {}
+    try {window.WFStorage.setItem(KEY, JSON.stringify(selections.map((s,i) => s.value==="__gps"?(saved?.[i]||defaults[i]):s.value)));} catch {}
     const run = ++revision;
     btn.disabled = true;result.setAttribute('aria-busy', 'true');status.textContent = '選んだ街の予報を確認しています。';
     const days = [day.format(new Date()), day.format(new Date(Date.now() + 86400000))];

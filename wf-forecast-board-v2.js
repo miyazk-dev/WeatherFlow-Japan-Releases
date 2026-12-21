@@ -16,8 +16,8 @@ const dateKey=date=>new Date(date.getTime()+9*3600e3).toISOString().slice(0,10);
 const dayLabel=key=>titleDay(key+'T00:00:00+09:00');
 const btn=(name,handler)=>{const n=mk('button',name);n.type='button';n.addEventListener('click',handler);return n;};
 function mk(tag,str,cls){const n=document.createElement(tag);if(str!=null)n.textContent=str;if(cls)n.className=cls;return n;}
-function get(key,fallback){try{return JSON.parse(localStorage.getItem(prefix+key))??fallback;}catch{return fallback;}}
-function put(key,val){try{localStorage.setItem(prefix+key,JSON.stringify(val));return true;}catch{return false;}}
+function get(key,fallback){try{return JSON.parse(window.WFStorage.getItem(prefix+key))??fallback;}catch{return fallback;}}
+function put(key,val){try{window.WFStorage.setItem(prefix+key,JSON.stringify(val));return true;}catch{return false;}}
 function values(el,options,value){el.replaceChildren(...options.map(([code,name])=>new Option(name,code)));if(options.some(opt=>opt[0]===value))el.value=value;el.disabled=!options.length;}
 function populatePref(el,val){values(el,REGION_ROWS.map(row=>row.slice(0,2)),val);}
 function populateOffice(el,pref,office){values(el,all.get(pref)?.[2]||[],office);}
@@ -227,7 +227,7 @@ $('loc-copy').addEventListener('click',()=>{
  $('url').value=url.href;$('url-box').hidden=false;$('url').focus();$('url').select();note('共有URLを選択しました。コピーして使えます。');
 });
 $('clear').addEventListener('click',()=>{
- try{for(const k of Object.keys(localStorage))if(k.startsWith(prefix))localStorage.removeItem(k);note('このボードのお気に入りと予報の保存を消去しました。');}
+ try{for(const k of window.WFStorage.keys())if(k.startsWith(prefix))window.WFStorage.removeItem(k);note('このボードのお気に入りと予報の保存を消去しました。');}
  catch{note('ブラウザーに保存されているデータを消去できませんでした。');}
  favs=[];paintFav();
 });

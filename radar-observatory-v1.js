@@ -232,7 +232,7 @@
   city.value = '長野';
   const saveKey = 'weatherflowRadarCities',largeKey = 'weatherflowRadarLarge';
   function saved() {
-    try {const obj = JSON.parse(localStorage.getItem(saveKey));return obj && typeof obj === 'object' ? obj : {};} catch {return {};}
+    try {const obj = JSON.parse(window.WFStorage.getItem(saveKey));return obj && typeof obj === 'object' ? obj : {};} catch {return {};}
   }
   function syncFavorites(){
     $('favorites').querySelectorAll('button[data-city]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.city===city.value)));
@@ -254,7 +254,7 @@
     if(!Object.hasOwn(cities,city.value)) return;
     try {
       const label = $('slot').value;
-      localStorage.setItem(saveKey, JSON.stringify({ ...saved(), [label]: city.value }));
+      window.WFStorage.setItem(saveKey, JSON.stringify({ ...saved(), [label]: city.value }));
       $('save-status').textContent = label + 'に' + city.value + 'を保存しました。';
       favorites();
     } catch {$('save-status').textContent = 'このブラウザーでは地点を保存できません。';}
@@ -267,9 +267,9 @@
   $('large').onclick = () => {
     const on = $('large').getAttribute('aria-pressed') !== 'true';
     textSize(on);
-    try {localStorage.setItem(largeKey, on ? '1' : '0');} catch {}
+    try {window.WFStorage.setItem(largeKey, on ? '1' : '0');} catch {}
   };
-  try {textSize(localStorage.getItem(largeKey) === '1');} catch {}
+  try {textSize(window.WFStorage.getItem(largeKey) === '1');} catch {}
   favorites();
   city.onchange = () => {
     ++locateAttempt;loc.disabled=false;
