@@ -1,9 +1,9 @@
 {
   "packageName": "jp.weatherflow.japan",
-  "versionName": "1.2.7",
-  "versionCode": 32,
+  "versionName": "1.2.8",
+  "versionCode": 33,
   "sizeBytes": 2105670,
-  "sha256": "d318e0413c914cea365bfac5a77a1ef05b7dc35cffc827557d32088d4a318cc9",
+  "sha256": "054a04c82dfd0059af2b89167b86ea64e05b10c1442ce157290f3ef8243d6910",
   "minSupportedVersionCode": 32,
   "minSdkVersion": 26
 }
