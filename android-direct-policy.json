@@ -1,6 +1,9 @@
 {
-  "status": "paused",
-  "reason": "play_protect_review",
-  "webBeta": "https://miyazk-dev.github.io/WeatherFlow-Japan-Releases/pwa/",
-  "minSupportedVersionCode": 27
+  "packageName": "jp.weatherflow.japan",
+  "versionName": "1.2.7",
+  "versionCode": 32,
+  "sizeBytes": 2105670,
+  "sha256": "d318e0413c914cea365bfac5a77a1ef05b7dc35cffc827557d32088d4a318cc9",
+  "minSupportedVersionCode": 32,
+  "minSdkVersion": 26
 }

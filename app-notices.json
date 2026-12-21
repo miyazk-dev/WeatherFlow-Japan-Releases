@@ -2,6 +2,14 @@
   "schema": 1,
   "notices": [
     {
+      "id": "release-127",
+      "date": "2026-12-21",
+      "category": "配布",
+      "title": "Android 1.2.7を正式公開しました",
+      "body": "旧版をご利用の場合は1.2.7に更新してください。インストールはAndroidの画面で確認します。警告が出たら中止して、Web版を使ってください。",
+      "important": false
+    },
+    {
       "id": "native-start-20261221",
       "date": "2026-12-21",
       "title": "最初にお読みください",
@@ -17,7 +25,7 @@
       "title": "最初にお読みください：Android版の配信を一時停止",
       "body": "Android端末で、Google Play プロテクトがWeatherFlow Japanの更新をブロックすることを確認しました。判定の理由を確認するまでAndroid版の配信を停止しています。警告が出た場合は「OK」で閉じ、再試行や保護設定の変更はしないでください。天気や雨雲はAPK不要のWeb版で確認できます。",
       "important": true,
-      "status": "ongoing"
+      "status": "retired"
     },
     {
       "id": "release-125",
