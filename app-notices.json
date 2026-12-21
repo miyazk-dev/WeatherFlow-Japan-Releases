@@ -2,14 +2,13 @@
   "schema": 1,
   "notices": [
     {
-      "id": "release-131-patch-important",
+      "id": "android-131-distribution-hold",
       "date": "2026-12-21",
       "category": "重要",
-      "title": "Android 1.3.1 更新パッチを公開しました",
-      "body": "今後の更新で、ダウンロード後にアプリからAndroidのインストール確認画面へ進めるようにしました。今回は公式サイトから更新できます。すでに対応版をご利用の方は、1.3.1への更新は任意です。Androidの保護機能から警告が出たら中止してください。",
+      "title": "Android 1.3.1の配信を停止しました",
+      "body": "1.3.1で有害なアプリの警告が出たとの報告があり、配信を停止しています。警告が出たらインストールを中止し、端末の保護機能は有効のままにしてください。既存の版を使うか、公式サイトのWeb版をご利用ください。1.3.1への必須更新は設定していません。",
       "important": true,
-      "status": "active",
-      "expiresOn": "2026-12-28"
+      "status": "ongoing"
     },
     {
       "id": "release-128",
