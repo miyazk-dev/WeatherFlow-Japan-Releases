@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="./wf-mobile-tools-v1.css">
 <meta name="wf-web-build" content="2026122101"><script defer src="./wf-web-update-v1.js?v=gate3"></script><link rel="stylesheet" href="./wf-launch-v2.css?v=20261220"><link rel="stylesheet" href="./wf-page-split-v1.css"><link rel="stylesheet" href="./wf-reading-v1.css?v=single-tab1">
 <link rel="stylesheet" href="/WeatherFlow-Japan-Releases/wf-polish-v1.css">
+<link rel="stylesheet" href="/WeatherFlow-Japan-Releases/wf-entry-v1.css">
 </head>
 <body id="top" class="wf-launch wf-has-page-tabs">
 <a class="skip" href="/WeatherFlow-Japan-Releases/#main">本文へ移動</a>
@@ -27,26 +28,46 @@
     <a class="brand" href="./" aria-label="WeatherFlow Japan ホーム" aria-current="page"><img src="./icon.svg" width="38" height="38" alt=""><span>WeatherFlow <strong>Japan</strong></span></a>
     <details class="menu" id="site-menu">
       <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>メニュー</span></summary>
-      <nav aria-label="ページメニュー" class="menu-panel"><div class="menu-group"><p>天気を見る</p><a href="/WeatherFlow-Japan-Releases/weather-tools-beta/">全国の天気</a><a href="/WeatherFlow-Japan-Releases/compare/">地域の比較</a><a href="/WeatherFlow-Japan-Releases/radar/live/">雨雲レーダー</a><a href="/WeatherFlow-Japan-Releases/lab/">観測ラボ</a></div><div class="menu-group"><p>アプリを使う</p><a href="/WeatherFlow-Japan-Releases/android/">アプリについて</a><a href="/WeatherFlow-Japan-Releases/download/">ダウンロード</a><a href="/WeatherFlow-Japan-Releases/guide/">使い方</a><a href="./pwa/">ホーム画面用Webアプリ</a><a href="/WeatherFlow-Japan-Releases/releases/">更新情報</a></div><div class="menu-group"><p>運営・開発</p><a href="/WeatherFlow-Japan-Releases/notices/">お知らせ</a><a href="/WeatherFlow-Japan-Releases/developer/">開発者向け</a><a href="/WeatherFlow-Japan-Releases/site-info/">規約・運営情報</a></div></nav>
+      <nav aria-label="ページメニュー" class="menu-panel wf-menu-simple"><div class="menu-group"><p>天気</p><a href="/WeatherFlow-Japan-Releases/" aria-current="page">ホーム</a><a href="/WeatherFlow-Japan-Releases/weather-tools-beta/">天気予報</a><a href="/WeatherFlow-Japan-Releases/radar/live/">雨雲レーダー</a></div><div class="menu-group"><p>アプリ・案内</p><a href="/WeatherFlow-Japan-Releases/android/">アプリについて</a><a href="/WeatherFlow-Japan-Releases/guide/">使い方</a><a href="/WeatherFlow-Japan-Releases/notices/">お知らせ</a></div></nav>
     </details>
   </div>
 </header>
-<main id="main" class="wrap wf-home-layout">
-<header class="wf-home-head" id="web-beta"><h1>今日の天気と雨雲</h1><p>ブラウザでそのまま。インストールは不要です。</p></header>
-<section class="wf-home-panel" aria-labelledby="home-weather-title"><h2 id="home-weather-title">天気を見る</h2><nav class="wf-home-actions" aria-label="天気の機能">
-<a href="/WeatherFlow-Japan-Releases/weather-tools-beta/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><span><strong>天気予報</strong><small>3時間・週間</small></span></a>
-<a href="/WeatherFlow-Japan-Releases/radar/live/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 15a4 4 0 0 1 0-8 6 6 0 0 1 11.4-1A4.5 4.5 0 1 1 18 15H5Zm3 3-1 2m6-2-1 2m6-2-1 2"/></svg><span><strong>雨雲レーダー</strong><small>雨雲の動き</small></span></a>
-</nav></section>
-<div class="wf-home-pair">
-<section id="download" class="wf-home-panel" aria-labelledby="home-app-title"><h2 id="home-app-title">アプリを使う</h2><nav class="wf-home-list" aria-label="アプリを選ぶ">
-<a href="/WeatherFlow-Japan-Releases/download/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><strong>Androidアプリ</strong><small>ダウンロード・対応端末</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg></a>
-<a href="./pwa/?install=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></svg><span><strong>ホーム画面に追加</strong><small>iPhone・Androidのブラウザから</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg></a>
-</nav></section>
-<section id="features" class="wf-home-panel" aria-labelledby="home-help-title"><h2 id="home-help-title">お知らせ・使い方</h2><nav class="wf-home-list" aria-label="案内ページ">
-<a href="/WeatherFlow-Japan-Releases/notices/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8m-8 4h8m-8 4h4"/></svg><span><strong>お知らせ</strong><small>必須更新と運営からの案内</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg></a>
-<a href="/WeatherFlow-Japan-Releases/guide/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><strong>使い方</strong><small>追加・更新の手順</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg></a>
-</nav></section></div>
-<span id="android-preview" hidden></span><span id="changelog" hidden></span>
+<main id="main" class="wrap wf-entry">
+  <section id="web-beta" class="wf-entry-hero" aria-labelledby="wf-entry-title">
+    <p class="wf-entry-kicker">インストール不要の天気サイト</p>
+    <h1 id="wf-entry-title">出かける前に、<br>天気と雨雲を。</h1>
+    <p class="wf-entry-lead">今からの傘の目安も、週末の予定も。気象庁のデータをブラウザで確認できます。</p>
+    <div class="wf-entry-actions">
+      <a class="wf-entry-primary" href="/WeatherFlow-Japan-Releases/weather-tools-beta/">天気予報を見る <span aria-hidden="true">→</span></a>
+      <a class="wf-entry-secondary" href="/WeatherFlow-Japan-Releases/radar/live/">雨雲レーダーを見る <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="wf-entry-note">無料・登録不要。現在地を許可しなくても、地域を選んで使えます。</p>
+  </section>
+  <section class="wf-entry-alert" id="download" aria-labelledby="wf-entry-android">
+    <div>
+      <p class="wf-entry-kicker">Androidアプリのお知らせ</p>
+      <h2 id="wf-entry-android">APKの配信を一時停止しています</h2>
+      <p>Play プロテクトでブロックされたため、修正版を確認中です。配信停止前のAndroid版はサポート対象外です。いまは<a href="/WeatherFlow-Japan-Releases/pwa/">APK不要のWeb版</a>をご利用ください。</p>
+    </div>
+    <a href="/WeatherFlow-Japan-Releases/notices/">詳しいお知らせ</a>
+  </section>
+  <section id="features" class="wf-entry-section" aria-labelledby="wf-entry-how">
+    <h2 id="wf-entry-how">何を見たい？</h2>
+    <div class="wf-entry-grid">
+      <a href="/WeatherFlow-Japan-Releases/weather-tools-beta/"><span class="wf-entry-badge">今日・一週間</span><strong>いつ雨が降りそう？</strong><span>3時間ごとの天気と週間予報で、出かける時間を決める。</span></a>
+      <a href="/WeatherFlow-Japan-Releases/radar/live/"><span class="wf-entry-badge">雨雲の地図</span><strong>今、雨雲はどこ？</strong><span>雨雲の動きを地図で見て、近づいているか確認する。</span></a>
+      <a href="/WeatherFlow-Japan-Releases/compare/"><span class="wf-entry-badge">2つの地域</span><strong>行き先はどんな天気？</strong><span>自宅と目的地の予報を並べて見比べる。</span></a>
+    </div>
+  </section>
+  <section class="wf-entry-section wf-entry-help" aria-labelledby="wf-entry-help">
+    <h2 id="wf-entry-help">よく使う人へ</h2>
+    <ul>
+      <li><a href="/WeatherFlow-Japan-Releases/pwa/?install=1">ホーム画面に追加</a><span>スマホから1タップで開く</span></li>
+      <li><a href="/WeatherFlow-Japan-Releases/guide/">使い方を見る</a><span>地域選び・現在地・レーダーの操作</span></li>
+      <li><a href="/WeatherFlow-Japan-Releases/lab/">観測値を比べる</a><span>観測所ごとの気温や雨量を見る</span></li>
+    </ul>
+  </section>
+  <span id="android-preview" hidden></span><span id="changelog" hidden></span>
 </main>
 <footer id="site-info"><div class="wrap foot">
   <p class="foot-name">WeatherFlow Japan</p>
