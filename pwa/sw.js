@@ -1,6 +1,6 @@
 const scope=new URL(self.registration.scope);
 const prefix='wf-weather-only:'+scope.pathname+':';
-const cacheName=prefix+'film-20261221-browser1';
+const cacheName=prefix+'film-20261221-app-design1';
 // Install only what is needed to launch into a usable PWA. Updates wait if
 // the new shell cannot be downloaded; the active version is never removed.
 const shell=[
