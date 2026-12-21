@@ -1,16 +1,17 @@
 const scope=new URL(self.registration.scope);
 const prefix='wf-weather-only:'+scope.pathname+':';
-const cacheName=prefix+'film-20261220-launch2';
+const cacheName=prefix+'film-20261221-reading1';
 // Install only what is needed to launch into a usable PWA. Updates wait if
 // the new shell cannot be downloaded; the active version is never removed.
 const shell=[
-  './index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./install-v1.js?v=gate3',
-  '../wf-web-update-v1.js?v=gate3','./terms.html','./privacy.html','./wf-pwa-0f482d71c215.css',
+  './index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./install-v2.js',
+  '../wf-web-update-v1.js?v=gate3','../wf-reading-v1.css',
   './wf-pwa-a9e2b965de72.css','./app-film-v1.js?v=launch2','./view-v2.js','../wf-launch-v2.css?v=20261220',
   './regions-v3.js','./forecast-v3.js?v=allwx1','./radar-film-v1.js?v=slow1',
   './offices-v3.json'
 ];
 const extras=[
+  './terms.html','./privacy.html','./wf-pwa-0f482d71c215.css',
   './map-view-v2.js','./sky-v1.js','./film-controls-v1.js',
   '../wf-weather-detail-v1.js','../wf-weather-detail-v1.css','../wf-hazard-maps-v1.js',
   '../wf-location-v1.js?v=municipal1','../wf-location-areas-v1.json',
@@ -58,7 +59,7 @@ self.addEventListener('fetch',event=>{
         return response;
       }
       if(!cached)return response;
-    }catch{}
+    }catch(error){if(!cached)throw error;}
     return cached||Response.error();
   })());
 });

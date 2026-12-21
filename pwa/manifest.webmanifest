@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "WeatherFlow Japan 天気アプリ",
+  "name": "WeatherFlow Japan",
   "short_name": "WeatherFlow",
   "lang": "ja",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#eaf2f7",
-  "theme_color": "#102737",
+  "theme_color": "#edf5ff",
   "icons": [
     {
       "src": "./icon-192.png",
