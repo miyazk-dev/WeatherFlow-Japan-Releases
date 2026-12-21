@@ -46,15 +46,25 @@
     pref.showModal();
   }
   function showNotice(){
-    if(!choice||pref?.open||announced||!currentNotice||document.querySelector('dialog[open]'))return;
+    if(pref?.open||announced||!currentNotice||document.querySelector('dialog[open]'))return false;
     const n=currentNotice;
-    if(readCookie(seenKey)===n.id)return;
+    if((!choice&&n.priority!=='first')||readCookie(seenKey)===n.id)return false;
     announced=true;
     const d=dialog('wf-web-notice',n.title,n.body), row=el('div');row.className='wf-dlg-buttons';
-    function close(){cookie(seenKey,n.id,Math.max(60,Math.min(86400,Math.ceil((Date.parse(n.expires)-Date.now())/1000))));d.close();d.remove();}
-    row.append(button('確認した',close),button('規約・ポリシーを見る',()=>{close();openPolicy();}));d.append(row);
+    function close(after){
+      cookie(seenKey,n.id,Math.max(60,Math.min(n.priority==='first'?1209600:86400,Math.ceil((Date.parse(n.expires)-Date.now())/1000))));
+      d.close();d.remove();if(after)after();if(!choice&&!document.querySelector('dialog[open]'))openPrefs();
+    }
+    if(n.priority==='first'){
+      const more=el('p'), news=el('a','お知らせを読む'), web=el('a','APKなしでWeb版を使う');
+      news.href=base+'notices/';web.href=base+'pwa/';
+      for(const a of [news,web])a.addEventListener('click',()=>close());
+      more.append(news,' ／ ',web);d.append(more);
+      row.append(button('読みました',()=>close()));
+    }else row.append(button('確認した',()=>close()),button('規約・ポリシーを見る',()=>close(openPolicy)));
+    d.append(row);
     d.addEventListener('cancel',e=>{e.preventDefault();close();});
-    d.showModal();
+    d.showModal();return true;
   }
 
   function openPolicy(){
@@ -123,11 +133,13 @@
     const b=button('端末への保存設定',openPrefs);b.className='wf-pref-link';const policies=button('規約・プライバシーの確認',openPolicy);policies.className='wf-pref-link';wrap.append(b,policies);
     (document.querySelector('footer')||document.body).append(wrap);
     initNote();
-    if(!choice)openPrefs();
+    function begin(){if(!showNotice()&&!choice)openPrefs();}
+    const fallback=setTimeout(begin,1800);
+    document.addEventListener('close',()=>setTimeout(begin,0),true);
     fetch(base+'web-notice.json',{cache:'no-store',credentials:'omit'}).then(r=>r.ok?r.json():null).then(n=>{
       if(!n||n.active!==true||typeof n.id!=='string'||!/^[a-z0-9_-]{1,80}$/.test(n.id)||typeof n.title!=='string'||n.title.length>80||typeof n.body!=='string'||n.body.length>500||!Number.isFinite(Date.parse(n.expires))||Date.parse(n.expires)<=Date.now())return;
-      currentNotice=n;showNotice();
-    }).catch(()=>{});
+      currentNotice=n;
+    }).catch(()=>{}).finally(()=>{clearTimeout(fallback);begin();});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

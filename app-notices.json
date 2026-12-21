@@ -2,6 +2,16 @@
   "schema": 1,
   "notices": [
     {
+      "id": "apk-safety-20261221",
+      "date": "2026-12-21",
+      "category": "重要",
+      "title": "最初にお読みください",
+      "body": "Android版のAPKを開いたときに警告が出るという報告があり、原因を確認しています。警告が出たらインストールせず、端末の保護設定は変更しないでください。Web版はAPKを入れずに使えます。今後のAndroid版の更新はアプリ内で案内し、インストールはAndroidの確認画面で行います。",
+      "important": true,
+      "status": "ongoing",
+      "expiresOn": "2027-01-04"
+    },
+    {
       "id": "release-125",
       "date": "2026-12-21",
       "category": "配布",
