@@ -4,22 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="WeatherFlow Japanで全国の天気と雨雲をすぐ確認。Android版のダウンロードと、ブラウザーで使える機能も案内します。">
-<meta name="theme-color" content="#edf6fc">
+<meta name="theme-color" content="#eff5f9">
 <title>WeatherFlow Japan｜全国の天気と雨雲</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./home-clear-v1.css?v=3">
 <script defer src="./home-menu-v1.js?v=2"></script>
-<style>
-.apk-prefetch-note,.apk-check-status{margin:.25rem 0;color:#435a6b;font-size:.84rem}
-.apk-final .action{min-width:0;max-width:100%;font:inherit;font-size:.87rem;font-weight:750;cursor:pointer;justify-content:flex-start}
-.apk-final button:disabled{background:#e7eff5;color:#435a6b;border-color:#8ba6bd;cursor:not-allowed}
-.apk-confirm [hidden]{display:none!important}
-</style>
+
 
 <link rel="stylesheet" href="./wf-mobile-tools-v1.css">
 <meta name="wf-web-build" content="2026122101"><script defer src="./wf-web-update-v1.js?v=gate3"></script><link rel="stylesheet" href="./wf-launch-v2.css?v=20261220"><link rel="stylesheet" href="./wf-page-split-v1.css"><link rel="stylesheet" href="./wf-reading-v1.css">
 </head>
-<body id="top" class="wf-mobile-has-tabs wf-launch">
+<body id="top" class="wf-launch wf-has-page-tabs">
 <a class="skip" href="#main">本文へ移動</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -30,27 +25,28 @@
     </details>
   </div>
 </header>
-<main id="main" class="wrap">
-  <section class="launch-intro" id="web-beta" aria-labelledby="home-title">
-    <h1 id="home-title">今日の天気と、いまの雨雲</h1>
-    <p>知りたい方を選んですぐ確認。インストールは不要です。</p>
-    <nav class="launch-actions" aria-label="天気を見る">
-      <a class="launch-action primary" href="./weather-tools-beta.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><span><strong>天気予報</strong><small>現在地・3時間ごと・週間</small></span></a>
-      <a class="launch-action" href="./radar/live.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15a4 4 0 0 1 0-8 6 6 0 0 1 11.4-1A4.5 4.5 0 1 1 18 15H5Zm3 3-1 2m6-2-1 2m6-2-1 2"/></svg><span><strong>雨雲レーダー</strong><small>いまの雨雲とこの先の動き</small></span></a>
-    </nav>
-  </section>
-  <section class="wf-home-more" id="download" aria-labelledby="home-app-title">
-    <div><h2 id="home-app-title">いつでも天気を開く</h2><p>Android版と、ブラウザから追加できるWebアプリ。</p></div>
-    <nav aria-label="アプリを選ぶ"><a href="./download.html"><strong>Android版</strong><span>バージョン 1.2.2</span></a><a href="./pwa/?install=1"><strong>ホーム画面に追加</strong><span>ブラウザから使えるWebアプリ</span></a></nav>
-  </section>
-  <nav class="wf-home-quick" id="features" aria-label="ほかのページ"><a href="./features.html">機能一覧</a><a href="./guide.html">使い方</a><a href="./notices.html">お知らせ</a></nav>
-  <span id="android-preview" aria-hidden="true"></span><span id="changelog" aria-hidden="true"></span>
+<main id="main" class="wrap wf-home-layout">
+<header class="wf-home-head" id="web-beta"><h1>今日の天気と雨雲</h1><p>ブラウザでそのまま。インストールは不要です。</p></header>
+<section class="wf-home-panel" aria-labelledby="home-weather-title"><h2 id="home-weather-title">天気を見る</h2><nav class="wf-home-actions" aria-label="天気の機能">
+<a href="./weather-tools-beta.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><span><strong>天気予報</strong><small>3時間・週間</small></span></a>
+<a href="./radar/live.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 15a4 4 0 0 1 0-8 6 6 0 0 1 11.4-1A4.5 4.5 0 1 1 18 15H5Zm3 3-1 2m6-2-1 2m6-2-1 2"/></svg><span><strong>雨雲レーダー</strong><small>雨雲の動き</small></span></a>
+</nav></section>
+<div class="wf-home-pair">
+<section id="download" class="wf-home-panel" aria-labelledby="home-app-title"><h2 id="home-app-title">アプリを使う</h2><nav class="wf-home-list" aria-label="アプリを選ぶ">
+<a href="./download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><strong>Androidアプリ</strong><small>ダウンロード・対応端末</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg></a>
+<a href="./pwa/?install=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></svg><span><strong>ホーム画面に追加</strong><small>iPhone・Androidのブラウザから</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg></a>
+</nav></section>
+<section id="features" class="wf-home-panel" aria-labelledby="home-help-title"><h2 id="home-help-title">お知らせ・使い方</h2><nav class="wf-home-list" aria-label="案内ページ">
+<a href="./notices.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8m-8 4h8m-8 4h4"/></svg><span><strong>お知らせ</strong><small>必須更新と運営からの案内</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg></a>
+<a href="./guide.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><strong>使い方</strong><small>追加・更新の手順</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg></a>
+</nav></section></div>
+<span id="android-preview" hidden></span><span id="changelog" hidden></span>
 </main>
 <footer id="site-info"><div class="wrap foot">
   <p class="foot-name">WeatherFlow Japan</p>
   <p class="foot-credit">気象庁のデータと地理院地図を利用した非公式サービスです。</p>
   <nav aria-label="規約・運営情報"><a href="./terms.html">利用規約</a><a href="./privacy.html">プライバシー</a><a href="./sources.html">データ出典</a><a href="./about.html">開発の思い</a><a href="./developer.html">開発者向け</a></nav>
 </div></footer>
-<nav class="wf-mobile-links" aria-label="スマホの主要ページ"><a href="./" aria-current="page">ホーム</a><a href="./weather-tools-beta.html">天気</a><a href="./radar/live.html">雨雲</a><a href="./android.html">アプリ</a></nav>
+<nav class="wf-page-tabs" aria-label="スマホの主要ページ"><a href="./" aria-current="page"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></svg></span><span>ホーム</span></a><a href="./weather-tools-beta.html"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg></span><span>天気</span></a><a href="./radar/live.html"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 15a4 4 0 0 1 0-8 6 6 0 0 1 11.4-1A4.5 4.5 0 1 1 18 15H5Zm3 3-1 2m6-2-1 2m6-2-1 2"/></svg></span><span>雨雲</span></a><a href="./android.html"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><span>アプリ</span></a></nav>
 </body>
 </html>
