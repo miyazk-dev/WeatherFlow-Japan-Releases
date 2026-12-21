@@ -244,7 +244,7 @@ get('reset').addEventListener('click',()=>{
  theme.value='light';document.documentElement.dataset.theme='light';favorites();
  for(const id of ['weather-results','periods','weekly','outing','compare-results'])get(id).replaceChildren();
  get('weather-status').textContent='必要な場合は地域の天気を更新してください。';
- get('settings-status').textContent='このPWAの選択・予報データを削除しました。他ページのデータは変更していません。';
+ get('settings-status').textContent='このWebアプリの選択・予報データを削除しました。他ページのデータは変更していません。';
 });
 const officeReady=(async()=>{try{
  if(window.WFLocation?.fetchJson){config=await WFLocation.fetchJson('./offices-v3.json');return;}
