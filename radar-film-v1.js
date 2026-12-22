@@ -102,6 +102,26 @@
     const n = 2 ** z;
     return [n * (lon + 180) / 360, n * (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2];
   };
+  // A viewport spans three geographic tiles; load the fourth edge tile when needed.
+  const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
+  const mapBounds = (cx,cy,z) => {
+    const n=2**z, edgeX=clamp(cx-1.5,0,n-3), edgeY=clamp(cy-1.5,0,n-3);
+    const left=Math.floor(edgeX), top=Math.floor(edgeY);
+    const cols=Math.ceil(edgeX+3-1e-9)-left, rows=Math.ceil(edgeY+3-1e-9)-top;
+    return {edgeX,edgeY,left,top,cols,rows};
+  };
+  const mapPoint = (x,y,z) => {
+    const n=2**z;
+    return [Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI,x/n*360-180];
+  };
+  function visibleCrop(crop,tx,ty,b) {
+    const [sx,sy,w,h]=crop||[0,0,256,256];
+    const x0=Math.max(0,b.edgeX-tx), y0=Math.max(0,b.edgeY-ty);
+    const x1=Math.min(1,b.edgeX+3-tx), y1=Math.min(1,b.edgeY+3-ty);
+    const left=Math.floor(sx+w*x0), top=Math.floor(sy+h*y0);
+    const right=Math.ceil(sx+w*x1), bottom=Math.ceil(sy+h*y1);
+    return [left,top,Math.max(1,right-left),Math.max(1,bottom-top)];
+  }
   const echoUrl = (f, tile) => root + f.basetime + '/none/' + f.validtime + '/surf/hrpns/' + tile;
   const readableEcho = async (f, tile, fallback) => {
     const url = echoUrl(f, tile),image = await img(url, 'r-echo', true);
@@ -122,10 +142,61 @@
   const loc=$('locate'), unpin=$('unpin'), geoStatus=$('geo-status');
   const opacity=$('opacity'), opacityLabel=$('opacity-label');
   const localKey='__position';
-  let fix=null, placeOption=null, cancelLocate=()=>{}, lastCity='長野';
+  let fix=null, placeOption=null, cancelLocate=()=>{}, lastCity='長野', panCenter=null;
+  const viewport=map.closest('.wf-map-viewport'), controls=map.closest('[data-map-view]')?.querySelector('.wf-map-actions');
+  const recenter=document.createElement('button');recenter.type='button';recenter.textContent='選んだ地点に戻る';recenter.hidden=true;
+  if(controls){controls.append(recenter);const help=controls.querySelector('small');if(help)help.textContent='ドラッグで地図を移動・2本指で拡大';}
+  function resetCenter(){panCenter=null;recenter.hidden=true;}
+  recenter.onclick=()=>{resetCenter();map.closest('[data-map-view]')?.dispatchEvent(new Event('wf-map-reset'));redraw();};
+  function pan(dx,dy) {
+    const selected=city.value, point=panCenter||(selected===localKey?fix:cities[selected]);
+    if(!point||!entries.length||refresh.disabled||!map.clientWidth||!map.clientHeight)return;
+    const z=Number($('zoom').value),n=2**z,[x,y]=position(...point,z);
+    panCenter=mapPoint(clamp(x-dx*3/map.clientWidth,1.5,n-1.5),clamp(y-dy*3/map.clientHeight,1.5,n-1.5),z);
+    recenter.hidden=false;
+    redraw();
+    status.textContent='移動先の地図を読み込み中…';
+  }
+  if(viewport){
+    viewport.style.touchAction='none';viewport.style.cursor='grab';viewport.style.userSelect='none';
+    viewport.dataset.geoPan='1';viewport.setAttribute('aria-label','雨雲レーダー地図：ドラッグまたは矢印キーで移動。2本指で拡大できます。');
+    let drag=null;
+    const pointers=new Set();
+    const clear=()=>{drag=null;map.style.translate='';viewport.style.cursor='grab';};
+    const canPan=()=>!viewport.classList.contains('wf-is-zoomed')&&map.childElementCount>0&&!refresh.disabled;
+    viewport.addEventListener('pointerdown',e=>{
+      pointers.add(e.pointerId);
+      if(pointers.size>1){clear();return;}
+      if(!e.isPrimary||e.button!==0||!canPan())return;
+      stop();drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+      viewport.setPointerCapture(e.pointerId);viewport.style.cursor='grabbing';
+    });
+    viewport.addEventListener('pointermove',e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      if(!canPan()){clear();return;}
+      const dx=clamp(e.clientX-drag.x,-map.clientWidth/2,map.clientWidth/2);
+      const dy=clamp(e.clientY-drag.y,-map.clientHeight/2,map.clientHeight/2);
+      map.style.translate=dx+'px '+dy+'px';
+      if(e.cancelable)e.preventDefault();
+    });
+    const release=(e,commit)=>{
+      pointers.delete(e.pointerId);
+      if(!drag||drag.id!==e.pointerId)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;clear();
+      if(commit&&canPan()&&Math.hypot(dx,dy)>5)pan(dx,dy);
+    };
+    viewport.addEventListener('pointerup',e=>release(e,true));
+    viewport.addEventListener('pointercancel',e=>release(e,false));
+    viewport.addEventListener('lostpointercapture',e=>release(e,false));
+    viewport.addEventListener('keydown',e=>{
+      if(!canPan())return;
+      const delta={ArrowUp:[0,64],ArrowDown:[0,-64],ArrowLeft:[64,0],ArrowRight:[-64,0]}[e.key];
+      if(delta){e.preventDefault();pan(...delta);}
+    });
+  }
   function forgetPin() {
     const wasCurrent=city.value===localKey;
-    fix=null;
+    fix=null;resetCenter();
     if(placeOption){placeOption.remove();placeOption=null;}
     if(wasCurrent||!Object.hasOwn(cities,city.value)) city.value=lastCity;
     unpin.hidden=true;syncFavorites();
@@ -144,7 +215,7 @@
     cancelLocate=WFLocation.wire(loc,geoStatus,async ({lat,lon,accuracy},{isCurrent})=>{
       if(!isCurrent())return;
       if(Object.hasOwn(cities,city.value))lastCity=city.value;
-      fix=[lat,lon];
+      fix=[lat,lon];resetCenter();
       if(!placeOption){placeOption=new Option('現在地',localKey);city.add(placeOption,0);}
       city.value=localKey;syncFavorites();map.closest('[data-map-view]').dispatchEvent(new Event('wf-map-reset'));unpin.hidden=false;$('save').disabled=true;
       $('save-status').textContent='';redraw();
@@ -170,11 +241,12 @@
     if (!f || !(isLocal?fix:cities[selected])) return false;
     const own = ++request;
     const z = Number($('zoom').value),_cities$name = _slicedToArray(isLocal?fix:cities[selected], 2),lat = _cities$name[0],lon = _cities$name[1],_position = position(lat, lon, z),_position2 = _slicedToArray(_position, 2),x = _position2[0],y = _position2[1];
-    const left = Math.floor(x) - 1,top = Math.floor(y) - 1;
-    const layers = await Promise.all(Array.from({ length: 9 }, (_, i) => {
-      const tx = left + i % 3,ty = top + Math.floor(i / 3);
+    const [cx,cy]=panCenter?position(...panCenter,z):[x,y];
+    const bounds=mapBounds(cx,cy,z),{edgeX,edgeY,left,top,cols,rows}=bounds;
+    const layers = await Promise.all(Array.from({ length: cols*rows }, (_, i) => {
+      const tx = left + i % cols,ty = top + Math.floor(i / cols);
       const tile = z + '/' + tx + '/' + ty + '.png',overview = overviewTile(z, tx, ty);
-      return Promise.all([img('https://cyberjapandata.gsi.go.jp/xyz/pale/' + tile, 'r-base'), readableEcho(f, overview.url, true), overview.crop]);
+      return Promise.all([img('https://cyberjapandata.gsi.go.jp/xyz/pale/' + tile, 'r-base'), readableEcho(f, overview.url, true), overview.crop,visibleCrop(overview.crop,tx,ty,bounds)]);
     }));
     if (own !== request) return false;
     const missing = layers.some((_ref) => {let _ref2 = _slicedToArray(_ref, 2),base = _ref2[0],echo = _ref2[1];return !base || !echo;});
@@ -182,15 +254,18 @@
       status.textContent = '別の時刻・範囲を選ぶか「更新」を押してください。この時刻の地図または雨雲がありません。';return false;
     }
     const grid = document.createElement('div');grid.className = 'r-grid';
+    Object.assign(grid.style,{position:'absolute',width:(cols/3*100)+'%',height:(rows/3*100)+'%',left:((left-edgeX)/3*100)+'%',top:((top-edgeY)/3*100)+'%',gridTemplateColumns:'repeat('+cols+',minmax(0,1fr))'});
     for (const _ref3 of layers) {var _ref4 = _slicedToArray(_ref3, 3);const base = _ref4[0];const echo = _ref4[1];const crop = _ref4[2];const tile = document.createElement('div');if (!base || !echo) tile.className = 'r-tile-missing';if (base) tile.append(base.cloneNode());if (echo) tile.append(clearOverlay(echo, crop));grid.append(tile);}
     const pin = document.createElement('span');pin.className = isLocal?'r-pin r-pin-current':'r-pin';pin.textContent = name;
-    pin.style.left = (x - left) / 3 * 100 + '%';pin.style.top = (y - top) / 3 * 100 + '%';
+    pin.style.left = (x - edgeX) / 3 * 100 + '%';pin.style.top = (y - edgeY) / 3 * 100 + '%';
+    pin.hidden=x<edgeX||x>edgeX+3||y<edgeY||y>edgeY+3;
     map.replaceChildren(grid, pin);
-    const label = name + ' ／ ' + caption(f) + ' JST';
+    if(viewport)viewport.tabIndex=0;
+    const label = (panCenter?'移動した範囲（基準：'+name+'）':name) + ' ／ ' + caption(f) + ' JST';
     stamp.dataset.filmEpoch=String(utc(f.validtime));stamp.textContent = label;map.setAttribute('aria-label', label + 'の降水レーダー');
     time.value = String(index);shownIndex = index;syncTimeline(index);
-    const evidence = layers.map((_ref5) => {let _ref6 = _slicedToArray(_ref5, 3),echo = _ref6[1],crop = _ref6[2];return counts(echo, crop);});
-    $('scale-note').textContent = 'どの範囲も、同じ時刻の降水画像を使います。降水が地図の外にある場合は「広域」や「さらに広域」で確認できます。';
+    const evidence = layers.map((layer) => counts(layer[1], layer[3]));
+    $('scale-note').textContent = 'ドラッグで地図を移動できます。どの範囲も同じ時刻の降水画像です。';
     $('rain-state').textContent = evidence.some((e) => e === null || e === void 0 ? void 0 : e.rain) ?
     '地図の範囲に降水あり' :
     !missing && evidence.every((e) => e && e.unknown === 0) ?
@@ -260,7 +335,7 @@
   try {textSize(window.WFStorage.getItem(largeKey) === '1');} catch {}
   favorites();
   city.onchange = () => {
-    cancelLocate();
+    cancelLocate();resetCenter();
     if(city.value!==localKey){lastCity=city.value;forgetPin();geoStatus.textContent='';}
     syncFavorites();redraw();
   };
