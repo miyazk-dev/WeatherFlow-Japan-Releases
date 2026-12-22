@@ -2,7 +2,16 @@
   'use strict';
   const base='/WeatherFlow-Japan-Releases/', consentKey='wf_pref_consent_v1', seenKey='wf_web_notice_seen_v1';
   const readCookie=name=>{try{return document.cookie.split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1)||'';}catch{return '';}};
-  const cookie=(name,value,age)=>{try{document.cookie=name+'='+value+'; Path='+base+'; Max-Age='+age+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');return readCookie(name)===value;}catch{return false;}};
+  // Keep the short /pwa/ route and the original app scope in sync on the official domain.
+  const cookiePath=location.hostname==='knotlayer.pages.dev'?'/':base;
+  const cookie=(name,value,age)=>{try{
+    const suffix='; Max-Age='+age+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
+    document.cookie=name+'='+value+'; Path='+cookiePath+suffix;
+    // Match any legacy cookie so its more specific path cannot mask the updated choice.
+    if(cookiePath!==base)document.cookie=name+'='+value+'; Path='+base+suffix;
+    return readCookie(name)===value;
+  }catch{return false;}};
+  let policyAck='';
   let choice=readCookie(consentKey);
   if (choice!=='yes'&&choice!=='no') choice='';
   let pref=null, currentNotice=null, announced=false;
@@ -76,14 +85,21 @@
       const a=el('a',label);a.href=base+path;a.target='_blank';a.rel='noopener noreferrer';if(links.childNodes.length)links.append(' ／ ');links.append(a);
     }
     d.append(links);
-    const status=el('p',readCookie(key)===version?'この版の利用規約とプライバシーポリシーに同意済みです。':'');status.setAttribute('role','status');d.append(status);
+    const acknowledged=()=>policyAck===version||readCookie(key)===version||withStore(s=>s.getItem(key),'')===version;
+    const status=el('p',acknowledged()?'この版の利用規約とプライバシーポリシーに同意済みです。':'');status.setAttribute('role','status');d.append(status);
     const row=el('div');row.className='wf-dlg-buttons';
     const agree=button('両方に同意する',()=>{
-      const ok=cookie(key,version,15552000);
-      status.textContent=ok?'利用規約とプライバシーポリシーに同意しました。':'同意を端末に記録できませんでした。';
-      if(ok){d.close();d.remove();}
+      policyAck=version;
+      const savedCookie=cookie(key,version,15552000);
+      // Only fall back to optional device storage when the user has already permitted it.
+      const saved=savedCookie||withStore(s=>{s.setItem(key,version);return s.getItem(key)===version;},false);
+      d.close();d.remove();
+      const feedback=el('p',saved?'利用規約とプライバシーポリシーに同意しました。':'このページでは同意を確認しました。ブラウザーの設定により、次回も確認が表示される場合があります。');
+      feedback.className='wf-pref-region';feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
+      (document.querySelector('footer')||document.body).append(feedback);
+      setTimeout(()=>feedback.remove(),8000);
     });
-    if(readCookie(key)===version)agree.disabled=true;
+    if(acknowledged())agree.disabled=true;
     row.append(button('閉じる',()=>{d.close();d.remove();}),agree);d.append(row);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
   }
   function initNote(){
