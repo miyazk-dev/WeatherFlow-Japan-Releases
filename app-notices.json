@@ -2,11 +2,11 @@
   "schema": 1,
   "notices": [
     {
-      "id": "android-134-preview-20261222-r2",
+      "id": "android-134-preview-20261222-r3",
       "date": "2026-12-22",
       "category": "重要",
       "title": "Android 1.3.4 確認版のお知らせ",
-      "body": "次のバージョン1.3.4の確認版を公開しました。アプリ内更新の改善を確認できます。現在の正式版は1.3.3で、更新は任意です。確認版は公式サイトからご利用ください。https://knotlayer.pages.dev/WeatherFlow-Japan-Releases/download/1.3.4/ 安全性の警告が表示された場合はインストールを中止し、端末の保護機能は有効のままにしてください。",
+      "body": "Android 1.3.4確認版を公開中です。正式版は1.3.3です。確認版は任意で、公式サイトの「アプリ」→「ダウンロード」から選べます。\nhttps://knotlayer.pages.dev/WeatherFlow-Japan-Releases/download/1.3.4/\n安全性の警告が出た場合はインストールを中止してください。",
       "important": true,
       "status": "ongoing"
     }
