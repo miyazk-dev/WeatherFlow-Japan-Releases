@@ -115,3 +115,24 @@ body .wf-outing-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))
 body .wf-outing-items label{display:flex;align-items:center;min-width:0;gap:.5rem;padding:8px;border:1px solid #d5e6ea;border-radius:10px;background:#f6fbfa;min-height:44px;color:#21465a;overflow-wrap:break-word}
 body .wf-outing-items input{accent-color:#1c6970;flex-shrink:0}
 @media(max-width:430px){body .wf-share-actions{display:grid;grid-template-columns:1fr}body .wf-outing-items{grid-template-columns:1fr}body .wf-nearby-share{padding:.7rem}body .wf-entry-grid>.wf-choice>p:last-child{gap:.4rem}}
+
+/* Distinct product categories: color + recognizable symbols, never color alone. */
+body .wf-choice:has(#choice-web) {--wf-product:#245b78;--wf-tint:#e6f1fa;--wf-symbol:"";border-top:4px solid #7ba9c7}
+body .wf-choice:has(#choice-pwa) {--wf-product:#42613d;--wf-tint:#edf5e7;--wf-symbol:"";border-top:4px solid #85ac77}
+body .wf-choice:has(#choice-apk) {--wf-product:#315e4e;--wf-tint:#e5f3eb;--wf-symbol:"";border-top:4px solid #66a38d}
+body .wf-choice:has(#choice-chrome) {--wf-product:#68476c;--wf-tint:#f2eaf4;--wf-symbol:"";border-top:4px solid #b097be}
+body .wf-choice:has(h2[id^="choice-"]) h2{display:flex;align-items:center;gap:.65rem;color:var(--wf-product,#17384b)}
+body .wf-choice:has(h2[id^="choice-"]) h2::before{content:"";width:1.8rem;height:1.8rem;display:inline-block;flex:none;background:var(--wf-product,#17384b);mask:var(--wf-icon) center/contain no-repeat}
+body .wf-choice:has(#choice-web){--wf-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='3'/%3E%3Cpath d='M2 9h20M6 15h5'/%3E%3C/svg%3E")}
+body .wf-choice:has(#choice-pwa){--wf-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='3'/%3E%3Cpath d='m8 11 4-3 4 3v4H8zM11 18h2'/%3E%3C/svg%3E")}
+body .wf-choice:has(#choice-apk){--wf-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 17v-4a8 8 0 0 1 16 0v4zM7 6 5 3m12 3 2-3M9 12h.1m5.9 0h.1'/%3E%3C/svg%3E")}
+body .wf-choice:has(#choice-chrome){--wf-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='3.6'/%3E%3Cpath d='M12 8.4h8.3M8.8 13.8l-4-7m10.3 7L11 21'/%3E%3C/svg%3E")}
+body .wf-choice:has(h2[id^="choice-"]) :is(.wf-entry-badge,.wf-choice-action){background:var(--wf-tint);color:var(--wf-product);border-color:var(--wf-product)}
+html:has(link[rel="canonical"][href*="/radar/"]) body .launch-weather-hero {background:#e8f1fa}
+html:has(link[rel="canonical"][href*="/outing/"]) body .wf-entry-hero {background:#edf4e9;color:#254a36;border-color:#b7cfbf}
+html:has(link[rel="canonical"][href*="/notices/"]) body .wf-notice-heading {background:#f5f2fa;color:#45365d}
+html:has(link[rel="canonical"][href*="/guide/"]) body .wf-entry-hero {background:#f8f0e3;color:#59401f}
+body .wf-memo-disclosure>summary{cursor:pointer;font-weight:750;padding:1rem;min-height:44px}
+body .wf-outing-page .wf-outing{padding:0;margin:0;max-width:47rem}
+body .wf-outing-page .wf-outing-items{grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
+body .wf-outing-page #wf-outing-reset{border:1px solid #638170;border-radius:100px;padding:.65rem 1rem;min-height:44px;color:#274f39;background:#e7f1e8}
