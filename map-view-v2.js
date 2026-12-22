@@ -15,7 +15,7 @@
    y=clamp(y,-viewport.clientHeight*(scale-1)/2,viewport.clientHeight*(scale-1)/2);
    map.style.setProperty('--wf-map-transform',scale===1?'none':`translate(${x}px,${y}px) scale(${scale})`);
    viewport.classList.toggle('wf-is-zoomed',scale>1);
-   viewport.tabIndex=scale>1?0:-1;
+   viewport.tabIndex=scale>1||viewport.dataset.geoPan==='1'?0:-1;
    const value=(Math.round(scale*10)/10)+'倍';
    if(level.value!==value) level.value=value;
    minus.setAttribute('aria-disabled',String(scale===1));
