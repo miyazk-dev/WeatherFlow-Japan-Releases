@@ -104,6 +104,40 @@
 <link rel="stylesheet" href="/WeatherFlow-Japan-Releases/wf-polish-v1.css">
 <link rel="stylesheet" href="/WeatherFlow-Japan-Releases/wf-entry-v1.css">
 <link rel="stylesheet" href="/WeatherFlow-Japan-Releases/wf-page-comfort-v1.css">
+<style id="wf-radar-usable-20261222">
+/* A single timeline, a responsive map, and no clipped controls. */
+#live-radar .r-dashboard.wf-sky{box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:auto;padding:clamp(10px,2vw,20px)}
+#live-radar .sky-place{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;margin-bottom:12px}
+#live-radar .sky-place .r-location{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);min-width:0;width:100%;gap:8px}
+#live-radar .sky-place label,#live-radar .sky-place select{min-width:0;width:100%;max-width:100%}
+#live-radar .sky-place .r-position{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+#live-radar .station-stage{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'console' 'map';gap:12px;align-items:start;width:100%;min-width:0}
+#live-radar .station-map{grid-area:map;min-width:0;width:100%;max-width:740px;justify-self:center}
+#live-radar .station-console{grid-area:console;min-width:0;width:100%;max-width:740px;justify-self:center;display:grid;gap:8px}
+#live-radar .station-console .rain-film{min-width:0;max-width:100%;margin:0;padding:10px;background:#f3faf8;border-radius:16px}
+#live-radar .station-console .rain-film-header{gap:6px;margin-bottom:6px}
+#live-radar .station-console .rain-film-kicker{font-size:.72rem}
+#live-radar .station-console .rain-film-now{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#live-radar .station-console .rain-film-nav{gap:6px;margin-bottom:6px}
+#live-radar .station-console .rain-film-frames{grid-template-columns:repeat(auto-fit,minmax(min(100%,80px),1fr));gap:5px;padding:6px}
+#live-radar .station-console .rain-film-frame{min-height:44px;min-width:0;padding:5px;text-align:center}
+#live-radar .station-console .r-timeline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0}
+#live-radar .station-console .r-timeline label{grid-column:1/-1;min-width:0}
+#live-radar .station-console:has(.rain-film:not([hidden])) .r-timeline label{display:none}
+#live-radar .station-console .r-timeline button{min-height:44px;min-width:0}
+#live-radar .station-console .sky-shifts{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+#live-radar .station-console .sky-shifts[hidden]{display:none!important}
+#live-radar .station-console .sky-shifts button{min-width:0;flex:1 1 82px;padding:5px 6px}
+#live-radar .station-map .r-map-frame{width:100%;min-width:0;max-width:100%;overflow:hidden}
+#live-radar .station-map .wf-map-viewport{width:100%;max-width:720px;margin-inline:auto}
+#live-radar .station-map .wf-map-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#live-radar .station-map .wf-map-actions[hidden]{display:none!important}
+#live-radar .station-map .wf-map-actions>small{flex:1 0 100%;margin:0;text-align:center;font-size:.82rem}
+#live-radar .station-stage .r-map-frame #r-stamp{overflow-wrap:anywhere;white-space:normal}
+@media(min-width:1200px){#live-radar .station-stage{grid-template-columns:minmax(0,1fr) minmax(300px,355px);grid-template-areas:'map console';gap:20px}#live-radar .station-map{justify-self:stretch}#live-radar .station-console .rain-film-frames{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){#live-radar .sky-place{grid-template-columns:minmax(0,1fr)}#live-radar .sky-place .r-position{justify-content:flex-start}#live-radar .station-console .rain-film-frames{grid-template-columns:repeat(3,minmax(0,1fr))}#live-radar .station-map .wf-map-actions>small{display:block}}
+@media(max-width:355px){#live-radar .station-console .rain-film-frame{padding:3px;font-size:.82rem}#live-radar .sky-place .r-location{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
 </head><body class="wf-atlas wf-breeze inner wf-launch wf-has-page-tabs" data-atlas="radar"><a class="skip" href="/WeatherFlow-Japan-Releases/radar/live/#main">本文へ移動</a><header class="header"><div class="wrap bar">
 <a class="brand" href="/WeatherFlow-Japan-Releases/#top"><img src="../icon.svg" alt="" width="42" height="42"><span>WeatherFlow <strong>Japan</strong></span></a>
 <details class="menu" id="site-menu"><summary><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</summary>
@@ -116,10 +150,10 @@
 <div class="r-position"><button class="button outline" id="r-locate" type="button">現在地</button><button class="button outline" id="r-unpin" type="button" hidden>ピンを解除</button></div></div>
 <p id="r-geo-status" role="status" class="r-geo-status"></p>
 <p id="r-status" role="status"></p>
-<div class="sky-stage station-stage"><div class="station-map"><div class="r-map-frame"><p id="r-stamp"></p><div class="wf-map-web" data-map-view data-map-reset-on="r-city r-zoom"><div class="wf-map-actions" role="group" aria-label="地図の拡大と縮小" hidden><button type="button" data-map-minus aria-label="地図を縮小">−</button><output data-map-level aria-live="polite">1倍</output><button type="button" data-map-plus aria-label="地図を拡大">＋</button><button type="button" data-map-reset>元の大きさ</button><small>ドラッグで地図を移動・2本指で拡大</small><button type="button" data-sky-layer aria-pressed="false">地図のみ</button><button type="button" data-sky-expand hidden>大きく見る</button></div><div class="wf-map-viewport" role="group" aria-label="拡大した地図は矢印キーで移動できます"><div id="r-map" role="img" aria-label="雨雲レーダー地図"></div></div></div></div>
+<div class="sky-stage station-stage"><div class="station-map"><div class="r-map-frame"><p id="r-stamp"></p><div class="wf-map-web" data-map-view data-map-reset-on="r-city r-zoom"><div class="wf-map-actions" role="group" aria-label="地図の拡大と縮小" hidden><button type="button" data-map-minus aria-label="地図を縮小">−</button><output data-map-level aria-live="polite">1倍</output><button type="button" data-map-plus aria-label="地図を拡大">＋</button><button type="button" data-map-reset>元の大きさ</button><small>地図をドラッグして移動・2本指で拡大</small><button type="button" data-sky-layer aria-pressed="false">地図のみ</button><button type="button" data-sky-expand hidden>大きく見る</button></div><div class="wf-map-viewport" role="group" aria-label="拡大した地図は矢印キーで移動できます"><div id="r-map" role="img" aria-label="雨雲レーダー地図"></div></div></div></div>
 <p id="r-rain-state" class="r-rain-state"></p></div><div class="station-console">
 <section class="rain-film" aria-labelledby="rain-film-title" hidden>
- <div class="rain-film-header"><div><p class="rain-film-kicker">時刻は日本時間</p><h3 id="rain-film-title">雨雲フィルム</h3></div><p class="rain-film-now">時刻を選べます</p></div>
+ <div class="rain-film-header"><div><p class="rain-film-kicker">時刻は日本時間</p><h3 id="rain-film-title">雨雲の時刻</h3></div><p class="rain-film-now">時刻を選べます</p></div>
  <div class="rain-film-nav"><div class="rain-film-kinds" role="group" aria-label="コマの種類"><button type="button" data-film-kind="observation" aria-pressed="true">観測</button><button type="button" data-film-kind="forecast" aria-pressed="false">予測</button></div><div class="rain-film-step" role="group" aria-label="コマ送り"><button type="button" data-film-step="-1" aria-label="前のコマ">←</button><button type="button" data-film-step="1" aria-label="次のコマ">→</button></div></div>
  <div class="rain-film-frames" role="group" aria-label="表示時刻を選ぶ"></div>
  <p class="rain-film-empty" hidden>表示できる予測のコマはありません。観測を選ぶか、少し待って更新してください。</p>
