@@ -43,7 +43,7 @@
   }
 
   async function readOfficial(signal) {
-    const url = new URL('/WeatherFlow-Japan-Releases/' + FILENAME, location.origin);
+    const url = new URL('/WeatherFlow-Japan-Releases/' + FILENAME, 'https://miyazk-dev.github.io');
     const response = await fetch(url, {signal, cache:'no-store', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer'});
     if (!response.ok || !response.body || typeof response.body.getReader !== 'function') throw Error('network');
     const data = new Uint8Array(SIZE);
