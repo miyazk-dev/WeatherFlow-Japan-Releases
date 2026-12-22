@@ -81,7 +81,7 @@
     const agree=button('両方に同意する',()=>{
       const ok=cookie(key,version,15552000);
       status.textContent=ok?'利用規約とプライバシーポリシーに同意しました。':'同意を端末に記録できませんでした。';
-      if(ok)agree.disabled=true;
+      if(ok){d.close();d.remove();}
     });
     if(readCookie(key)===version)agree.disabled=true;
     row.append(button('閉じる',()=>{d.close();d.remove();}),agree);d.append(row);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
