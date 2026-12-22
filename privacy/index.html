@@ -30,7 +30,7 @@
 <li><strong>予報・地図で選ぶ内容：</strong>地域や表示等の設定、一部の天気情報のキャッシュ、雨雲レーダーで任意に保存した都市や文字サイズなどは、このブラウザーの保存領域に入る場合があります。別端末への同期サービスはありません。<a href="/WeatherFlow-Japan-Releases/pwa/privacy/">ホーム画面用Webアプリの保存・削除</a>は専用ページでも確認できます。</li>
 <li><strong>Web版・ホーム画面用Webアプリの現在地：</strong>「現在地」を押したとき、または対象ページを開いたときにブラウザーが許可済みと確認できる場合に限り、現在地を1回取得します。画面を離れた後やバックグラウンドでの取得、継続的な追跡は行いません。位置情報が未許可・非対応、取得精度が不十分、または対応地域外の場合は、手動で地域を選べます。予報地域や近くの観測点を探す場合は、公開されている気象庁の予報区域データと観測点の座標を参照し、端末内で照合します。雨雲や背景地図の表示には地図の区画番号を使います。ブラウザーから受け取った緯度・経度は外部に送らず、端末の永続保存領域や運営者のサーバーに保存しません。</li>
 <li><strong>ページ更新と計測：</strong>サイトの版番号は同じホスティング先から取得します。WeatherFlow Japan独自の広告、アクセス解析タグ、広告識別子による追跡はありません。GitHub等がサービスの提供、セキュリティ等で扱うCookieやログは、各提供元の方針によります。</li></ul></section>
-<section id="providers"><h2>4. 通信先と伝わる情報</h2>
+<section id="providers"><h2>4. 通信先と伝わる情報</h2><p>新しい公式ドメインではCloudflare Pagesを通じてウェブページを配信します。Cloudflareは通信の配信・保護に必要な情報を処理する場合があります。旧URLでは従来どおりGitHub Pagesを利用します。新旧ドメイン間で端末内の保存データは自動移行されません。</p>
 <dl><dt><strong>気象庁</strong></dt><dd>天気予報・警報・観測・降水の取得に必要な予報地域や観測点のコード、雨雲データの地図区画番号等。出典と利用条件は<a href="https://www.jma.go.jp/jma/kishou/info/coment.html">気象庁ホームページについて</a>を参照してください。</dd>
 <dt><strong>国土地理院</strong></dt><dd>背景地図を取得するための拡大率・地図区画番号等。利用する地図は<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル一覧</a>を参照してください。</dd>
 <dt><strong>GitHub</strong></dt><dd>GitHub Pages によるサイト表示・公開更新情報等の取得、GitHub からの インストールファイル 配布、および本人が利用する公開 Issue。GitHub Pages へのアクセス時は、GitHubがセキュリティのためにIPアドレスを記録します。処理は<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHubのプライバシーに関する声明</a>も参照してください。</dd></dl>
