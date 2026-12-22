@@ -20,6 +20,24 @@
       "status": "ongoing"
     },
     {
+      "id": "domain-and-policy-20261222",
+      "date": "2026-12-22",
+      "category": "重要",
+      "title": "公式サイト・利用規約を更新しました",
+      "body": "新しい公式サイトは https://knotlayer.pages.dev/WeatherFlow-Japan-Releases/ です。利用規約・プライバシーポリシーを改定しました。新サイトの規約・プライバシーの確認から内容をお読みのうえ、同意をお願いします。アプリのお知らせの確認は同意にはなりません。Androidアプリの再インストールは不要です。",
+      "important": true,
+      "status": "ongoing"
+    },
+    {
+      "id": "contact-desk-20261222",
+      "date": "2026-12-22",
+      "category": "運営",
+      "title": "お問い合わせ・意見箱を開設しました",
+      "body": "使い方の質問、不具合報告、改善のご提案を受け付けます。https://knotlayer.pages.dev/contact/ で対象サービスと内容を選択してください。回答は一般公開されません。端末情報の添付は任意です。",
+      "important": false,
+      "status": "ongoing"
+    },
+    {
       "id": "release-128",
       "date": "2026-12-21",
       "category": "配布",

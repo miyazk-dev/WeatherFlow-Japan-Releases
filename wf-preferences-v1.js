@@ -52,7 +52,7 @@
     announced=true;
     const d=dialog('wf-web-notice',n.title,n.body), row=el('div');row.className='wf-dlg-buttons';
     function close(after){
-      cookie(seenKey,n.id,Math.max(60,Math.min(n.priority==='first'?1209600:86400,Math.ceil((Date.parse(n.expires)-Date.now())/1000))));
+      cookie(seenKey,n.id,Math.max(60,Math.min((n.priority==='first'||n.priority==='policy')?1209600:86400,Math.ceil((Date.parse(n.expires)-Date.now())/1000))));
       d.close();d.remove();if(after)after();if(!choice&&!document.querySelector('dialog[open]'))openPrefs();
     }
     if(n.priority==='first'){
@@ -61,7 +61,7 @@
       for(const a of [news,web])a.addEventListener('click',()=>close());
       more.append(news,' ／ ',web);d.append(more);
       row.append(button('読みました',()=>close()));
-    }else row.append(button('確認した',()=>close()),button('規約・ポリシーを見る',()=>close(openPolicy)));
+    }else if(n.priority==='policy')row.append(button('あとで',()=>close()),button('規約を確認する',()=>close(openPolicy)));else row.append(button('確認した',()=>close()),button('規約・ポリシーを見る',()=>close(openPolicy)));
     d.append(row);
     d.addEventListener('cancel',e=>{e.preventDefault();close();});
     d.showModal();return true;
@@ -69,8 +69,8 @@
 
   function openPolicy(){
     if(document.querySelector('dialog[open]'))return;
-    const version='20261221-1', key='wf_policy_ack_v1';
-    const d=dialog('wf-policy','利用規約・プライバシーポリシー','Web版のメモや端末内の保存について追記しました。同意は、内容を読んだうえで選んでください。');
+    const version='20261222-2', key='wf_policy_ack_v1';
+    const d=dialog('wf-policy','利用規約・プライバシーポリシー','公式サイトのドメイン変更とお問い合わせ窓口の開設、配信方法に関する内容を更新しました。利用規約とプライバシーポリシーを読み、同意するか選んでください。');
     const links=el('p');
     for(const [path,label] of [['terms/','利用規約を読む'],['privacy/','プライバシーポリシーを読む']]){
       const a=el('a',label);a.href=base+path;a.target='_blank';a.rel='noopener noreferrer';if(links.childNodes.length)links.append(' ／ ');links.append(a);
