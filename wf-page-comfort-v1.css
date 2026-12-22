@@ -136,3 +136,53 @@ body .wf-memo-disclosure>summary{cursor:pointer;font-weight:750;padding:1rem;min
 body .wf-outing-page .wf-outing{padding:0;margin:0;max-width:47rem}
 body .wf-outing-page .wf-outing-items{grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
 body .wf-outing-page #wf-outing-reset{border:1px solid #638170;border-radius:100px;padding:.65rem 1rem;min-height:44px;color:#274f39;background:#e7f1e8}
+
+/* Document design: readable paragraphs and a distinct section rhythm. */
+body:is([data-atlas="policy"],[data-atlas="guide"]) main .inner-hero{margin:clamp(.65rem,2vw,1.4rem) auto;width:min(calc(100% - 2rem),72rem);box-sizing:border-box;background:#e9f1f7;border-radius:clamp(16px,3vw,28px);border:1px solid #c5dbe8;padding:clamp(1rem,3vw,2.15rem);color:#233f56}
+body:is([data-atlas="policy"],[data-atlas="guide"]) .inner-hero .wrap{padding:0;max-width:64rem}
+body:is([data-atlas="policy"],[data-atlas="guide"]) .inner-hero h1{color:#203e55;font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.25;margin:.3em 0}
+body:is([data-atlas="policy"],[data-atlas="guide"]) .inner-hero :is(.label,.lead){color:#385b70;line-height:1.6}
+html:has(link[rel="canonical"][href$="/sources/"]) body .inner-hero{background:#e9f4ed;border-color:#b9d6c1}
+html:has(link[rel="canonical"][href$="/privacy/"]) body:is([data-atlas="policy"],.pwa-atlas-doc) .inner-hero{background:#eeeaf6;border-color:#d2c6e7}
+body:is([data-atlas="policy"],[data-atlas="guide"]) :is(.atlas-document,.policy-flow){box-sizing:border-box;max-width:72rem!important;width:calc(100% - 2rem);padding:0;margin:clamp(.8rem,2.5vw,1.65rem) auto 2rem!important;color:#253f50;display:grid;gap:1rem}
+body:is([data-atlas="policy"],[data-atlas="guide"]) :is(.atlas-document,.policy-flow)>:is(section,article){min-width:0;background:#fff!important;border:1px solid #cddde6;border-radius:18px;padding:clamp(1rem,3.2vw,2rem)!important;margin:0!important;box-shadow:0 3px 14px #15395009}
+body:is([data-atlas="policy"],[data-atlas="guide"]) :is(.atlas-document,.policy-flow)>:is(section,article)>h2{color:#244d63;line-height:1.45;font-size:clamp(1.15rem,3.5vw,1.52rem);border-bottom:1px solid #d6e3e9;padding-bottom:.5rem;margin:0 0 .8rem!important}
+body:is([data-atlas="policy"],[data-atlas="guide"]) :is(.atlas-document,.policy-flow)>:is(section,article) :is(p,li,dd){font-size:clamp(.975rem,2.5vw,1.05rem);line-height:1.85;color:#284253;overflow-wrap:anywhere}
+body:is([data-atlas="policy"],[data-atlas="guide"]) :is(.atlas-document,.policy-flow) a:not(.brief-button){color:#075878;text-underline-offset:.22em;text-decoration-thickness:1px}
+body [data-atlas] .atlas-document section{scroll-margin-top:7rem}
+body .atlas-document section,body .atlas-document h2[id]{scroll-margin-top:7rem}
+body .atlas-document :is(dl,ul,ol){padding-inline-start:1.5rem}
+body .atlas-document dt{font-weight:750;margin:1em 0 .2em}
+body .atlas-document dd{margin-inline-start:0}
+body .atlas-toc{display:block;background:#edf4f9;border:1px solid #bfd6e8;padding:clamp(.8rem,3vw,1.25rem)!important;border-radius:16px}
+body .atlas-toc strong{color:#254b65}
+body .atlas-toc>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:.4rem}
+body .atlas-toc a{min-height:44px;padding:.45rem .6rem;background:#fff;border:1px solid #c4d9e5;border-radius:.6rem;display:flex;align-items:center}
+body .wf-doc-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+body .wf-doc-shortcuts a{display:flex;flex-direction:column;gap:.2rem;padding:1rem;border:1px solid #bdd4cf;border-radius:14px;background:#edf6f2;color:#244e46;text-decoration:none}
+body .wf-doc-shortcuts a strong{font-size:1.12rem;color:#245b51}
+body .wf-doc-shortcuts a small{color:#405d55;line-height:1.45}
+body .wf-doc-shortcuts a:is(:hover,:focus-visible){text-decoration:underline;background:#fff}
+body .wf-doc-intro{color:#335a50;margin:0;padding:.85rem 1rem;border-left:4px solid #79a993;background:#f4faf6;border-radius:.3rem}
+body .wf-doc-related{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-block:1.1rem;line-height:1.6}
+body .wf-doc-related a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .8rem;background:#edf4f8;border:1px solid #c2d7e5;border-radius:10px;color:#205573;text-decoration:underline;text-underline-offset:.18em}
+body .wf-policy-extra{border:1px solid #c8d9e3;background:#f5f9fc;border-radius:.75rem;padding:.65rem .85rem}
+body .wf-policy-extra summary{cursor:pointer;font-weight:700;color:#254f68;min-height:44px;padding:.5rem}
+body .wf-policy-directory{display:grid;gap:1rem;margin:1.2rem 0}
+body .wf-policy-directory>section{background:#fff;border:1px solid #ccdee5;border-radius:18px;padding:clamp(.9rem,3vw,1.5rem)}
+body .wf-policy-directory h2{margin:0 0 .8rem;color:#284d61;font-size:clamp(1.2rem,4vw,1.55rem)}
+body .wf-policy-rows{display:grid;gap:.65rem}
+body .wf-policy-rows article{border:1px solid #d3e3e8;background:#f8fbfc;border-radius:12px;padding:.85rem;display:grid;grid-template-columns:minmax(11rem,1fr) minmax(0,1fr) minmax(0,1fr);gap:.45rem;align-items:center}
+body .wf-policy-rows h3{font-size:1.04rem;color:#284d61;margin:0}
+body .wf-policy-rows a{min-height:44px;display:flex;align-items:center;color:#185879;overflow-wrap:anywhere;line-height:1.45;text-underline-offset:.18em}
+body.pwa-atlas-doc main.wrap{max-width:68rem;width:calc(100% - 2rem);margin:auto;padding:0}
+body.pwa-atlas-doc main .card{background:#fff;color:#243e53;border-color:#bfd6e3}
+body.pwa-atlas-doc main .card h1{color:#244f66;line-height:1.35}
+body.pwa-atlas-doc main .card h2{margin:1.5rem 0 .85rem;padding:.75rem 1rem;background:#edf4fa;color:#244d63;border-radius:10px;line-height:1.45}
+body.pwa-atlas-doc main :is(p,li){line-height:1.85;overflow-wrap:anywhere}
+body.pwa-atlas-doc main>section{margin:1rem 0;padding:clamp(1rem,3vw,1.8rem);background:#fff;border:1px solid #c8dce7;border-radius:14px;color:#274257}
+body.wf-chrome-policy article{box-shadow:none;border-radius:18px}
+body.wf-chrome-policy article>section{padding:clamp(.85rem,3vw,1.2rem);border:1px solid #d2e4e8;border-radius:14px;background:#f9fbfc;margin:.8rem 0}
+body.wf-chrome-policy article>section h2{margin:0 0 .55rem;color:#245b51;font-size:1.2rem}
+body.wf-chrome-policy article p{line-height:1.8}
+@media(max-width:600px){body .wf-doc-shortcuts{grid-template-columns:1fr}body .wf-policy-rows article{grid-template-columns:1fr}body:is([data-atlas="policy"],[data-atlas="guide"]) :is(.atlas-document,.policy-flow){width:calc(100% - 1rem)}body:is([data-atlas="policy"],[data-atlas="guide"]) main .inner-hero{width:calc(100% - 1rem)}}
