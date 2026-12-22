@@ -42,3 +42,48 @@
 
 .wf-story h1 span{display:block}
 @media(max-width:680px){.wf-story h1{font-size:clamp(1.48rem,6vw,1.9rem);max-inline-size:none}}
+
+/* Sky-soft presentation: all canonical pages, no changes to meteorological data,
+   map canvas, rainfall legends, warning hues, update checks, or stored preferences. */
+body:is(.wf-atlas,.pwa-atlas,.wf-launch){--wf-sky-canvas:#f4f8fb;--wf-sky-ink:#17384b}
+body:is(.wf-atlas,.pwa-atlas,.wf-launch):has(main .wf-entry-hero){background:#f5f9fc}
+body :is(.wf-entry-hero,.wf-story-lead){background:radial-gradient(ellipse at 95% 10%,#e2f0e8 0,transparent 62%),linear-gradient(126deg,#eaf4fb,#f8fbff);color:#17384b;border:1px solid #cbdfe8;border-radius:clamp(18px,3.5vw,32px)}
+body .wf-entry-hero::before,body .wf-entry-hero::after{border-color:#b6d1d975}
+body .wf-entry-hero h1{color:#17384b;letter-spacing:.01em;line-height:1.25}
+body .wf-entry-hero :is(.wf-entry-kicker,.wf-entry-lead,.wf-entry-note,.wf-entry-note-test,.apk-download-help,.apk-check-status){color:#355c6b}
+body .wf-entry-hero .wf-entry-actions :is(a,button){border-radius:100px;border-color:#a8c8d6;min-height:48px;max-width:100%}
+body .wf-entry-hero .wf-entry-actions .wf-entry-primary{background:#285f78;border-color:#285f78;color:#fff}
+body .wf-entry-hero .wf-entry-actions .wf-entry-primary:not(:disabled):hover{background:#204f66}
+body .wf-entry-hero .wf-entry-actions .wf-entry-secondary{background:#fff;color:#285b72}
+body .wf-entry-hero .wf-entry-actions button:disabled{background:#e1ebf0;color:#526975;border-color:#abc1ca}
+body .wf-entry-hero :is(a,button):focus-visible{outline:3px solid #885500;outline-offset:3px}
+body .wf-entry :is(.wf-choice,.wf-entry-section,.wf-entry-grid>a){min-width:0;overflow-wrap:break-word}
+body .wf-entry .wf-choice{border-radius:22px;border-color:#c7dce6;box-shadow:0 5px 20px #2646580b}
+body .wf-entry .wf-choice .wf-entry-badge{background:#e7f2ef;color:#2b655c}
+body .wf-entry .wf-choice .wf-choice-action{border-radius:100px;max-width:100%;white-space:normal}
+body .wf-entry-grid>a{border-color:#c4d9e4;border-radius:22px}
+body .wf-entry .wf-entry-section:not(.wf-entry-help){padding:clamp(.8rem,2.3vw,1.3rem);border:1px solid #d1e2e9;border-radius:20px;background:#fff}
+body .wf-story-points>section{border-color:#c7dce6;border-radius:20px}
+body .wf-story-figure{border-color:#cfdee6;border-radius:20px}
+body .wf-story-cta{border-radius:100px}
+body main .wf-notice-card:not(.wf-notice-important){border-color:#ccdee6;border-radius:18px;box-shadow:0 4px 16px #23495b09}
+body .launch-weather-hero{min-width:0}
+body .wf-forecast-source{font-size:.9rem;line-height:1.6;color:#355c6b;margin:.2rem 0 .8rem;max-width:100%;overflow-wrap:break-word}
+body .wf-forecast-source a{color:#1a5c7a;text-decoration:underline}
+body :is(.document.policy-flow,.document.brief-wrap){overflow-wrap:break-word;min-width:0}
+body .document.policy-flow section{max-width:100%;min-width:0}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ body .wf-entry-grid>a,body .wf-entry .wf-choice,body .wf-story-points>section{transition:transform .19s ease,box-shadow .19s ease,border-color .19s ease}
+ body .wf-entry-grid>a:hover,body .wf-entry .wf-choice:hover,body .wf-story-points>section:hover{transform:translateY(-2px);border-color:#9ec1d0;box-shadow:0 8px 25px #26465812}
+ body .wf-entry-actions :is(a,button):not(:disabled){transition:background-color .18s ease,transform .18s ease}
+ body .wf-entry-actions :is(a,button):not(:disabled):hover{transform:translateY(-1px)}
+}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  body .wf-entry .wf-choice,body .wf-entry .wf-entry-section,body .wf-story-points>section,body .wf-notice-card:not(.wf-notice-important),body .document.policy-flow section{animation:wfs-soft-enter linear both;animation-timeline:view();animation-range:entry 0% cover 18%}
+ }
+}
+@keyframes wfs-soft-enter{from{transform:translateY(6px);opacity:.9}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ body .wf-entry .wf-choice,body .wf-entry .wf-entry-section,body .wf-story-points>section,body .wf-notice-card,body .document.policy-flow section,body .wf-entry-actions a,body .wf-entry-actions button{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}
+}
