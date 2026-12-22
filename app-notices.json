@@ -2,11 +2,11 @@
   "schema": 1,
   "notices": [
     {
-      "id": "android-135-preview-20261222",
+      "id": "android-135-required-20261222",
       "date": "2026-12-22",
       "category": "重要",
-      "title": "Android 1.3.5 確認版のお知らせ",
-      "body": "お知らせのリンクをタップできるように修正した確認版を公開しました。正式版は引き続き1.3.3で、確認版は任意です。\nhttps://knotlayer.pages.dev/WeatherFlow-Japan-Releases/download/1.3.5/\n安全性の警告が出た場合はインストールを中止してください。",
+      "title": "Android 1.3.5 正式公開・必須更新",
+      "body": "お知らせのリンクをタップできるようにし、アプリ内更新を改善しました。1.3.5未満の更新対応版は最新版への更新が必要です。「バージョン・更新」から更新してください。\nhttps://knotlayer.pages.dev/WeatherFlow-Japan-Releases/download/1.3.5/\n端末の保護機能が警告した場合はインストールを中止し、Web版をご利用ください。",
       "important": true,
       "status": "ongoing"
     }
