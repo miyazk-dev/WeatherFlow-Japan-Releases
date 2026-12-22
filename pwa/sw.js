@@ -1,16 +1,17 @@
 const scope=new URL(self.registration.scope);
 const prefix='wf-weather-only:'+scope.pathname+':';
-const cacheName=prefix+'film-20261222-content1';
+const cacheName=prefix+'film-20261222-content2';
 // Install only what is needed to launch into a usable PWA. Updates wait if
 // the new shell cannot be downloaded; the active version is never removed.
 const shell=[
-  './index.html','../wf-preferences-v1.js?v=notice1','../wf-polish-v1.css','./manifest.webmanifest','./icon-192.png','./icon-512.png','./install-v3.js',
+  './index.html','../wf-preferences-v1.js?v=policyfix2','../wf-polish-v1.css','./manifest.webmanifest','./icon-192.png','./icon-512.png','./install-v3.js',
   '../wf-web-update-v1.js?v=gate3','../wf-reading-v1.css',
   './wf-pwa-a9e2b965de72.css','./app-film-v1.js?v=labels1&storage=1','./view-v2.js','../wf-launch-v2.css?v=20261220',
   './regions-v3.js','./forecast-v3.js?v=allwx1','./radar-film-v1.js?v=slow1',
   './offices-v3.json'
 ];
 const extras=[
+  '../wf-preferences-v1.js?v=notice1',
   './terms.html','./privacy.html','./terms/','./privacy/','./wf-pwa-0f482d71c215.css',
   './map-view-v2.js','./sky-v1.js','./film-controls-v1.js',
   '../wf-page-comfort-v1.css','../wf-weather-detail-v1.js','../wf-weather-detail-v1.css','../wf-hazard-maps-v1.js',
@@ -51,7 +52,7 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
     const cache=await caches.open(cacheName);
     const cached=await cache.match(key);
-    const refreshable=event.request.mode==='navigate'||key===urlOf('../wf-page-comfort-v1.css');
+    const refreshable=event.request.mode==='navigate'||key===urlOf('../wf-page-comfort-v1.css')||url.pathname===new URL('../wf-preferences-v1.js',scope).pathname;
     if(required.has(key)&&cached&&!refreshable)return cached;
     try{
       const fallbackTimer=cached&&refreshable?new AbortController():null;
