@@ -1,6 +1,6 @@
 const scope=new URL(self.registration.scope);
 const prefix='wf-weather-only:'+scope.pathname+':';
-const cacheName=prefix+'film-20261221-notice1';
+const cacheName=prefix+'film-20261222-content1';
 // Install only what is needed to launch into a usable PWA. Updates wait if
 // the new shell cannot be downloaded; the active version is never removed.
 const shell=[
@@ -13,7 +13,7 @@ const shell=[
 const extras=[
   './terms.html','./privacy.html','./terms/','./privacy/','./wf-pwa-0f482d71c215.css',
   './map-view-v2.js','./sky-v1.js','./film-controls-v1.js',
-  '../wf-weather-detail-v1.js','../wf-weather-detail-v1.css','../wf-hazard-maps-v1.js',
+  '../wf-page-comfort-v1.css','../wf-weather-detail-v1.js','../wf-weather-detail-v1.css','../wf-hazard-maps-v1.js',
   '../wf-location-v1.js?v=municipal1','../wf-location-areas-v1.json',
   './municipalities-v3.json',
   ...[0,1,2,3].map(i=>'../wf-location-municipalities-v1-'+i+'.json')
@@ -51,9 +51,13 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
     const cache=await caches.open(cacheName);
     const cached=await cache.match(key);
-    if(required.has(key)&&cached)return cached;
+    const refreshable=event.request.mode==='navigate'||key===urlOf('../wf-page-comfort-v1.css');
+    if(required.has(key)&&cached&&!refreshable)return cached;
     try{
-      const response=await fetch(event.request);
+      const fallbackTimer=cached&&refreshable?new AbortController():null;
+      const timer=fallbackTimer?setTimeout(()=>fallbackTimer.abort(),3500):null;
+      let response;
+      try{response=await fetch(event.request,refreshable?{cache:'no-cache',...(fallbackTimer?{signal:fallbackTimer.signal}:{})}:{});}finally{if(timer)clearTimeout(timer);}
       if(response.ok){
         try{await cache.put(key,response.clone());}catch{}
         return response;
