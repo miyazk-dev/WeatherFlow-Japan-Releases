@@ -2,6 +2,15 @@
   "schema": 1,
   "notices": [
     {
+      "id": "website-update-20261224",
+      "date": "2026-12-24",
+      "category": "運営",
+      "title": "公式サイト・Webサービスを更新しました",
+      "body": "多言語対応（日本語・英語・韓国語・繁體中文）を拡充しました。資料・規約・ライセンスをブラウザーで読みやすく表示し、HTML保存や印刷・PDF保存に対応しました。旧WeatherFlowサイトから新しい公式サイトへ自動転送します。新しいAndroidアプリの公開ではありません。\n詳しくはこちら：\nhttps://knotlayer.pages.dev/WeatherFlow-Japan-Releases/notices/\nブラウザーの保存データはドメイン間で自動移行されません。",
+      "important": true,
+      "status": "ongoing"
+    },
+    {
       "id": "android-135-required-20261222",
       "date": "2026-12-22",
       "category": "重要",
