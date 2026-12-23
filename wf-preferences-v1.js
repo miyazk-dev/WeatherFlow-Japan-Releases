@@ -1,3 +1,12 @@
+// Canonical public host: redirect only legacy WeatherFlow Pages browser visits.
+(() => {
+  if (location.hostname !== 'miyazk-dev.github.io' || !/^\/WeatherFlow-Japan-Releases(?:\/|$)/.test(location.pathname)) return;
+  const destination = new URL(location.href);
+  destination.protocol = 'https:';
+  destination.hostname = 'knotlayer.pages.dev';
+  destination.port = '';
+  location.replace(destination.href);
+})();
 (() => {
   'use strict';
   const base='/WeatherFlow-Japan-Releases/', consentKey='wf_pref_consent_v1', seenKey='wf_web_notice_seen_v1';
